@@ -1,0 +1,144 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import Icon from './Icon'
+import { getBranding } from '../siteBranding'
+
+const primaryNav = [
+  { label: 'HOME', to: '/', icon: 'home' },
+  { label: 'OUR STORY', to: '/our-story', icon: 'story' },
+  { label: 'HOW WE HELP', to: '/how-we-help', icon: 'help' },
+  { label: 'FIELD NOTES', to: '/field-notes', icon: 'notes' },
+  { label: 'GET INVOLVED', to: '/get-involved', icon: 'involvement' },
+  { label: 'CONTACT', to: '/contact', icon: 'contact' },
+]
+
+export default function Layout({ children }) {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [brand] = useState(() => getBranding().brand)
+  const location = useLocation()
+  const navRef = useRef(null)
+  const toggleRef = useRef(null)
+
+  const footerLogo = brand?.logo_url?.replace(/\.png(\?.*)?$/, '-footer.png$1') || brand?.logo_url
+  const supportActive = location.pathname === '/support-us'
+
+  useEffect(() => {
+    setMenuOpen(false)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+  }, [location.pathname])
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
+    const closeOnOutsideClick = (event) => {
+      if (!navRef.current?.contains(event.target) && !toggleRef.current?.contains(event.target)) {
+        setMenuOpen(false)
+      }
+    }
+    document.addEventListener('keydown', closeOnEscape)
+    document.addEventListener('pointerdown', closeOnOutsideClick)
+    return () => {
+      document.removeEventListener('keydown', closeOnEscape)
+      document.removeEventListener('pointerdown', closeOnOutsideClick)
+    }
+  }, [menuOpen])
+
+  return (
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="site-header">
+        <div className="container site-header__inner">
+          <Link to="/" className={`brand ${brand?.logo_url ? 'brand--logo' : ''}`}>
+            {brand?.logo_url ? (
+              <img className="brand__logo" src={brand.logo_url} alt={brand.alt_text || '254 Active Love'} />
+            ) : (
+              <span className="brand__mark" aria-hidden="true">254</span>
+            )}
+            {(!brand?.logo_url || brand?.show_wordmark) && (
+              <span className="brand__text"><strong>ACTIVE LOVE</strong><small>LOVE IN ACTION</small></span>
+            )}
+          </Link>
+          <button
+            ref={toggleRef}
+            className="nav-toggle"
+            type="button"
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            <Icon name={menuOpen ? 'close' : 'menu'} />
+            <span className="sr-only">Toggle navigation</span>
+          </button>
+          <nav ref={navRef} id="primary-navigation" className={`primary-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Primary navigation">
+            <ul>
+              {primaryNav.map((item) => (
+                <li key={item.to}>
+                  <NavLink
+                    to={item.to}
+                    end={item.to === '/'}
+                    className={({ isActive }) => (isActive ? 'nav-link is-active' : 'nav-link')}
+                  >
+                    <Icon name={item.icon} />
+                    <span>{item.label}</span>
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+            <Link
+              to="/support-us"
+              className={`support-button${supportActive ? ' is-active' : ''}`}
+              aria-current={supportActive ? 'page' : undefined}
+            >
+              <Icon name="heart" />
+              <span>SUPPORT OUR WORK</span>
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      <main id="main">{children}</main>
+
+      <footer className="site-footer">
+        <div className="container footer-grid">
+          <div>
+            {brand?.logo_url && (
+              <img
+                className="footer-logo"
+                src={footerLogo}
+                alt={brand.alt_text || '254 Active Love'}
+                onError={(event) => { event.currentTarget.src = brand.logo_url }}
+              />
+            )}
+            <p className="kicker kicker--light">One visit. One smile. One child at a time.</p>
+            <h2>Love is more than a feeling. It shows up.</h2>
+          </div>
+          <div>
+            <h3><Icon name="grid" /> Explore</h3>
+            <ul className="footer-links">
+              <li><Link to="/our-impact"><Icon name="heart" /> Our Impact</Link></li>
+              <li><Link to="/community-hub"><Icon name="involvement" /> Community Hub</Link></li>
+              <li><Link to="/transparency"><Icon name="document" /> Transparency Centre</Link></li>
+              <li><Link to="/support-us"><Icon name="help" /> Support Us</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h3><Icon name="shield" /> Accountability</h3>
+            <ul className="footer-links">
+              <li><Link to="/privacy"><Icon name="shield" /> Privacy &amp; Safeguarding</Link></li>
+              <li><Link to="/contact"><Icon name="contact" /> Contact</Link></li>
+              <li><a href="/sitemap.xml"><Icon name="link" /> Sitemap</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="container footer-bottom">
+          <p>© {new Date().getFullYear()} 254 Active Love. Love in action.</p>
+        </div>
+      </footer>
+    </>
+  )
+}

@@ -1,0 +1,1380 @@
+[
+  {
+    "model": "site_api.page",
+    "pk": 1,
+    "fields": {
+      "slug": "home",
+      "title": "Home",
+      "meta_title": "254 Active Love | Supporting Children's Homes in Kenya",
+      "meta_description": "254 Active Love is a Kenyan community-based organisation supporting children's homes through compassion, practical support and community involvement. One visit. One smile. One child at a time.",
+      "template": "page",
+      "status": "published",
+      "safeguarding_approved": true,
+      "hero_image_url": "",
+      "hero_image_alt": "",
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 1,
+    "fields": {
+      "page": 1,
+      "label": "Hero",
+      "kind": "dark",
+      "body": "<p class=\"kicker\">Love in action</p><h1 class=\"display\">Love is more than a feeling. It shows up.</h1><p class=\"lede\">254 Active Love is a community-based organisation in Kenya supporting children's homes through compassion, community involvement and meaningful acts of kindness.</p><p>We believe that making a difference starts with showing up, extending a helping hand and reminding others that they are not forgotten.</p><div class=\"hero-actions\"><a class=\"btn btn--primary\" href=\"/how-we-help/\">See how we help</a><a class=\"btn btn--secondary\" href=\"/get-involved/\">Be part of the journey</a></div><p class=\"hero-slogan\">One visit. One smile. One child at a time.</p>",
+      "order": 1
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 2,
+    "fields": {
+      "page": 1,
+      "label": "Introducing",
+      "kind": "html",
+      "body": "<p class=\"kicker\">Introducing 254 Active Love</p><h2 class=\"display\">A little kindness can go a long way.</h2><p>At 254 Active Love, we believe that everyone has something they can contribute.</p><p>Sometimes it is time. Sometimes it is resources. Sometimes it is simply the willingness to show up.</p><p>Our purpose is to bring people together in support of children's homes and encourage a culture where compassion is translated into action.</p><p>We believe that even the smallest contribution can become part of something meaningful.</p><a class=\"btn btn--secondary\" href=\"/our-story/\">Get to know us</a>",
+      "order": 2
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 3,
+    "fields": {
+      "page": 1,
+      "label": "Our approach",
+      "kind": "tint",
+      "body": "<p class=\"kicker\">Our approach</p><h2 class=\"display\">Different ways to make one difference.</h2><p>Making a difference does not always require grand gestures. It begins with recognising a need and being willing to respond.</p><div class=\"pathways\"><div class=\"pathway\"><h3>01. Showing up</h3><p>Sometimes the most meaningful thing you can give is your time. Being present, sharing experiences and showing genuine care can create moments that matter.</p></div><div class=\"pathway\"><h3>02. Practical support</h3><p>Everyday essentials and thoughtful contributions can help address real needs. We believe support should respond to what children's homes actually need.</p></div><div class=\"pathway\"><h3>03. Bringing people together</h3><p>Change becomes possible when individuals, groups and organisations choose to work together. We welcome people who want to be part of something meaningful.</p></div></div><a class=\"btn btn--secondary\" href=\"/how-we-help/\">Explore our work</a>",
+      "order": 3
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 4,
+    "fields": {
+      "page": 1,
+      "label": "Why",
+      "kind": "html",
+      "body": "<p class=\"kicker\">Why 254 Active Love?</p><h2 class=\"display\">Because every act of kindness matters.</h2><p>We are inspired by the belief that no act of love is too small to make a difference.</p><p>Our approach is built around people, community and the willingness to help.</p><p>We want to create opportunities for people to contribute, encourage meaningful connections and support children's homes through collective action.</p><div class=\"values\"><div class=\"value\"><h3>Compassion</h3><p>Leading with genuine care.</p></div><div class=\"value\"><h3>Dignity</h3><p>Treating every person with respect.</p></div><div class=\"value\"><h3>Community</h3><p>Achieving more through togetherness.</p></div><div class=\"value\"><h3>Accountability</h3><p>Being responsible and transparent in our work.</p></div></div>",
+      "order": 4
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 5,
+    "fields": {
+      "page": 1,
+      "label": "Human side",
+      "kind": "tint",
+      "body": "<p class=\"kicker\">The human side of our work</p>\n<h2 class=\"display\">Behind every visit is a reason to smile.</h2>\n<p>Every moment of kindness tells a story. From preparation to participation, every contribution is part of a bigger journey.</p>\n<p class=\"archive-intro\">These moments come from our archive and are shared with permission.</p>",
+      "order": 5
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 6,
+    "fields": {
+      "page": 1,
+      "label": "Get involved",
+      "kind": "html",
+      "body": "<p class=\"kicker\">Get involved</p><h2 class=\"display\">You have something to give.</h2><p>Whether you have time, resources, skills or an idea, there is an opportunity to become part of the 254 Active Love journey.</p><div class=\"pathways\"><div class=\"pathway\"><h3>Volunteer with us</h3><p>Give your time, share your skills and be part of meaningful community activities.</p><a class=\"btn btn--secondary btn--sm\" href=\"/get-involved/\">Become a volunteer</a></div><div class=\"pathway\"><h3>Support our work</h3><p>Your contribution can help us respond to practical needs and continue supporting children's homes.</p><a class=\"btn btn--secondary btn--sm\" href=\"/support-us/\">Support us</a></div><div class=\"pathway\"><h3>Partner with us</h3><p>Let's explore how individuals, businesses, institutions and other organisations can work together to make a difference.</p><a class=\"btn btn--secondary btn--sm\" href=\"/get-involved/\">Explore partnerships</a></div></div>",
+      "order": 6
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 7,
+    "fields": {
+      "page": 1,
+      "label": "Field notes teaser",
+      "kind": "tint",
+      "body": "<p class=\"kicker\">Field Notes</p><h2 class=\"display\">Stories from the journey.</h2><p>Every activity, every contribution and every shared moment is part of a story worth remembering.</p><p>This section documents community activities, visits and outreach updates, contributions and support received, volunteer experiences, organisational announcements and future activities and events.</p><a class=\"btn btn--secondary\" href=\"/field-notes/\">Explore all stories</a>",
+      "order": 7
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 8,
+    "fields": {
+      "page": 1,
+      "label": "Final CTA",
+      "kind": "dark",
+      "body": "<h2 class=\"display\">The world becomes a little better when we choose to care.</h2>\n<p>Be part of a community that believes in showing up, extending kindness and making a difference one step at a time.</p>\n<div class=\"hero-actions\"><a class=\"btn btn--primary\" href=\"/get-involved/\">Join our journey</a><a class=\"btn btn--secondary\" href=\"/support-us/\">Support 254 Active Love</a></div>\n<p class=\"hero-slogan\">One visit. One smile. One child at a time.</p>",
+      "order": 9
+    }
+  },
+  {
+    "model": "site_api.page",
+    "pk": 2,
+    "fields": {
+      "slug": "our-story",
+      "title": "Our Story",
+      "meta_title": "Our Story | 254 Active Love",
+      "meta_description": "Learn about 254 Active Love, a Kenyan community-based organisation supporting children's homes.",
+      "template": "page",
+      "status": "published",
+      "safeguarding_approved": true,
+      "hero_image_url": "",
+      "hero_image_alt": "",
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 9,
+    "fields": {
+      "page": 2,
+      "label": "Intro",
+      "kind": "html",
+      "body": "<p class=\"kicker\">Our Story</p><h1 class=\"display\">Our story. Our purpose. Our people.</h1><p>254 Active Love is built around a simple belief: kindness means more when we put it into action.</p><p>We are a community-based organisation committed to supporting children's homes and encouraging people to become part of positive change.</p><p>Our journey is about bringing people together, responding to needs and creating opportunities for meaningful community involvement.</p>",
+      "order": 1
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 10,
+    "fields": {
+      "page": 2,
+      "label": "Who we are",
+      "kind": "tint",
+      "body": "<h2>Who we are</h2><p>254 Active Love is a community-based organisation in Kenya supporting children's homes through compassion, community involvement and meaningful acts of kindness. We exist to bring people together and translate care into practical action.</p>",
+      "order": 2
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 11,
+    "fields": {
+      "page": 2,
+      "label": "Our story",
+      "kind": "html",
+      "body": "<h2>Our story</h2>\n<p>254 Active Love is a Kenyan community-based organisation built around practical action, compassion and collective responsibility. The team works with volunteers, partners and supporters to organise outreach, support children's homes and strengthen local community initiatives.</p>\n<p></p>",
+      "order": 3
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 12,
+    "fields": {
+      "page": 2,
+      "label": "Mission",
+      "kind": "tint",
+      "body": "<h2>Our mission</h2><p>To bring people together in extending compassion, practical support and meaningful acts of kindness to children's homes and the communities around them.</p><h2>Our vision</h2><p>A caring and supportive community where every child feels valued, remembered and encouraged to reach their full potential.</p>",
+      "order": 4
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 13,
+    "fields": {
+      "page": 2,
+      "label": "Values",
+      "kind": "html",
+      "body": "<h2>Our values</h2>\n<ul><li><strong>Respect</strong> — treating every person with dignity.</li><li><strong>Service</strong> — turning care into practical action.</li><li><strong>Consistency</strong> — showing up, again and again.</li><li><strong>Accountability</strong> — being responsible and transparent in our work.</li><li><strong>Togetherness</strong> — achieving more through community.</li></ul>",
+      "order": 5
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 14,
+    "fields": {
+      "page": 2,
+      "label": "Slogan",
+      "kind": "dark",
+      "body": "<p class=\"hero-slogan\">One visit. One smile. One child at a time.</p>",
+      "order": 6
+    }
+  },
+  {
+    "model": "site_api.page",
+    "pk": 3,
+    "fields": {
+      "slug": "how-we-help",
+      "title": "How We Help",
+      "meta_title": "How We Help | 254 Active Love",
+      "meta_description": "How 254 Active Love supports children's homes through community involvement.",
+      "template": "page",
+      "status": "published",
+      "safeguarding_approved": true,
+      "hero_image_url": "",
+      "hero_image_alt": "",
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 15,
+    "fields": {
+      "page": 3,
+      "label": "Intro",
+      "kind": "html",
+      "body": "<p class=\"kicker\">Our work</p><h1 class=\"display\">Turning good intentions into meaningful action.</h1><p>We believe that meaningful support begins with understanding what is needed and finding ways to respond. 254 Active Love exists to encourage practical community involvement in support of children's homes.</p>",
+      "order": 1
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 16,
+    "fields": {
+      "page": 3,
+      "label": "Pathways",
+      "kind": "tint",
+      "body": "<h2 class=\"sr-only\">Ways we help</h2><div class=\"pathways\"><div class=\"pathway\"><h3>Visits and community engagement</h3><p>Showing up, sharing experiences and building genuine connections with children's homes.</p></div><div class=\"pathway\"><h3>Practical assistance and essential supplies</h3><p>Responding to real needs with everyday essentials and thoughtful contributions.</p></div><div class=\"pathway\"><h3>Volunteer participation</h3><p>Creating opportunities for people to give their time, knowledge and skills.</p></div><div class=\"pathway\"><h3>Community partnerships</h3><p>Working together with individuals, groups and organisations to make a difference.</p></div><div class=\"pathway\"><h3>Organisational outreach</h3><p>Coordinating activities and communicating our journey with the community.</p></div></div><p><em></em></p>",
+      "order": 2
+    }
+  },
+  {
+    "model": "site_api.page",
+    "pk": 4,
+    "fields": {
+      "slug": "our-impact",
+      "title": "Our Impact",
+      "meta_title": "Our Impact | 254 Active Love",
+      "meta_description": "How 254 Active Love accounts for its work and contributions.",
+      "template": "page",
+      "status": "published",
+      "safeguarding_approved": true,
+      "hero_image_url": "",
+      "hero_image_alt": "",
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 17,
+    "fields": {
+      "page": 4,
+      "label": "Intro",
+      "kind": "html",
+      "body": "<p class=\"kicker\">Our impact</p><h1 class=\"display\">Every contribution deserves to be accounted for.</h1><p>Impact is not only about numbers. It is also about the people who come together, the needs addressed and the difference made along the way.</p>",
+      "order": 1
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 18,
+    "fields": {
+      "page": 4,
+      "label": "Sections",
+      "kind": "tint",
+      "body": "<ul><li><strong>Completed activities</strong> — see the Community Hub and Transparency Centre.</li><li><strong>Homes and organisations supported</strong> — shared with permission.</li><li><strong>Contributions received</strong> — recorded in the Transparency Centre.</li><li><strong>Volunteer participation</strong> — opportunities and participation records.</li><li><strong>Community partnerships</strong> — collaborations with individuals, groups and organisations.</li><li><strong>Future priorities</strong> — our next steps in supporting children's homes.</li></ul><p><em>We share figures only when they are supported by records.</em></p>",
+      "order": 2
+    }
+  },
+  {
+    "model": "site_api.page",
+    "pk": 5,
+    "fields": {
+      "slug": "get-involved",
+      "title": "Get Involved",
+      "meta_title": "Get Involved | 254 Active Love",
+      "meta_description": "Volunteer, donate items, give financially or partner with 254 Active Love.",
+      "template": "page",
+      "status": "published",
+      "safeguarding_approved": true,
+      "hero_image_url": "",
+      "hero_image_alt": "",
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 19,
+    "fields": {
+      "page": 5,
+      "label": "Intro",
+      "kind": "html",
+      "body": "<p class=\"kicker\">Get involved</p><h1 class=\"display\">There is a place for you in this journey.</h1><p>You do not need to do something extraordinary to make a difference. Sometimes, all it takes is the decision to be involved.</p>",
+      "order": 1
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 20,
+    "fields": {
+      "page": 5,
+      "label": "Pathways",
+      "kind": "tint",
+      "body": "<div class=\"pathways\"><div class=\"pathway\"><h3>Volunteer</h3><p>Contribute your time, knowledge or skills to meaningful community activities.</p></div><div class=\"pathway\"><h3>Donate items</h3><p>Enquire about contributing useful supplies that respond to genuine needs.</p></div><div class=\"pathway\"><h3>Financial support</h3><p>A secure and transparent route for those who wish to contribute financially.</p></div><div class=\"pathway\"><h3>Corporate and institutional partnerships</h3><p>Businesses, institutions, community groups and other organisations are invited to explore collaboration.</p></div></div>",
+      "order": 2
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 21,
+    "fields": {
+      "page": 5,
+      "label": "Enquiry forms",
+      "kind": "html",
+      "body": "<h2>Enquire</h2><p>Use the contact form on our Contact page to reach us as a volunteer, partner or donor.</p><a class=\"btn btn--primary\" href=\"/contact/\">Contact us</a>",
+      "order": 3
+    }
+  },
+  {
+    "model": "site_api.page",
+    "pk": 6,
+    "fields": {
+      "slug": "support-us",
+      "title": "Support Us",
+      "meta_title": "Support Us | 254 Active Love",
+      "meta_description": "Give with purpose and make kindness practical with 254 Active Love.",
+      "template": "page",
+      "status": "published",
+      "safeguarding_approved": true,
+      "hero_image_url": "",
+      "hero_image_alt": "",
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 22,
+    "fields": {
+      "page": 6,
+      "label": "Intro",
+      "kind": "html",
+      "body": "<p class=\"kicker\">Support us</p><h1 class=\"display\">Give with purpose. Make kindness practical.</h1><p>Your generosity can help turn a good intention into meaningful support. Every contribution matters. We encourage people to give in ways that respond to genuine needs and support the work of 254 Active Love.</p>",
+      "order": 1
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 23,
+    "fields": {
+      "page": 6,
+      "label": "Giving options",
+      "kind": "tint",
+      "body": "<div class=\"pathways\"><div class=\"pathway\"><h2>Financial contributions</h2><p>Contributions in Kenyan Shillings (KSh). We will share verified payment details when available.</p></div><div class=\"pathway\"><h2>Essential supplies</h2><p>Donating items that respond to current support requests.</p></div><div class=\"pathway\"><h2>Volunteer support</h2><p>Giving your time and skills to our activities.</p></div><div class=\"pathway\"><h2>Organisational partnerships</h2><p>Collaborating as a business, institution or community group.</p></div></div>",
+      "order": 2
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 24,
+    "fields": {
+      "page": 6,
+      "label": "Trust",
+      "kind": "html",
+      "body": "<h2>Your trust matters</h2><p>Transparency and accountability are important to us. We believe supporters should understand how their contributions are received and how they support our work. We share financial information when it has been verified.</p><p><em>Please use the contact form to arrange giving.</em></p><a class=\"btn btn--primary\" href=\"/contact/\">Arrange support</a>",
+      "order": 3
+    }
+  },
+  {
+    "model": "site_api.page",
+    "pk": 7,
+    "fields": {
+      "slug": "contact",
+      "title": "Contact",
+      "meta_title": "Contact Us | 254 Active Love",
+      "meta_description": "Get in touch with 254 Active Love.",
+      "template": "page",
+      "status": "published",
+      "safeguarding_approved": true,
+      "hero_image_url": "",
+      "hero_image_alt": "",
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 25,
+    "fields": {
+      "page": 7,
+      "label": "Intro",
+      "kind": "html",
+      "body": "<p class=\"kicker\">Contact</p><h1 class=\"display\">We would love to hear from you.</h1><p>Have a question, an idea, an offer to support or an interest in working together? Get in touch with us.</p>",
+      "order": 1
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 26,
+    "fields": {
+      "page": 7,
+      "label": "Details placeholder",
+      "kind": "tint",
+      "body": "<h2>Contact details</h2>\n<div class=\"contact-card\">\n  <div><span class=\"badge\">Phone / WhatsApp</span><p><a href=\"tel:+254716625703\">0716 625703</a></p></div>\n  <div><span class=\"badge\">WhatsApp</span><p><a href=\"https://wa.me/254716625703\">Message the team</a></p></div>\n</div>\n<p class=\"caption\"></p>",
+      "order": 2
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 27,
+    "fields": {
+      "page": 7,
+      "label": "Form",
+      "kind": "html",
+      "body": "<h2>Send an enquiry</h2><p>Use the form below to reach us as a volunteer, partner, donor or member of the public. Required fields are marked * and your information is handled responsibly.</p>",
+      "order": 3
+    }
+  },
+  {
+    "model": "site_api.page",
+    "pk": 8,
+    "fields": {
+      "slug": "privacy",
+      "title": "Privacy and Child Safeguarding",
+      "meta_title": "Privacy and Child Safeguarding | 254 Active Love",
+      "meta_description": "Privacy and child safeguarding information for 254 Active Love.",
+      "template": "page",
+      "status": "published",
+      "safeguarding_approved": true,
+      "hero_image_url": "",
+      "hero_image_alt": "",
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 28,
+    "fields": {
+      "page": 8,
+      "label": "Intro",
+      "kind": "html",
+      "body": "<p class=\"kicker\">Privacy and safeguarding</p><h1 class=\"display\">Respecting children's dignity, safety and privacy.</h1><p>254 Active Love is committed to responsible use of photographs and stories, permission before publishing identifiable information, no unnecessary collection of children's personal data, no public display of private details about children or their homes, appropriate handling of volunteer and donor information, secure enquiry forms and clear privacy information and consent.</p>",
+      "order": 1
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 29,
+    "fields": {
+      "page": 8,
+      "label": "Principles",
+      "kind": "tint",
+      "body": "<h2>Our principles</h2>\n<ul><li>We share photographs and film only with the required permissions.</li><li>No child is portrayed as an object of pity.</li><li>No public child profiles, individual sponsorship profiles or searchable children's records are created.</li><li>No unnecessary personal information about children or their homes is collected or displayed.</li><li>Identifiable information and photographs of volunteers, staff, partners or facilities are shared with permission.</li><li>Our forms handle your information responsibly.</li><li>We share financial information only when it is verified.</li></ul>",
+      "order": 2
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 30,
+    "fields": {
+      "page": 8,
+      "label": "FAQ",
+      "kind": "html",
+      "body": "<h2>Frequently asked questions</h2><details><summary>What is 254 Active Love?</summary><p>254 Active Love is a community-based organisation in Kenya supporting children's homes through compassion, practical support and community involvement.</p></details><details><summary>What does the organisation do?</summary><p>It brings people together to support children's homes through community involvement and meaningful acts of kindness.</p></details><details><summary>How does 254 Active Love support children's homes?</summary><p>Through visits and community engagement, practical assistance and essential supplies, volunteer participation and community partnerships.</p></details><details><summary>How can I become a volunteer?</summary><p>Register your interest via the Get Involved page or the contact form.</p></details><details><summary>Can I donate items instead of money?</summary><p>Yes. Enquire about contributing useful supplies that respond to genuine needs.</p></details><details><summary>How can my organisation partner with 254 Active Love?</summary><p>Contact us via the partnership enquiry route on the Contact page.</p></details><details><summary>How do I make a financial contribution?</summary><p>Please contact us to arrange giving.</p></details><details><summary>How does the organisation communicate its activities and impact?</summary><p>Through Field Notes, the Community Hub and the Transparency Centre.</p></details><details><summary>How can I find out about upcoming activities?</summary><p>Check the Community Hub for upcoming activities and registration details.</p></details><details><summary>How can I contact the organisation?</summary><p>Use the enquiry form on the Contact page, call or WhatsApp <a href=\"tel:+254716625703\">0716 625703</a>.</p></details>",
+      "order": 3
+    }
+  },
+  {
+    "model": "site_api.sitesetting",
+    "pk": 1,
+    "fields": {
+      "key": "organisation_name",
+      "label": "Organisation name",
+      "value": "254 Active Love",
+      "kind": "text"
+    }
+  },
+  {
+    "model": "site_api.sitesetting",
+    "pk": 2,
+    "fields": {
+      "key": "slogan",
+      "label": "Slogan",
+      "value": "One visit. One smile. One child at a time.",
+      "kind": "text"
+    }
+  },
+  {
+    "model": "site_api.sitesetting",
+    "pk": 3,
+    "fields": {
+      "key": "tagline",
+      "label": "Tagline",
+      "value": "Love is more than a feeling. It shows up.",
+      "kind": "text"
+    }
+  },
+  {
+    "model": "site_api.sitesetting",
+    "pk": 4,
+    "fields": {
+      "key": "safeguarding_note",
+      "label": "Safeguarding note",
+      "value": "We share photographs and film only with the required permissions.",
+      "kind": "text"
+    }
+  },
+  {
+    "model": "site_api.sitesetting",
+    "pk": 5,
+    "fields": {
+      "key": "giving_status",
+      "label": "Giving status",
+      "value": "Please use the contact form to arrange giving.",
+      "kind": "text"
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 31,
+    "fields": {
+      "page": 1,
+      "label": "From the archive",
+      "kind": "tint",
+      "order": 8,
+      "body": "<p class=\"kicker\">From the archive</p>\n<h2 class=\"display\">Real moments, shared with permission.</h2>\n<p class=\"archive-intro\">These images and the short film come from our archive and are shared with permission.</p>\n<div class=\"media-grid\"><figure class=\"media-card\"><img src=\"/media/archive/web/active-aug.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card\"><img src=\"/media/archive/web/members.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card\"><img src=\"/media/archive/web/serving.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card\"><img src=\"/media/archive/web/254.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure></div>\n<div class=\"video-frame\"><video controls preload=\"none\" poster=\"/media/archive/web/active-love-poster.jpg\"><source src=\"/media/archive/original/active-love.mp4\" type=\"video/mp4\">Your browser does not support embedded video.</video></div>\n<p class=\"caption\">Shared from our archive.</p>"
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 32,
+    "fields": {
+      "page": 2,
+      "label": "Our team",
+      "kind": "tint",
+      "order": 7,
+      "body": "<p class=\"kicker\">Our team</p>\n<h2 class=\"display\">The people behind the work.</h2>\n<p></p>\n<div class=\"team-grid\"><article class=\"team-card\"><img src=\"/media/archive/web/stephanie.jpg\" alt=\"Stephanie Mwikya\" loading=\"lazy\"><div class=\"team-card__body\"><h3>Stephanie Mwikya</h3><p>Leads outreach efforts with a warm approach to building strong community relationships.</p></div></article>\n<article class=\"team-card\"><img src=\"/media/archive/web/mwikali.jpg\" alt=\"Mary Mwikali\" loading=\"lazy\"><div class=\"team-card__body\"><h3>Mary Mwikali</h3><p>Drives creative planning and helps shape meaningful community engagement activities.</p></div></article>\n<article class=\"team-card\"><img src=\"/media/archive/web/vitalis.jpg\" alt=\"Vitalis Okanga\" loading=\"lazy\"><div class=\"team-card__body\"><h3>Vitalis Okanga</h3><p>Brings consistency, structure, and dependable coordination to every task.</p></div></article>\n<article class=\"team-card\"><img src=\"/media/archive/web/benjamin.jpg\" alt=\"Benjamin Kyalo\" loading=\"lazy\"><div class=\"team-card__body\"><h3>Benjamin Kyalo</h3><p>Supports strategic planning with a clear focus on vision, order, and progress.</p></div></article>\n<article class=\"team-card\"><img src=\"/media/archive/web/janet.jpg\" alt=\"Janet Kyalo\" loading=\"lazy\"><div class=\"team-card__body\"><h3>Janet Kyalo</h3><p>Ensures smooth operations by keeping activities organized and aligned with goals.</p></div></article>\n<article class=\"team-card\"><img src=\"/media/archive/web/getry.jpg\" alt=\"Getry Omulako\" loading=\"lazy\"><div class=\"team-card__body\"><h3>Getry Omulako</h3><p>Contributes fresh ideas, positive energy, and a strong passion for community impact.</p></div></article>\n<article class=\"team-card\"><img src=\"/media/archive/web/ian.jpg\" alt=\"Ian Karimi\" loading=\"lazy\"><div class=\"team-card__body\"><h3>Ian Karimi</h3><p>Brings enthusiasm and initiative, helping turn ideas into practical action.</p></div></article>\n<article class=\"team-card\"><img src=\"/media/archive/web/stephan.jpg\" alt=\"Stephan Makiya\" loading=\"lazy\"><div class=\"team-card__body\"><h3>Stephan Makiya</h3><p>Supports teamwork with creativity, dedication, and a strong sense of purpose.</p></div></article></div>"
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 33,
+    "fields": {
+      "page": 2,
+      "label": "More from the archive",
+      "kind": "html",
+      "order": 8,
+      "body": "<p class=\"kicker\">Archive</p>\n<h2 class=\"display\">More from the journey.</h2>\n<p class=\"archive-intro\">A wider selection of moments from our archive.</p>\n<div class=\"media-grid media-grid--compact\"><figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/254logo.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/active.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/Bethsaida.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/clapping.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/dancing.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/donate.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/furaha.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/furaha2.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/furaha3.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/house.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n\n\n\n\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/presentation.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/ruaka.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/sweets.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n\n</div>\n<p class=\"caption\">From our archive.</p>"
+    }
+  },
+  {
+    "model": "site_api.pagesection",
+    "pk": 34,
+    "fields": {
+      "page": 3,
+      "label": "In practice",
+      "kind": "tint",
+      "order": 3,
+      "body": "<p class=\"kicker\">In practice</p>\n<h2 class=\"display\">Practical support, shown not just stated.</h2>\n<p class=\"archive-intro\">A look at the practical support at the heart of our work.</p>\n<div class=\"media-grid\"><figure class=\"media-card\"><img src=\"/media/archive/web/serving.jpg\" alt=\"254 Active Love community support archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card\"><img src=\"/media/archive/web/sweets.jpg\" alt=\"254 Active Love community support archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card\"><img src=\"/media/archive/web/donate.jpg\" alt=\"254 Active Love community support archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card\"><img src=\"/media/archive/web/house.jpg\" alt=\"254 Active Love community support archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure></div>"
+    }
+  },
+  {
+    "model": "site_api.sitesetting",
+    "pk": 6,
+    "fields": {
+      "key": "public_phone",
+      "label": "Public phone number",
+      "value": "0716 625703",
+      "kind": "text"
+    }
+  },
+  {
+    "model": "site_api.sitesetting",
+    "pk": 7,
+    "fields": {
+      "key": "public_whatsapp",
+      "label": "Public WhatsApp number",
+      "value": "+254716625703",
+      "kind": "text"
+    }
+  },
+  {
+    "model": "site_api.fieldnote",
+    "pk": 101,
+    "fields": {
+      "title": "Showing up with practical support",
+      "slug": "showing-up-practical-support",
+      "summary": "A note about showing up and responding to practical needs.",
+      "body": "<p>Showing up is one of the simplest ways to turn care into action. At 254 Active Love, support begins with listening to what children's homes need and responding with compassion.</p><p>Practical help can be as simple as spending time with children, sharing essentials or helping a community feel less alone. What matters most is showing up with respect and consistency.</p><p><em>Love in action.</em></p>",
+      "category": "Community outreach",
+      "published_at": null,
+      "image_url": "",
+      "image_alt": "",
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z",
+      "activities": [],
+      "contributions": [],
+      "reports": []
+    }
+  },
+  {
+    "model": "site_api.fieldnote",
+    "pk": 102,
+    "fields": {
+      "title": "Bringing people together",
+      "slug": "bringing-people-together",
+      "summary": "A note about community involvement and collective responsibility.",
+      "body": "<p>254 Active Love brings people together in support of children's homes. Volunteers, partners and supporters each have a part to play in building a caring community.</p><p>When people act together, small contributions become meaningful support. Community involvement helps compassion turn into action.</p><p><em>Love in action.</em></p>",
+      "category": "Community",
+      "published_at": null,
+      "image_url": "",
+      "image_alt": "",
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z",
+      "activities": [],
+      "contributions": [],
+      "reports": []
+    }
+  },
+  {
+    "model": "site_api.fieldnote",
+    "pk": 103,
+    "fields": {
+      "title": "Volunteer coordination",
+      "slug": "volunteer-coordination",
+      "summary": "A note about giving time, skills and energy through community activities.",
+      "body": "<p>Volunteering is one of the ways people take part in the work of 254 Active Love. Time, skills and energy all have a place in supporting children's homes.</p><p>Community activities create opportunities to connect, contribute and respond to practical needs.</p><p><em>Love in action.</em></p>",
+      "category": "Volunteers",
+      "published_at": null,
+      "image_url": "",
+      "image_alt": "",
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z",
+      "activities": [],
+      "contributions": [],
+      "reports": []
+    }
+  },
+  {
+    "model": "site_api.fieldnote",
+    "pk": 104,
+    "fields": {
+      "title": "Consistency and care",
+      "slug": "consistency-and-care",
+      "summary": "A note about consistency, respect, service and accountability.",
+      "body": "<p>Consistency matters when support is meant to be dependable. Respect, service and accountability guide how 254 Active Love shows up for children's homes.</p><p>These values remind us that love is more than a feeling. It shows up in what we do and how we do it.</p><p><em>Love in action.</em></p>",
+      "category": "Our approach",
+      "published_at": null,
+      "image_url": "",
+      "image_alt": "",
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z",
+      "activities": [],
+      "contributions": [],
+      "reports": []
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 200,
+    "fields": {
+      "title": "254",
+      "file_url": "/media/archive/web/254.jpg",
+      "storage_path": "media/archive/original/254.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 201,
+    "fields": {
+      "title": "254Logo",
+      "file_url": "/media/archive/web/254logo.jpg",
+      "storage_path": "media/archive/original/254logo.PNG",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": false,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 202,
+    "fields": {
+      "title": "Active",
+      "file_url": "/media/archive/web/active.jpg",
+      "storage_path": "media/archive/original/active.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 203,
+    "fields": {
+      "title": "Active Aug",
+      "file_url": "/media/archive/web/active-aug.jpg",
+      "storage_path": "media/archive/original/active-aug.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 204,
+    "fields": {
+      "title": "Active Love",
+      "file_url": "/media/archive/original/active-love.mp4",
+      "storage_path": "media/archive/original/active-love.mp4",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "video/mp4",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": false,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 205,
+    "fields": {
+      "title": "Background1",
+      "file_url": "/media/archive/web/background1.jpg",
+      "storage_path": "media/archive/original/background1.jpg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": false,
+      "status": "archived",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 206,
+    "fields": {
+      "title": "Benjamin",
+      "file_url": "/media/archive/web/benjamin.jpg",
+      "storage_path": "media/archive/original/benjamin.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 207,
+    "fields": {
+      "title": "Bethsaida",
+      "file_url": "/media/archive/web/Bethsaida.jpg",
+      "storage_path": "media/archive/original/Bethsaida.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 208,
+    "fields": {
+      "title": "Clapping",
+      "file_url": "/media/archive/web/clapping.jpg",
+      "storage_path": "media/archive/original/clapping.jpg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 209,
+    "fields": {
+      "title": "Dancing",
+      "file_url": "/media/archive/web/dancing.jpg",
+      "storage_path": "media/archive/original/dancing.jpg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 210,
+    "fields": {
+      "title": "Donate",
+      "file_url": "/media/archive/web/donate.jpg",
+      "storage_path": "media/archive/original/donate.jpg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": false,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 211,
+    "fields": {
+      "title": "Draft",
+      "file_url": "/media/archive/web/draft.jpg",
+      "storage_path": "media/archive/original/draft.jpg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "archived",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 212,
+    "fields": {
+      "title": "Furaha",
+      "file_url": "/media/archive/web/furaha.jpg",
+      "storage_path": "media/archive/original/furaha.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": false,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 213,
+    "fields": {
+      "title": "Furaha2",
+      "file_url": "/media/archive/web/furaha2.jpg",
+      "storage_path": "media/archive/original/furaha2.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 214,
+    "fields": {
+      "title": "Furaha3",
+      "file_url": "/media/archive/web/furaha3.jpg",
+      "storage_path": "media/archive/original/furaha3.jpg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 215,
+    "fields": {
+      "title": "Getry",
+      "file_url": "/media/archive/web/getry.jpg",
+      "storage_path": "media/archive/original/getry.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 216,
+    "fields": {
+      "title": "House",
+      "file_url": "/media/archive/web/house.jpg",
+      "storage_path": "media/archive/original/house.jpg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": false,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 217,
+    "fields": {
+      "title": "Ian",
+      "file_url": "/media/archive/web/ian.jpg",
+      "storage_path": "media/archive/original/ian.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 218,
+    "fields": {
+      "title": "Janet",
+      "file_url": "/media/archive/web/janet.jpg",
+      "storage_path": "media/archive/original/janet.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 219,
+    "fields": {
+      "title": "Last",
+      "file_url": "/media/archive/web/last.jpg",
+      "storage_path": "media/archive/original/last.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "archived",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 220,
+    "fields": {
+      "title": "Love",
+      "file_url": "/media/archive/web/love.jpg",
+      "storage_path": "media/archive/original/love.jpg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "archived",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 221,
+    "fields": {
+      "title": "Love2",
+      "file_url": "/media/archive/web/love2.jpg",
+      "storage_path": "media/archive/original/love2.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "archived",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 222,
+    "fields": {
+      "title": "Members",
+      "file_url": "/media/archive/web/members.jpg",
+      "storage_path": "media/archive/original/members.jpg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 223,
+    "fields": {
+      "title": "Mwikali",
+      "file_url": "/media/archive/web/mwikali.jpg",
+      "storage_path": "media/archive/original/mwikali.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 224,
+    "fields": {
+      "title": "Nature",
+      "file_url": "/media/archive/web/nature.jpg",
+      "storage_path": "media/archive/original/nature.jpg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": false,
+      "status": "archived",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 225,
+    "fields": {
+      "title": "Presentation",
+      "file_url": "/media/archive/web/presentation.jpg",
+      "storage_path": "media/archive/original/presentation.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 226,
+    "fields": {
+      "title": "Ruaka",
+      "file_url": "/media/archive/web/ruaka.jpg",
+      "storage_path": "media/archive/original/ruaka.jpg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 227,
+    "fields": {
+      "title": "Serving",
+      "file_url": "/media/archive/web/serving.jpg",
+      "storage_path": "media/archive/original/serving.jpg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 228,
+    "fields": {
+      "title": "Steph",
+      "file_url": "/media/archive/web/steph.jpg",
+      "storage_path": "media/archive/original/steph.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 229,
+    "fields": {
+      "title": "Stephan",
+      "file_url": "/media/archive/web/stephan.jpg",
+      "storage_path": "media/archive/original/stephan.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 230,
+    "fields": {
+      "title": "Stephanie",
+      "file_url": "/media/archive/web/stephanie.jpg",
+      "storage_path": "media/archive/original/stephanie.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 231,
+    "fields": {
+      "title": "Sweets",
+      "file_url": "/media/archive/web/sweets.jpg",
+      "storage_path": "media/archive/original/sweets.jpg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 232,
+    "fields": {
+      "title": "True Love",
+      "file_url": "/media/archive/web/true_love.jpg",
+      "storage_path": "media/archive/original/true_love.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": false,
+      "status": "archived",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 233,
+    "fields": {
+      "title": "Vitalis",
+      "file_url": "/media/archive/web/vitalis.jpg",
+      "storage_path": "media/archive/original/vitalis.jpeg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "published",
+      "safeguarding_approved": true,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.mediaasset",
+    "pk": 234,
+    "fields": {
+      "title": "Wings",
+      "file_url": "/media/archive/web/wings.jpg",
+      "storage_path": "media/archive/original/wings.jpg",
+      "alt_text": "254 Active Love archive media",
+      "content_type": "image/jpeg",
+      "notes": "From our archive; shared with permission.",
+      "contains_children_faces": true,
+      "status": "archived",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.theme",
+    "pk": 300,
+    "fields": {
+      "name": "254 Active Love",
+      "slug": "active-love-purple",
+      "description": "The established purple and bright-green palette.",
+      "is_active": false,
+      "updated_at": "2026-01-01T00:00:00Z",
+      "primary": "#AC40B0",
+      "primary_ink": "#9A2E9E",
+      "primary_dark": "#862787",
+      "surface_deep": "#6E1F70",
+      "night": "#23132A",
+      "soft": "#F6E4F7",
+      "accent": "#6ADB1F",
+      "accent_soft": "#E7F7D9",
+      "paper": "#FBF7EE",
+      "paper_alt": "#EAD5EC",
+      "ink": "#23132A",
+      "muted": "#655B68",
+      "line": "#23132A"
+    }
+  },
+  {
+    "model": "site_api.theme",
+    "pk": 301,
+    "fields": {
+      "name": "Green in Action",
+      "slug": "green-in-action",
+      "description": "A deep-green palette with the same bright-green accent.",
+      "is_active": false,
+      "updated_at": "2026-01-01T00:00:00Z",
+      "primary": "#186D50",
+      "primary_ink": "#14563F",
+      "primary_dark": "#0F4632",
+      "surface_deep": "#103F31",
+      "night": "#122A22",
+      "soft": "#E7F7D9",
+      "accent": "#6ADB1F",
+      "accent_soft": "#F2FBEA",
+      "paper": "#FBFAF2",
+      "paper_alt": "#DDEFD8",
+      "ink": "#18271F",
+      "muted": "#54685C",
+      "line": "#18271F"
+    }
+  },
+  {
+    "model": "site_api.theme",
+    "pk": 302,
+    "fields": {
+      "name": "Warm Earth",
+      "slug": "warm-earth",
+      "description": "A warm clay palette with a gold accent.",
+      "is_active": false,
+      "updated_at": "2026-01-01T00:00:00Z",
+      "primary": "#9A3E2C",
+      "primary_ink": "#7E3122",
+      "primary_dark": "#662517",
+      "surface_deep": "#4A241A",
+      "night": "#2A1712",
+      "soft": "#FBEAE2",
+      "accent": "#D8A21C",
+      "accent_soft": "#FDF3D7",
+      "paper": "#FDF8F1",
+      "paper_alt": "#F2E3D6",
+      "ink": "#2A1712",
+      "muted": "#6B584F",
+      "line": "#2A1712"
+    }
+  },
+  {
+    "model": "site_api.brandasset",
+    "pk": 400,
+    "fields": {
+      "name": "Primary logo",
+      "logo": "brand/logo.png",
+      "favicon": "brand/favicon.png",
+      "alt_text": "254 Active Love",
+      "show_wordmark": false,
+      "is_active": true,
+      "updated_at": "2026-01-01T00:00:00Z"
+    }
+  },
+  {
+    "model": "site_api.theme",
+    "pk": 303,
+    "fields": {
+      "name": "254 Active Love Green",
+      "slug": "active-love-green",
+      "description": "Deep green, sage, gold and warm white.",
+      "is_active": true,
+      "updated_at": "2026-01-01T00:00:00Z",
+      "primary": "#4A6B55",
+      "primary_ink": "#213F36",
+      "primary_dark": "#213F36",
+      "surface_deep": "#213F36",
+      "night": "#213F36",
+      "soft": "#FCFCFC",
+      "accent": "#C1A058",
+      "accent_soft": "#F7F0E2",
+      "paper": "#FCFCFC",
+      "paper_alt": "#E8EFE4",
+      "ink": "#213F36",
+      "muted": "#4A6B55",
+      "line": "#859E6A"
+    }
+  },
+  {
+    "model": "site_api.sitesetting",
+    "pk": 8,
+    "fields": {
+      "key": "site_url",
+      "label": "Website URL",
+      "value": "https://254activelove.co.ke",
+      "kind": "text"
+    }
+  }
+]

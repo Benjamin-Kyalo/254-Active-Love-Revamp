@@ -1,0 +1,742 @@
+from datetime import date
+from io import BytesIO
+import json
+import shutil
+import tempfile
+from unittest.mock import patch
+
+from PIL import Image
+from django.contrib.auth import get_user_model
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase, override_settings
+from rest_framework import status
+from rest_framework.test import APIClient, APITestCase
+
+from .models import Activity, FieldNote, MediaAsset, Page, PageSection, SiteSetting, StudioLog, TeamMember, Theme
+
+
+class PublicApiTests(APITestCase):
+    def setUp(self):
+        self.page = Page.objects.create(
+            slug="home",
+            title="Home",
+            meta_title="254 Active Love",
+            status="published",
+            safeguarding_approved=True,
+        )
+        PageSection.objects.create(page=self.page, label="Hero", body="<h1>Love in action</h1>", order=1)
+        self.activity = Activity.objects.create(
+            title="Community visit",
+            slug="community-visit",
+            status="published",
+            safeguarding_approved=True,
+            activity_date=date(2026, 1, 15),
+        )
+        self.note = FieldNote.objects.create(
+            title="A note from the field",
+            slug="a-note-from-the-field",
+            summary="Approved update",
+            status="published",
+            safeguarding_approved=True,
+            published_at=date(2026, 1, 20),
+        )
+        self.note.activities.add(self.activity)
+        FieldNote.objects.create(
+            title="Hidden draft",
+            slug="hidden-draft",
+            status="draft",
+            safeguarding_approved=True,
+        )
+        FieldNote.objects.create(
+            title="Unapproved record",
+            slug="unapproved-record",
+            status="published",
+            safeguarding_approved=False,
+        )
+
+    def test_published_page_is_available(self):
+        response = self.client.get("/api/pages/home/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["title"], "Home")
+        self.assertEqual(len(response.data["sections"]), 1)
+
+    def test_only_approved_field_notes_are_public(self):
+        response = self.client.get("/api/field-notes/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]["slug"], "a-note-from-the-field")
+        self.assertEqual(response.data[0]["activities"][0]["slug"], "community-visit")
+
+    def test_only_approved_active_team_members_are_public(self):
+        TeamMember.objects.create(
+            name="Public Person", role="Volunteer lead", status="published", safeguarding_approved=True
+        )
+        TeamMember.objects.create(name="Draft Person", status="draft", safeguarding_approved=True)
+        TeamMember.objects.create(
+            name="Unapproved Person", status="published", safeguarding_approved=False
+        )
+        TeamMember.objects.create(
+            name="Inactive Person", status="published", safeguarding_approved=True, is_active=False
+        )
+
+        response = self.client.get("/api/team/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]["name"], "Public Person")
+        self.assertEqual(response.data[0]["role"], "Volunteer lead")
+
+        search = self.client.get("/api/team/", {"search": "volunteer"})
+        self.assertEqual(len(search.data), 1)
+
+    def test_field_note_filters(self):
+        response = self.client.get("/api/field-notes/", {"category": "visit", "year": "2026"})
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 0)
+        response = self.client.get("/api/field-notes/", {"search": "field"})
+        self.assertEqual(len(response.data), 1)
+
+    def test_enquiry_requires_consent(self):
+        payload = {
+            "name": "Test Person",
+            "email": "test@example.com",
+            "enquiry_type": "general",
+            "message": "Hello",
+            "consent": False,
+        }
+        response = self.client.post("/api/enquiries/", payload, format="json")
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_enquiry_honeypot_does_not_store_a_record(self):
+        from .models import Enquiry
+
+        payload = {
+            "name": "Bot",
+            "email": "bot@example.com",
+            "enquiry_type": "general",
+            "message": "Spam",
+            "consent": True,
+            "website": "https://spam.example.com",
+        }
+        response = self.client.post("/api/enquiries/", payload, format="json")
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(Enquiry.objects.count(), 0)
+
+    def test_valid_enquiry_is_stored(self):
+        from .models import Enquiry
+
+        payload = {
+            "name": "Test Person",
+            "email": "test@example.com",
+            "enquiry_type": "volunteer",
+            "message": "I would like to help.",
+            "consent": True,
+        }
+        response = self.client.post("/api/enquiries/", payload, format="json")
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(Enquiry.objects.count(), 1)
+
+
+class SitemapTests(TestCase):
+    def test_sitemap_and_robots(self):
+        sitemap = self.client.get("/sitemap.xml")
+        self.assertEqual(sitemap.status_code, 200)
+        self.assertIn(b"<urlset", sitemap.content)
+        robots = self.client.get("/robots.txt")
+        self.assertEqual(robots.status_code, 200)
+        self.assertIn(b"Sitemap:", robots.content)
+
+
+class StudioApiTests(APITestCase):
+    password = "test-password-254"
+
+    def setUp(self):
+        self.user = get_user_model().objects.create_superuser(
+            username="active_love", email="active@2026.test", password=self.password
+        )
+        self.non_staff = get_user_model().objects.create_user(
+            username="visitor", email="visitor@example.com", password="visitor-password-254"
+        )
+        SiteSetting.objects.update_or_create(
+            key="site_url",
+            defaults={"label": "Website URL", "value": "https://254activelove.co.ke", "kind": "text"},
+        )
+
+    def login_staff(self):
+        self.client.force_login(self.user)
+
+    def test_login_success_and_failure(self):
+        response = self.client.post(
+            "/api/studio/login/",
+            {"username": "active_love", "password": self.password},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(
+            response.data,
+            {
+                "id": self.user.id,
+                "username": "active_love",
+                "email": "active@2026.test",
+                "is_staff": True,
+                "is_superuser": True,
+            },
+        )
+
+        self.client.logout()
+        bad = self.client.post(
+            "/api/studio/login/",
+            {"username": "active_love", "password": "definitely-wrong"},
+            format="json",
+        )
+        self.assertEqual(bad.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertEqual(bad.data, {"detail": "Invalid username or password."})
+
+    def test_session_sets_csrf_cookie_and_reports_user(self):
+        response = self.client.get("/api/studio/session/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn("csrftoken", response.cookies)
+        self.assertEqual(response.data, {"authenticated": False, "user": None})
+
+        self.login_staff()
+        response = self.client.get("/api/studio/session/")
+        self.assertTrue(response.data["authenticated"])
+        self.assertEqual(response.data["user"]["username"], "active_love")
+        self.assertTrue(response.data["user"]["is_staff"])
+
+    def test_unsafe_requests_require_a_csrf_token(self):
+        csrf_client = APIClient(enforce_csrf_checks=True)
+        payload = {"username": "active_love", "password": self.password}
+        rejected = csrf_client.post("/api/studio/login/", payload, format="json")
+        self.assertEqual(rejected.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertIn("CSRF Failed", rejected.data["detail"])
+
+        token = csrf_client.get("/api/studio/session/").cookies["csrftoken"].value
+        accepted = csrf_client.post("/api/studio/login/", payload, format="json", HTTP_X_CSRFTOKEN=token)
+        self.assertEqual(accepted.status_code, status.HTTP_200_OK)
+
+    def test_logout_invalidates_session(self):
+        self.login_staff()
+        response = self.client.post("/api/studio/logout/", {}, format="json")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data, {"detail": "Logged out."})
+
+        session = self.client.get("/api/studio/session/")
+        self.assertFalse(session.data["authenticated"])
+        manifest = self.client.get("/api/studio/manifest/")
+        self.assertIn(manifest.status_code, (401, 403))
+
+    def test_staff_only_crud_and_filters(self):
+        payload = {
+            "title": "Studio created note",
+            "slug": "studio-created-note",
+            "summary": "Created via JSON",
+            "status": "draft",
+            "safeguarding_approved": True,
+        }
+        anonymous = self.client.post("/api/studio/field-notes/", payload, format="json")
+        self.assertIn(anonymous.status_code, (401, 403))
+
+        self.client.force_login(self.non_staff)
+        non_staff = self.client.post("/api/studio/field-notes/", payload, format="json")
+        self.assertEqual(non_staff.status_code, status.HTTP_403_FORBIDDEN)
+
+        self.login_staff()
+        created = self.client.post("/api/studio/field-notes/", payload, format="json")
+        self.assertEqual(created.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(created.data["slug"], "studio-created-note")
+        self.assertTrue(FieldNote.objects.filter(slug="studio-created-note").exists())
+
+        listed = self.client.get("/api/studio/field-notes/", {"search": "Studio created"})
+        self.assertEqual(len(listed.data), 1)
+        filtered = self.client.get("/api/studio/field-notes/", {"status": "draft"})
+        self.assertEqual(len(filtered.data), 1)
+        ordered = self.client.get("/api/studio/field-notes/", {"ordering": "-title"})
+        self.assertEqual(ordered.data[0]["title"], "Studio created note")
+
+        activity = Activity.objects.create(title="Visit", slug="studio-visit")
+        updated = self.client.patch(
+            f"/api/studio/field-notes/{created.data['id']}/",
+            {"activities": [activity.id], "status": "published"},
+            format="json",
+        )
+        self.assertEqual(updated.status_code, status.HTTP_200_OK)
+        self.assertEqual(updated.data["activities"], [activity.id])
+
+        deleted = self.client.delete(f"/api/studio/field-notes/{created.data['id']}/")
+        self.assertEqual(deleted.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertFalse(FieldNote.objects.filter(slug="studio-created-note").exists())
+
+    def test_multipart_crud_supports_writable_image_fields(self):
+        self.login_staff()
+        media_root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, media_root)
+        buffer = BytesIO()
+        Image.new("RGB", (1, 1), (255, 255, 255)).save(buffer, format="PNG")
+        image_bytes = buffer.getvalue()
+        with override_settings(MEDIA_ROOT=media_root):
+            response = self.client.post(
+                "/api/studio/brand/",
+                {
+                    "name": "Studio logo",
+                    "logo": SimpleUploadedFile("studio-logo.png", image_bytes, content_type="image/png"),
+                    "alt_text": "254 Active Love",
+                    "is_active": "true",
+                },
+                format="multipart",
+            )
+            self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.data)
+            self.assertIn("/media/brand/", response.data["logo"])
+            brand_id = response.data["id"]
+            updated = self.client.patch(
+                f"/api/studio/brand/{brand_id}/",
+                {"favicon": SimpleUploadedFile("favicon.png", image_bytes, content_type="image/png")},
+                format="multipart",
+            )
+            self.assertEqual(updated.status_code, status.HTTP_200_OK)
+            self.assertIn("favicon.png", updated.data["favicon"])
+
+    def test_studio_sees_drafts_and_unapproved_records_that_public_api_hides(self):
+        draft = FieldNote.objects.create(
+            title="Studio draft", slug="studio-draft", status="draft", safeguarding_approved=True
+        )
+        FieldNote.objects.create(
+            title="Studio unapproved", slug="studio-unapproved", status="published", safeguarding_approved=False
+        )
+        self.login_staff()
+
+        studio_list = self.client.get("/api/studio/field-notes/")
+        self.assertEqual(len(studio_list.data), 2)
+        detail = self.client.get(f"/api/studio/field-notes/{draft.id}/")
+        self.assertEqual(detail.status_code, status.HTTP_200_OK)
+        self.assertEqual(detail.data["status"], "draft")
+
+        public_list = self.client.get("/api/field-notes/")
+        self.assertEqual(len(public_list.data), 0)
+
+    def test_manifest_describes_resources_fields_and_filters(self):
+        self.login_staff()
+        response = self.client.get("/api/studio/manifest/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(json.loads(response.content), response.data)
+        self.assertEqual(
+            [group["key"] for group in response.data["groups"]], ["content", "site", "submissions"]
+        )
+        resources = {item["key"]: item for item in response.data["resources"]}
+        self.assertEqual(
+            set(resources),
+            {
+                "pages", "page-sections", "settings", "themes", "brand", "media-assets",
+                "activities", "contributions", "reports", "field-notes", "support-requests",
+                "volunteer-opportunities", "team-members", "enquiries", "newsletter-subscribers",
+                "volunteer-interests", "support-offers",
+            },
+        )
+        self.assertEqual(resources["activities"]["label"], "Activities")
+        self.assertEqual(
+            resources["volunteer-opportunities"]["label"], "Volunteer Opportunities"
+        )
+        self.assertEqual(resources["enquiries"]["label"], "Enquiries")
+        self.assertEqual(resources["team-members"]["label"], "Team Members")
+        self.assertEqual(resources["team-members"]["singularLabel"], "Team Member")
+        self.assertIn("name", resources["team-members"]["listFields"])
+        self.assertIn("archive", resources["field-notes"]["actions"])
+        self.assertIn("resolved", resources["enquiries"]["actions"])
+        self.assertEqual(resources["field-notes"]["singularLabel"], "Field Note")
+        self.assertEqual(
+            resources["volunteer-opportunities"]["singularLabel"], "Volunteer Opportunity"
+        )
+        note = resources["field-notes"]
+        self.assertEqual(note["endpoint"], "/api/studio/field-notes/")
+        self.assertIn("status", note["filters"])
+        self.assertIn("title", note["listFields"])
+        activities = next(field for field in note["fields"] if field["name"] == "activities")
+        self.assertEqual(activities["type"], "relation")
+        self.assertEqual(activities["relatedResource"], "activities")
+        status_field = next(field for field in note["fields"] if field["name"] == "status")
+        self.assertEqual(status_field["type"], "select")
+        self.assertIn({"value": "draft", "label": "Draft"}, status_field["choices"])
+        primary = next(field for field in resources["themes"]["fields"] if field["name"] == "primary")
+        self.assertEqual(primary["widget"], "color")
+        enquiry_status = next(
+            field for field in resources["enquiries"]["fields"] if field["name"] == "status"
+        )
+        self.assertEqual(enquiry_status["default"], "new")
+
+    def test_dashboard_matches_admin_counts_with_studio_urls(self):
+        Page.objects.create(
+            slug="live", title="Live", status="published", safeguarding_approved=True
+        )
+        FieldNote.objects.create(
+            title="Needs review", slug="needs-review", status="draft", safeguarding_approved=False
+        )
+        MediaAsset.objects.create(
+            title="Photo", file_url="https://example.com/photo.jpg", safeguarding_approved=False
+        )
+        from .models import Enquiry
+
+        Enquiry.objects.create(
+            name="Writer", email="writer@example.com", enquiry_type="general", message="Hello", consent=True
+        )
+        self.login_staff()
+
+        response = self.client.get("/api/studio/dashboard/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data["metrics"]), 4)
+        self.assertTrue(all(item["url"].startswith("/studio/resources/") for item in response.data["metrics"]))
+        self.assertEqual(response.data["metrics"][0]["value"], 1)
+        self.assertEqual(response.data["pending_review"], 2)
+        self.assertTrue(any("Writer" in item["title"] for item in response.data["recent_records"]))
+        self.assertTrue(any("safeguarding" in item["note"] for item in response.data["attention"]))
+
+    def test_bulk_actions(self):
+        first = FieldNote.objects.create(title="One", slug="bulk-one", status="draft")
+        second = FieldNote.objects.create(title="Two", slug="bulk-two", status="draft")
+        self.login_staff()
+
+        response = self.client.post(
+            "/api/studio/bulk/",
+            {"resource": "field-notes", "ids": [first.id, second.id], "action": "publish"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data, {"updated": 2})
+        self.assertEqual(FieldNote.objects.filter(status="published").count(), 2)
+
+        invalid = self.client.post(
+            "/api/studio/bulk/", {"resource": "unknown", "ids": [first.id], "action": "publish"}, format="json"
+        )
+        self.assertEqual(invalid.status_code, status.HTTP_400_BAD_REQUEST)
+
+        theme = Theme.objects.create(name="Theme", slug="studio-theme")
+        activated = self.client.post(
+            "/api/studio/bulk/", {"resource": "themes", "ids": [theme.id], "action": "activate"}, format="json"
+        )
+        self.assertEqual(activated.data, {"updated": 1})
+        theme.refresh_from_db()
+        self.assertTrue(theme.is_active)
+
+    def test_bulk_actions_cover_archive_and_submission_statuses(self):
+        from .models import Enquiry
+
+        note = FieldNote.objects.create(title="Archive me", slug="archive-me", status="published")
+        enquiry = Enquiry.objects.create(
+            name="Review me",
+            email="review@example.com",
+            enquiry_type="general",
+            message="Hello",
+            consent=True,
+        )
+        self.login_staff()
+
+        archived = self.client.post(
+            "/api/studio/bulk/",
+            {"resource": "field-notes", "ids": [note.id], "action": "archive"},
+            format="json",
+        )
+        self.assertEqual(archived.data, {"updated": 1})
+        note.refresh_from_db()
+        self.assertEqual(note.status, "archived")
+
+        for action, expected in (("in_progress", "in_progress"), ("resolved", "resolved")):
+            response = self.client.post(
+                "/api/studio/bulk/",
+                {"resource": "enquiries", "ids": [enquiry.id], "action": action},
+                format="json",
+            )
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            enquiry.refresh_from_db()
+            self.assertEqual(enquiry.status, expected)
+
+    def test_studio_crud_writes_audit_logs(self):
+        self.login_staff()
+        created = self.client.post(
+            "/api/studio/field-notes/",
+            {
+                "title": "Logged note",
+                "slug": "logged-note",
+                "summary": "Original summary",
+                "status": "draft",
+                "safeguarding_approved": False,
+            },
+            format="json",
+        )
+        self.assertEqual(created.status_code, status.HTTP_201_CREATED, created.data)
+        record_id = str(created.data["id"])
+
+        create_log = StudioLog.objects.filter(action="create", record_id=record_id).first()
+        self.assertIsNotNone(create_log)
+        self.assertEqual(create_log.user, self.user)
+        self.assertEqual(create_log.resource_key, "field-notes")
+        self.assertEqual(create_log.record_label, "Logged note")
+
+        updated = self.client.patch(
+            f"/api/studio/field-notes/{created.data['id']}/",
+            {
+                "summary": "Reviewed summary",
+                "status": "published",
+                "safeguarding_approved": True,
+            },
+            format="json",
+        )
+        self.assertEqual(updated.status_code, status.HTTP_200_OK, updated.data)
+
+        publish_log = StudioLog.objects.filter(action="publish", record_id=record_id).order_by("-id").first()
+        self.assertIsNotNone(publish_log)
+        changed_fields = {item["field"]: item for item in publish_log.changes}
+        self.assertIn("status", changed_fields)
+        self.assertEqual(changed_fields["status"]["to"], "published")
+        self.assertIn("safeguarding_approved", changed_fields)
+
+        deleted = self.client.delete(f"/api/studio/field-notes/{created.data['id']}/")
+        self.assertEqual(deleted.status_code, status.HTTP_204_NO_CONTENT)
+        delete_log = StudioLog.objects.filter(action="delete", record_id=record_id).first()
+        self.assertIsNotNone(delete_log)
+        self.assertEqual(delete_log.record_label, "Logged note")
+
+    def test_logs_endpoint_is_staff_only_and_filterable(self):
+        note = FieldNote.objects.create(title="Searchable note", slug="searchable-note", status="draft")
+        self.login_staff()
+        self.client.post(
+            "/api/studio/bulk/",
+            {"resource": "field-notes", "ids": [note.id], "action": "publish"},
+            format="json",
+        )
+
+        response = self.client.get(
+            "/api/studio/logs/", {"resource": "field-notes", "action": "publish", "q": "Searchable"}
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["recordLabel"], "Searchable note")
+        self.assertEqual(response.data["results"][0]["actionLabel"], "Published")
+        self.assertTrue(response.data["actions"])
+        self.assertTrue(response.data["resources"])
+
+        self.client.logout()
+        self.client.force_login(self.non_staff)
+        denied = self.client.get("/api/studio/logs/")
+        self.assertEqual(denied.status_code, status.HTTP_403_FORBIDDEN)
+
+    def test_authentication_and_password_changes_are_logged(self):
+        StudioLog.objects.all().delete()
+        failed = self.client.post(
+            "/api/studio/login/",
+            {"username": self.user.username, "password": "definitely-wrong"},
+            format="json",
+        )
+        self.assertEqual(failed.status_code, status.HTTP_401_UNAUTHORIZED)
+        self.assertTrue(StudioLog.objects.filter(action="login_failed").exists())
+
+        signed_in = self.client.post(
+            "/api/studio/login/",
+            {"username": self.user.username, "password": self.password},
+            format="json",
+        )
+        self.assertEqual(signed_in.status_code, status.HTTP_200_OK)
+        self.assertTrue(StudioLog.objects.filter(action="login", username=self.user.username).exists())
+
+        changed = self.client.post(
+            "/api/studio/password/",
+            {"old_password": self.password, "new_password": "Brand-New-Passphrase-2026!"},
+            format="json",
+        )
+        self.assertEqual(changed.status_code, status.HTTP_200_OK)
+        self.assertTrue(StudioLog.objects.filter(action="password_change").exists())
+
+        signed_out = self.client.post("/api/studio/logout/", {}, format="json")
+        self.assertEqual(signed_out.status_code, status.HTTP_200_OK)
+        self.assertTrue(StudioLog.objects.filter(action="logout").exists())
+
+    def test_team_member_crud_in_studio(self):
+        self.login_staff()
+        created = self.client.post(
+            "/api/studio/team-members/",
+            {
+                "name": "New Team Member",
+                "role": "Community lead",
+                "description": "Supports local visits.",
+                "order": 4,
+                "status": "draft",
+                "safeguarding_approved": False,
+            },
+            format="json",
+        )
+        self.assertEqual(created.status_code, status.HTTP_201_CREATED, created.data)
+        member_id = created.data["id"]
+
+        studio_list = self.client.get("/api/studio/team-members/", {"search": "community lead"})
+        self.assertEqual(len(studio_list.data), 1)
+
+        published = self.client.patch(
+            f"/api/studio/team-members/{member_id}/",
+            {"status": "published", "safeguarding_approved": True},
+            format="json",
+        )
+        self.assertEqual(published.status_code, status.HTTP_200_OK)
+
+        public = self.client.get("/api/team/")
+        self.assertEqual(len(public.data), 1)
+        self.assertEqual(public.data[0]["name"], "New Team Member")
+
+        deleted = self.client.delete(f"/api/studio/team-members/{member_id}/")
+        self.assertEqual(deleted.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertEqual(self.client.get("/api/team/").data, [])
+
+    def test_global_studio_search_covers_multiple_resources(self):
+        Page.objects.create(
+            slug="orchard-page", title="Orchard Page", status="draft", safeguarding_approved=False
+        )
+        FieldNote.objects.create(
+            title="Orchard Note", slug="orchard-note", status="draft", safeguarding_approved=False
+        )
+        TeamMember.objects.create(name="Orchard Person", role="Lead", status="draft")
+        self.login_staff()
+
+        response = self.client.get("/api/studio/search/", {"q": "orchard"})
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        keys = {(item["resourceKey"], item["title"]) for item in response.data["results"]}
+        self.assertIn(("pages", "Orchard Page"), keys)
+        self.assertIn(("field-notes", "Orchard Note"), keys)
+        self.assertIn(("team-members", "Orchard Person"), keys)
+        self.assertTrue(all(item["to"].startswith("/studio/resources/") for item in response.data["results"]))
+
+        short = self.client.get("/api/studio/search/", {"q": "o"})
+        self.assertEqual(short.data, {"query": "o", "results": [], "total": 0})
+
+        self.client.logout()
+        anonymous = self.client.get("/api/studio/search/", {"q": "orchard"})
+        self.assertIn(anonymous.status_code, (401, 403))
+
+    def test_studio_preview_shows_unpublished_page_and_team_only_to_staff(self):
+        page = Page.objects.create(
+            slug="preview-story", title="Preview Story", status="draft", safeguarding_approved=False
+        )
+        PageSection.objects.create(page=page, label="Intro", body="<p>New draft copy</p>", order=1)
+        PageSection.objects.create(page=page, label="Our team", body="<p>Old team HTML</p>", order=7)
+        TeamMember.objects.create(
+            name="Preview Member", role="Lead", status="draft", safeguarding_approved=False
+        )
+        TeamMember.objects.create(
+            name="Live Member", status="published", safeguarding_approved=True
+        )
+        self.login_staff()
+
+        response = self.client.get("/api/studio/preview/preview-story/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["page"]["status"], "draft")
+        self.assertEqual(len(response.data["page"]["sections"]), 2)
+        self.assertEqual(
+            {member["name"] for member in response.data["team"]},
+            {"Preview Member", "Live Member"},
+        )
+
+        public = self.client.get("/api/pages/preview-story/")
+        self.assertEqual(public.status_code, status.HTTP_404_NOT_FOUND)
+
+        self.client.logout()
+        anonymous = self.client.get("/api/studio/preview/preview-story/")
+        self.assertIn(anonymous.status_code, (401, 403))
+
+    @override_settings(SUPABASE_URL="", SUPABASE_SERVICE_ROLE_KEY="")
+    def test_upload_degrades_without_supabase_credentials(self):
+        self.login_staff()
+        response = self.client.post(
+            "/api/studio/upload/",
+            {
+                "title": "Photo",
+                "file": SimpleUploadedFile("photo.png", b"image-bytes", content_type="image/png"),
+                "safeguarding_confirmed": "true",
+            },
+            format="multipart",
+        )
+        self.assertEqual(response.status_code, status.HTTP_503_SERVICE_UNAVAILABLE)
+        self.assertIn("not configured", response.data["detail"])
+        self.assertEqual(MediaAsset.objects.count(), 0)
+
+    @override_settings(SUPABASE_URL="https://supabase.example", SUPABASE_SERVICE_ROLE_KEY="service-key")
+    def test_upload_records_approved_media_asset(self):
+        self.login_staff()
+        uploaded = {
+            "path": "2026/11/photo.png",
+            "public_url": "https://supabase.example/storage/v1/object/public/254-active-love/2026/11/photo.png",
+            "content_type": "image/png",
+        }
+        with patch("api.studio.storage.upload_file", return_value=uploaded) as mocked:
+            response = self.client.post(
+                "/api/studio/upload/",
+                {
+                    "title": "Approved photo",
+                    "file": SimpleUploadedFile("photo.png", b"image-bytes", content_type="image/png"),
+                    "alt_text": "Community gathering",
+                    "safeguarding_confirmed": "true",
+                },
+                format="multipart",
+            )
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        mocked.assert_called_once()
+        asset = MediaAsset.objects.get(title="Approved photo")
+        self.assertTrue(asset.safeguarding_approved)
+        self.assertEqual(asset.status, "published")
+        self.assertEqual(asset.storage_path, uploaded["path"])
+
+    def test_password_change_and_keep_session(self):
+        self.login_staff()
+        wrong = self.client.post(
+            "/api/studio/password/",
+            {"old_password": "not-the-old-password", "new_password": "Brand-New-Passphrase-2026!"},
+            format="json",
+        )
+        self.assertEqual(wrong.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("old_password", wrong.data)
+
+        response = self.client.post(
+            "/api/studio/password/",
+            {"old_password": self.password, "new_password": "Brand-New-Passphrase-2026!"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data, {"detail": "Password updated."})
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password("Brand-New-Passphrase-2026!"))
+        self.assertTrue(self.client.get("/api/studio/session/").data["authenticated"])
+
+    def test_admin_routes_are_gone(self):
+        self.assertEqual(self.client.get("/admin/").status_code, 404)
+        self.assertEqual(self.client.get("/admin/login/").status_code, 404)
+        self.assertEqual(self.client.get("/admin/storage/upload/").status_code, 404)
+
+
+class ThemeAndBrandTests(APITestCase):
+    def test_active_theme_exposes_css_variables(self):
+        from .models import Theme
+
+        theme = Theme.objects.create(name="Green", slug="green", is_active=True, primary="#186D50")
+        response = self.client.get("/api/themes/active/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["slug"], "green")
+        self.assertEqual(response.data["variables"]["--purple"], "#186D50")
+
+        replacement = Theme.objects.create(name="Purple", slug="purple", is_active=True, primary="#AC40B0")
+        theme.refresh_from_db()
+        self.assertFalse(theme.is_active)
+        self.assertTrue(replacement.is_active)
+
+    def test_active_brand_exposes_logo_and_favicon_urls(self):
+        from .models import BrandAsset
+
+        media_root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, media_root)
+        with override_settings(MEDIA_ROOT=media_root):
+            brand = BrandAsset.objects.create(
+                name="Primary logo",
+                logo=SimpleUploadedFile("logo.png", b"image-bytes", content_type="image/png"),
+                favicon=SimpleUploadedFile("favicon.png", b"image-bytes", content_type="image/png"),
+                alt_text="254 Active Love",
+                is_active=True,
+            )
+            response = self.client.get("/api/brand/active/")
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertEqual(response.data["alt_text"], "254 Active Love")
+            self.assertIn("/media/brand/", response.data["logo_url"])
+            self.assertIn("favicon.png", response.data["favicon_url"])
+            self.assertTrue(brand.logo.name.startswith("brand/"))
