@@ -1,12 +1,14 @@
 import { useEffect } from 'react'
+import { getSiteSetting } from './siteBranding'
 
-const DEFAULT_TITLE = '254 Active Love | Love in Action'
-const DEFAULT_DESCRIPTION =
-  '254 Active Love is a Kenyan community-based organisation supporting children’s homes through compassion, practical support and community involvement.'
+export function useDocumentMeta(title = '', description = '') {
+  const organisationName = getSiteSetting('organisation_name')
+  const tagline = getSiteSetting('tagline')
+  const defaultTitle = [organisationName, tagline].filter(Boolean).join(' | ')
+  const defaultDescription = description || ''
 
-export function useDocumentMeta(title = DEFAULT_TITLE, description = DEFAULT_DESCRIPTION) {
   useEffect(() => {
-    document.title = title || DEFAULT_TITLE
+    document.title = title || defaultTitle
 
     let descriptionTag = document.querySelector('meta[name="description"]')
     if (!descriptionTag) {
@@ -14,7 +16,7 @@ export function useDocumentMeta(title = DEFAULT_TITLE, description = DEFAULT_DES
       descriptionTag.setAttribute('name', 'description')
       document.head.appendChild(descriptionTag)
     }
-    descriptionTag.setAttribute('content', description || DEFAULT_DESCRIPTION)
+    descriptionTag.setAttribute('content', defaultDescription)
 
     let jsonLd = document.getElementById('active-love-json-ld')
     if (!jsonLd) {
@@ -26,9 +28,9 @@ export function useDocumentMeta(title = DEFAULT_TITLE, description = DEFAULT_DES
     jsonLd.textContent = JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      name: '254 Active Love',
-      slogan: 'Love is more than a feeling. It shows up.',
-      description: DEFAULT_DESCRIPTION,
+      name: organisationName,
+      slogan: tagline,
+      description: defaultDescription,
     })
-  }, [title, description])
+  }, [title, defaultTitle, defaultDescription, organisationName, tagline])
 }

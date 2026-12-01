@@ -100,6 +100,23 @@ class SiteSetting(models.Model):
         return self.label
 
 
+class UiString(models.Model):
+    """An editable runtime label or message used by the public site and studio."""
+
+    key = models.SlugField(max_length=160, unique=True)
+    value = models.TextField()
+    description = models.TextField(blank=True)
+    category = models.CharField(max_length=40, default="common", db_index=True)
+    is_active = models.BooleanField(default=True, db_index=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["key"]
+
+    def __str__(self):
+        return self.key
+
+
 HEX_COLOR = RegexValidator(
     r"^#[0-9A-Fa-f]{6}$",
     "Use a six-digit hex colour, for example #AC40B0.",

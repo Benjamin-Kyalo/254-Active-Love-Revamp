@@ -18,6 +18,7 @@ urlpatterns = [
     path("pages/<slug:slug>/", views.PageDetailAPIView.as_view(), name="api-page-detail"),
     path("team/", views.TeamMemberListAPIView.as_view(), name="api-team"),
     path("settings/", views.SiteSettingListAPIView.as_view(), name="api-settings"),
+    path("ui-strings/", views.UiStringView.as_view(), name="api-ui-strings"),
     path("themes/active/", views.ActiveThemeAPIView.as_view(), name="api-active-theme"),
     path("brand/active/", views.ActiveBrandAPIView.as_view(), name="api-active-brand"),
     path("field-notes/", views.FieldNoteListAPIView.as_view(), name="api-field-notes"),

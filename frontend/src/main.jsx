@@ -5,9 +5,10 @@ import './styles.css'
 import App from './App'
 import { SessionProvider } from './auth'
 import { loadSiteBranding } from './siteBranding'
+import { loadUiStrings } from './uiStrings'
 
 async function start() {
-  await loadSiteBranding()
+  await Promise.all([loadSiteBranding(), loadUiStrings()])
   ReactDOM.createRoot(document.getElementById('root')).render(
     <React.StrictMode>
       <BrowserRouter>

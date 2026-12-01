@@ -1,9 +1,17 @@
 import { getJSON } from './api'
 
-let cached = { theme: null, brand: null }
+let cached = { theme: null, brand: null, settings: {} }
 
 export function getBranding() {
   return cached
+}
+
+export function getSiteSettings() {
+  return cached.settings || {}
+}
+
+export function getSiteSetting(key, fallback = '') {
+  return getSiteSettings()[key] ?? fallback
 }
 
 export function withAlpha(hex, alpha) {
@@ -37,13 +45,18 @@ export function applyFavicon(brand) {
 }
 
 export async function loadSiteBranding() {
-  const [themeResult, brandResult] = await Promise.allSettled([
+  const [themeResult, brandResult, settingsResult] = await Promise.allSettled([
     getJSON('themes/active/'),
     getJSON('brand/active/'),
+    getJSON('settings/'),
   ])
+  const settings = settingsResult.status === 'fulfilled' && Array.isArray(settingsResult.value)
+    ? Object.fromEntries(settingsResult.value.map((item) => [item.key, item.value]))
+    : {}
   cached = {
     theme: themeResult.status === 'fulfilled' ? themeResult.value : null,
     brand: brandResult.status === 'fulfilled' ? brandResult.value : null,
+    settings,
   }
   applyTheme(cached.theme)
   applyFavicon(cached.brand)

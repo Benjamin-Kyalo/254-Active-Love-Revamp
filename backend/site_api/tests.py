@@ -12,7 +12,18 @@ from django.test import TestCase, override_settings
 from rest_framework import status
 from rest_framework.test import APIClient, APITestCase
 
-from .models import Activity, FieldNote, MediaAsset, Page, PageSection, SiteSetting, StudioLog, TeamMember, Theme
+from .models import (
+    Activity,
+    FieldNote,
+    MediaAsset,
+    Page,
+    PageSection,
+    SiteSetting,
+    StudioLog,
+    TeamMember,
+    Theme,
+    UiString,
+)
 
 
 class PublicApiTests(APITestCase):
@@ -87,6 +98,15 @@ class PublicApiTests(APITestCase):
 
         search = self.client.get("/api/team/", {"search": "volunteer"})
         self.assertEqual(len(search.data), 1)
+
+    def test_only_active_ui_strings_are_public(self):
+        UiString.objects.create(key="public-test-label", value="Visible label", is_active=True)
+        UiString.objects.create(key="hidden-test-label", value="Hidden label", is_active=False)
+
+        response = self.client.get("/api/ui-strings/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["public-test-label"], "Visible label")
+        self.assertNotIn("hidden-test-label", response.data)
 
     def test_field_note_filters(self):
         response = self.client.get("/api/field-notes/", {"category": "visit", "year": "2026"})
@@ -325,7 +345,7 @@ class StudioApiTests(APITestCase):
         self.assertEqual(
             set(resources),
             {
-                "pages", "page-sections", "settings", "themes", "brand", "media-assets",
+                "pages", "page-sections", "settings", "ui-strings", "themes", "brand", "media-assets",
                 "activities", "contributions", "reports", "field-notes", "support-requests",
                 "volunteer-opportunities", "team-members", "enquiries", "newsletter-subscribers",
                 "volunteer-interests", "support-offers",
@@ -337,6 +357,8 @@ class StudioApiTests(APITestCase):
         )
         self.assertEqual(resources["enquiries"]["label"], "Enquiries")
         self.assertEqual(resources["team-members"]["label"], "Team Members")
+        self.assertEqual(resources["ui-strings"]["label"], "UI Strings")
+        self.assertIn("key", resources["ui-strings"]["listFields"])
         self.assertEqual(resources["team-members"]["singularLabel"], "Team Member")
         self.assertIn("name", resources["team-members"]["listFields"])
         self.assertIn("archive", resources["field-notes"]["actions"])

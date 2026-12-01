@@ -1,0 +1,5546 @@
+[
+  {
+    "model": "site_api.uistring",
+    "pk": 1,
+    "fields": {
+      "key": "ui-our-story-254-active-love",
+      "value": "Our Story | 254 Active Love",
+      "description": "Interface copy from App.jsx",
+      "category": "common",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 2,
+    "fields": {
+      "key": "ui-how-we-help-254-active-love",
+      "value": "How We Help | 254 Active Love",
+      "description": "Interface copy from App.jsx",
+      "category": "common",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 3,
+    "fields": {
+      "key": "ui-our-impact-254-active-love",
+      "value": "Our Impact | 254 Active Love",
+      "description": "Interface copy from App.jsx",
+      "category": "common",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 4,
+    "fields": {
+      "key": "ui-get-involved-254-active-love",
+      "value": "Get Involved | 254 Active Love",
+      "description": "Interface copy from App.jsx",
+      "category": "common",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 5,
+    "fields": {
+      "key": "ui-support-us-254-active-love",
+      "value": "Support Us | 254 Active Love",
+      "description": "Interface copy from App.jsx",
+      "category": "common",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 6,
+    "fields": {
+      "key": "ui-privacy-safeguarding-254-active-love",
+      "value": "Privacy & Safeguarding | 254 Active Love",
+      "description": "Interface copy from App.jsx",
+      "category": "common",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 7,
+    "fields": {
+      "key": "ui-this-account-does-not-have-studio-access",
+      "value": "This account does not have studio access.",
+      "description": "Interface copy from auth.jsx",
+      "category": "common",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 8,
+    "fields": {
+      "key": "ui-usesession-must-be-used-inside-sessionprovider",
+      "value": "useSession must be used inside SessionProvider",
+      "description": "Interface copy from auth.jsx",
+      "category": "common",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 9,
+    "fields": {
+      "key": "ui-checking-your-studio-session",
+      "value": "Checking your studio session…",
+      "description": "Interface copy from auth.jsx",
+      "category": "common",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 10,
+    "fields": {
+      "key": "ui-loading",
+      "value": "Loading…",
+      "description": "Interface copy from components/AsyncState.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 11,
+    "fields": {
+      "key": "ui-we-could-not-load-this-section-please-try-again",
+      "value": "We could not load this section. Please try again.",
+      "description": "Interface copy from components/AsyncState.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 12,
+    "fields": {
+      "key": "ui-async-state-async-state-error",
+      "value": "async-state async-state--error",
+      "description": "Interface copy from components/AsyncState.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 13,
+    "fields": {
+      "key": "ui-nothing-to-show-yet",
+      "value": "Nothing to show yet",
+      "description": "Interface copy from components/AsyncState.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 14,
+    "fields": {
+      "key": "ui-search",
+      "value": "Search…",
+      "description": "Interface copy from components/FilterBar.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 15,
+    "fields": {
+      "key": "ui-search-2",
+      "value": "Search",
+      "description": "Interface copy from components/FilterBar.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 16,
+    "fields": {
+      "key": "ui-select",
+      "value": "Select…",
+      "description": "Interface copy from components/FormFields.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 17,
+    "fields": {
+      "key": "ui-website",
+      "value": "Website",
+      "description": "Interface copy from components/FormFields.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 18,
+    "fields": {
+      "key": "ui-please-enter-your-name",
+      "value": "Please enter your name.",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 19,
+    "fields": {
+      "key": "ui-please-enter-your-email-address",
+      "value": "Please enter your email address.",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 20,
+    "fields": {
+      "key": "ui-please-enter-a-valid-email-address",
+      "value": "Please enter a valid email address.",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 21,
+    "fields": {
+      "key": "ui-please-agree-to-the-privacy-policy",
+      "value": "Please agree to the privacy policy.",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 22,
+    "fields": {
+      "key": "ui-please-choose-an-enquiry-type",
+      "value": "Please choose an enquiry type.",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 23,
+    "fields": {
+      "key": "ui-please-enter-your-message",
+      "value": "Please enter your message.",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 24,
+    "fields": {
+      "key": "ui-thank-you-your-enquiry-has-been-received",
+      "value": "Thank you. Your enquiry has been received.",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 25,
+    "fields": {
+      "key": "ui-name",
+      "value": "Name",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 26,
+    "fields": {
+      "key": "ui-email",
+      "value": "Email",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 27,
+    "fields": {
+      "key": "ui-phone",
+      "value": "Phone",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 28,
+    "fields": {
+      "key": "ui-organisation",
+      "value": "Organisation",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 29,
+    "fields": {
+      "key": "ui-enquiry-type",
+      "value": "Enquiry type",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 30,
+    "fields": {
+      "key": "ui-general-enquiry",
+      "value": "General enquiry",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 31,
+    "fields": {
+      "key": "ui-volunteer-enquiry",
+      "value": "Volunteer enquiry",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 32,
+    "fields": {
+      "key": "ui-partnership-enquiry",
+      "value": "Partnership enquiry",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 33,
+    "fields": {
+      "key": "ui-donation-enquiry",
+      "value": "Donation enquiry",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 34,
+    "fields": {
+      "key": "ui-support-request",
+      "value": "Support request",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 35,
+    "fields": {
+      "key": "ui-other",
+      "value": "Other",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 36,
+    "fields": {
+      "key": "ui-message",
+      "value": "Message",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 37,
+    "fields": {
+      "key": "ui-i-agree-to-the-privacy-policy-and-consent-to-my-details-being-used-to-respond-to",
+      "value": "I agree to the privacy policy and consent to my details being used to respond to this enquiry.",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 38,
+    "fields": {
+      "key": "ui-button-button-primary",
+      "value": "button button--primary",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 39,
+    "fields": {
+      "key": "ui-sending",
+      "value": "Sending…",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 40,
+    "fields": {
+      "key": "ui-send-enquiry",
+      "value": "Send enquiry",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 41,
+    "fields": {
+      "key": "ui-please-agree-to-receive-updates",
+      "value": "Please agree to receive updates.",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 42,
+    "fields": {
+      "key": "ui-you-are-on-the-list-thank-you",
+      "value": "You are on the list. Thank you.",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 43,
+    "fields": {
+      "key": "ui-email-address",
+      "value": "Email address",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 44,
+    "fields": {
+      "key": "ui-joining",
+      "value": "Joining…",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 45,
+    "fields": {
+      "key": "ui-join-the-list",
+      "value": "Join the list",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 46,
+    "fields": {
+      "key": "ui-i-agree-to-receive-occasional-updates-from-254-active-love",
+      "value": "I agree to receive occasional updates from 254 Active Love.",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 47,
+    "fields": {
+      "key": "ui-thank-you-for-registering-your-interest",
+      "value": "Thank you for registering your interest.",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 48,
+    "fields": {
+      "key": "ui-opportunity",
+      "value": "Opportunity",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 49,
+    "fields": {
+      "key": "ui-general-interest",
+      "value": "General interest",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 50,
+    "fields": {
+      "key": "ui-how-would-you-like-to-help",
+      "value": "How would you like to help?",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 51,
+    "fields": {
+      "key": "ui-i-agree-to-the-privacy-policy",
+      "value": "I agree to the privacy policy.",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 52,
+    "fields": {
+      "key": "ui-register-interest",
+      "value": "Register interest",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 53,
+    "fields": {
+      "key": "ui-thank-you-your-offer-has-been-recorded",
+      "value": "Thank you. Your offer has been recorded.",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 54,
+    "fields": {
+      "key": "ui-general-offer",
+      "value": "General offer",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 55,
+    "fields": {
+      "key": "ui-what-can-you-offer",
+      "value": "What can you offer?",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 56,
+    "fields": {
+      "key": "ui-offer-support",
+      "value": "Offer support",
+      "description": "Interface copy from components/Forms.jsx",
+      "category": "form",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 57,
+    "fields": {
+      "key": "ui-m8-6h12m8-12h12m8-18h8",
+      "value": "M8 6h12M8 12h12M8 18h8",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 58,
+    "fields": {
+      "key": "ui-m4-6h-01m4-12h-01m4-18h-01",
+      "value": "M4 6h.01M4 12h.01M4 18h.01",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 59,
+    "fields": {
+      "key": "ui-m7-3h7l5-5v13h7z",
+      "value": "M7 3h7l5 5v13H7z",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 60,
+    "fields": {
+      "key": "ui-m14-3v5h5",
+      "value": "M14 3v5h5",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 61,
+    "fields": {
+      "key": "ui-m10-13h6m10-17h4",
+      "value": "M10 13h6M10 17h4",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 62,
+    "fields": {
+      "key": "ui-m12-16v4",
+      "value": "M12 16V4",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 63,
+    "fields": {
+      "key": "ui-m7-9-5-5-5-5",
+      "value": "m7 9 5-5 5 5",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 64,
+    "fields": {
+      "key": "ui-m4-16v3a2-2-0-0-0-2-2h12a2-2-0-0-0-2-2v-3",
+      "value": "M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 65,
+    "fields": {
+      "key": "ui-m4-21a8-8-0-0-1-16-0",
+      "value": "M4 21a8 8 0 0 1 16 0",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 66,
+    "fields": {
+      "key": "ui-m4-7h16m4-12h16m4-17h16",
+      "value": "M4 7h16M4 12h16M4 17h16",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 67,
+    "fields": {
+      "key": "ui-m6-6-12-12m18-6-6-18",
+      "value": "m6 6 12 12M18 6 6 18",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 68,
+    "fields": {
+      "key": "ui-m20-20-4-4",
+      "value": "m20 20-4-4",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 69,
+    "fields": {
+      "key": "ui-m12-11v5m12-8h-01",
+      "value": "M12 11v5M12 8h.01",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 70,
+    "fields": {
+      "key": "ui-m10-3-4-3-2-8-17-2a2-2-0-0-0-4-5-20h15a2-2-0-0-0-1-7-2-8l13-7-4-3a2-2-0-0-0-3-4-",
+      "value": "M10.3 4.3 2.8 17.2A2 2 0 0 0 4.5 20h15a2 2 0 0 0 1.7-2.8L13.7 4.3a2 2 0 0 0-3.4 0Z",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 71,
+    "fields": {
+      "key": "ui-m12-9v4m12-17h-01",
+      "value": "M12 9v4M12 17h.01",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 72,
+    "fields": {
+      "key": "ui-m5-13-4-4l19-7",
+      "value": "m5 13 4 4L19 7",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 73,
+    "fields": {
+      "key": "ui-m19-12h5",
+      "value": "M19 12H5",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 74,
+    "fields": {
+      "key": "ui-m12-19-7-7-7-7",
+      "value": "m12 19-7-7 7-7",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 75,
+    "fields": {
+      "key": "ui-m5-12h14",
+      "value": "M5 12h14",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 76,
+    "fields": {
+      "key": "ui-m12-5-7-7-7-7",
+      "value": "m12 5 7 7-7 7",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 77,
+    "fields": {
+      "key": "ui-m14-4h6v6",
+      "value": "M14 4h6v6",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 78,
+    "fields": {
+      "key": "ui-m20-4-11-13",
+      "value": "M20 4 11 13",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 79,
+    "fields": {
+      "key": "ui-m18-14v5a1-1-0-0-1-1-1h5a1-1-0-0-1-1-1v7a1-1-0-0-1-1-1h5",
+      "value": "M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 80,
+    "fields": {
+      "key": "ui-m3-11-9-7-9-7",
+      "value": "m3 11 9-7 9 7",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 81,
+    "fields": {
+      "key": "ui-m5-10v10h14v10",
+      "value": "M5 10v10h14V10",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 82,
+    "fields": {
+      "key": "ui-m10-20v-6h4v6",
+      "value": "M10 20v-6h4v6",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 83,
+    "fields": {
+      "key": "ui-m12-6c-2-1-5-4-5-2-9-1v13c4-5-1-7-0-5-9-1-2-1-5-4-5-2-9-1v5c-4-5-1-7-0-5-9-1z",
+      "value": "M12 6c-2-1.5-4.5-2-9-1v13c4.5-1 7-0.5 9 1 2-1.5 4.5-2 9-1V5c-4.5-1-7-0.5-9 1Z",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 84,
+    "fields": {
+      "key": "ui-m12-6v13",
+      "value": "M12 6v13",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 85,
+    "fields": {
+      "key": "ui-m12-20s-7-4-4-7-9a4-4-0-0-1-7-2-6a4-4-0-0-1-19-11c0-4-6-7-9-7-9z",
+      "value": "M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 86,
+    "fields": {
+      "key": "ui-m12-7v5m12-15h-01",
+      "value": "M12 7v5M12 15h.01",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 87,
+    "fields": {
+      "key": "ui-m6-3h11a2-2-0-0-1-2-2v16h6a2-2-0-0-1-2-2v5a2-2-0-0-1-2-2z",
+      "value": "M6 3h11a2 2 0 0 1 2 2v16H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 88,
+    "fields": {
+      "key": "ui-m9-8h7m9-12h7m9-16h4",
+      "value": "M9 8h7M9 12h7M9 16h4",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 89,
+    "fields": {
+      "key": "ui-m4-5h2m4-10h2m4-15h2",
+      "value": "M4 5h2M4 10h2M4 15h2",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 90,
+    "fields": {
+      "key": "ui-m3-20a6-6-0-0-1-12-0",
+      "value": "M3 20a6 6 0 0 1 12 0",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 91,
+    "fields": {
+      "key": "ui-m15-15a5-5-0-0-1-6-5",
+      "value": "M15 15a5 5 0 0 1 6 5",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 92,
+    "fields": {
+      "key": "ui-m4-7-8-6-8-6",
+      "value": "m4 7 8 6 8-6",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 93,
+    "fields": {
+      "key": "ui-m8-3v4m16-3v4m3-10h18",
+      "value": "M8 3v4M16 3v4M3 10h18",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 94,
+    "fields": {
+      "key": "ui-m12-21s-7-6-7-11a7-7-0-1-1-14-0c0-5-7-11-7-11z",
+      "value": "M12 21s-7-6-7-11a7 7 0 1 1 14 0c0 5-7 11-7 11Z",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 95,
+    "fields": {
+      "key": "ui-m3-12v4a1-1-0-0-1-1-1h8l9-9-9-9-9-9z",
+      "value": "M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 96,
+    "fields": {
+      "key": "ui-m3-5h18l-7-8v6l-4-2v-8l3-5z",
+      "value": "M3 5h18l-7 8v6l-4 2v-8L3 5Z",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 97,
+    "fields": {
+      "key": "ui-m3-12a9-9-0-1-0-3-6-7",
+      "value": "M3 12a9 9 0 1 0 3-6.7",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 98,
+    "fields": {
+      "key": "ui-m3-4v5h5",
+      "value": "M3 4v5h5",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 99,
+    "fields": {
+      "key": "ui-m12-8v4l3-2",
+      "value": "M12 8v4l3 2",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 100,
+    "fields": {
+      "key": "ui-m12-7v5l3-2",
+      "value": "M12 7v5l3 2",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 101,
+    "fields": {
+      "key": "ui-m12-5v14m5-12h14",
+      "value": "M12 5v14M5 12h14",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 102,
+    "fields": {
+      "key": "ui-m4-20h4l10-10-4-4l4-16v4z",
+      "value": "M4 20h4l10-10-4-4L4 16v4Z",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 103,
+    "fields": {
+      "key": "ui-m13-7-4-4",
+      "value": "m13 7 4 4",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 104,
+    "fields": {
+      "key": "ui-m4-7h16m9-7v4h6v3m6-7l1-13h10l1-13",
+      "value": "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 105,
+    "fields": {
+      "key": "ui-m10-11v5m14-11v5",
+      "value": "M10 11v5M14 11v5",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 106,
+    "fields": {
+      "key": "ui-m5-3h11l4-4v14h5z",
+      "value": "M5 3h11l4 4v14H5z",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 107,
+    "fields": {
+      "key": "ui-m9-3v6h7v3m8-21v-7h8v7",
+      "value": "M9 3v6h7V3M8 21v-7h8v7",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 108,
+    "fields": {
+      "key": "ui-m15-4h4a1-1-0-0-1-1-1v14a1-1-0-0-1-1-1h-4",
+      "value": "M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 109,
+    "fields": {
+      "key": "ui-m12-8-8-12l4-4m8-12h9",
+      "value": "M12 8 8 12l4 4M8 12h9",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 110,
+    "fields": {
+      "key": "ui-m12-2v3m12-19v3m4-2-4-2l2-1-2-1m17-7-17-7l2-1-2-1m2-12h3m19-12h3m4-2-19-8l2-1-2-",
+      "value": "M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 111,
+    "fields": {
+      "key": "ui-m12-3a9-9-0-0-0-0-18h2a2-2-0-0-0-1-7-3-1-2-2-0-0-1-1-7-3-1h19a2-2-0-0-0-2-2a9-9-",
+      "value": "M12 3a9 9 0 0 0 0 18h2a2 2 0 0 0 1.7-3.1 2 2 0 0 1 1.7-3.1H19a2 2 0 0 0 2-2A9 9 0 0 0 12 3Z",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 112,
+    "fields": {
+      "key": "ui-m7-5-11h-01m10-7-5h-01m15-8h-01m17-5-11-5h-01",
+      "value": "M7.5 11h.01M10 7.5h.01M15 8h.01M17.5 11.5h.01",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 113,
+    "fields": {
+      "key": "ui-m12-3-5-6v5c0-4-5-3-8-7-10-4-2-7-5-5-7-10v6l-7-3z",
+      "value": "M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 114,
+    "fields": {
+      "key": "ui-m9-12-2-2-4-4",
+      "value": "m9 12 2 2 4-4",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 115,
+    "fields": {
+      "key": "ui-m4-4h16l2-10v6h2v-6l4-4z",
+      "value": "M4 4h16l2 10v6H2v-6L4 4Z",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 116,
+    "fields": {
+      "key": "ui-m2-14h5l1-2h8l1-2h5",
+      "value": "M2 14h5l1 2h8l1-2h5",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 117,
+    "fields": {
+      "key": "ui-m10-13a5-5-0-0-0-7-0l2-2a5-5-0-0-0-7-7l-1-1",
+      "value": "M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 118,
+    "fields": {
+      "key": "ui-m14-11a5-5-0-0-0-7-0l-2-2a5-5-0-0-0-7-7l1-1",
+      "value": "M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 119,
+    "fields": {
+      "key": "ui-community-outreach",
+      "value": "community outreach",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 120,
+    "fields": {
+      "key": "ui-field-note",
+      "value": "field note",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 121,
+    "fields": {
+      "key": "ui-field-notes",
+      "value": "field notes",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 122,
+    "fields": {
+      "key": "ui-volunteer-opportunity",
+      "value": "volunteer opportunity",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 123,
+    "fields": {
+      "key": "ui-team-member",
+      "value": "team member",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 124,
+    "fields": {
+      "key": "ui-media-asset",
+      "value": "media asset",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 125,
+    "fields": {
+      "key": "ui-0-0-24-24",
+      "value": "0 0 24 24",
+      "description": "Interface copy from components/Icon.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 126,
+    "fields": {
+      "key": "ui-home",
+      "value": "HOME",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 127,
+    "fields": {
+      "key": "ui-our-story",
+      "value": "OUR STORY",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 128,
+    "fields": {
+      "key": "ui-how-we-help",
+      "value": "HOW WE HELP",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 129,
+    "fields": {
+      "key": "ui-field-notes-2",
+      "value": "FIELD NOTES",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 130,
+    "fields": {
+      "key": "ui-get-involved",
+      "value": "GET INVOLVED",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 131,
+    "fields": {
+      "key": "ui-contact",
+      "value": "CONTACT",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 132,
+    "fields": {
+      "key": "ui-escape",
+      "value": "Escape",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 133,
+    "fields": {
+      "key": "ui-container-site-header-inner",
+      "value": "container site-header__inner",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 134,
+    "fields": {
+      "key": "ui-primary-navigation",
+      "value": "Primary navigation",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 135,
+    "fields": {
+      "key": "ui-nav-link-is-active",
+      "value": "nav-link is-active",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 136,
+    "fields": {
+      "key": "ui-container-footer-grid",
+      "value": "container footer-grid",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 137,
+    "fields": {
+      "key": "ui-kicker-kicker-light",
+      "value": "kicker kicker--light",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 138,
+    "fields": {
+      "key": "ui-container-footer-bottom",
+      "value": "container footer-bottom",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 139,
+    "fields": {
+      "key": "ui-skip-to-content",
+      "value": "Skip to content",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 140,
+    "fields": {
+      "key": "ui-text",
+      "value": ") : (",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 141,
+    "fields": {
+      "key": "ui-active-love",
+      "value": "ACTIVE LOVE",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 142,
+    "fields": {
+      "key": "ui-love-in-action",
+      "value": "LOVE IN ACTION",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 143,
+    "fields": {
+      "key": "ui-toggle-navigation",
+      "value": "Toggle navigation",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 144,
+    "fields": {
+      "key": "ui-support-our-work",
+      "value": "SUPPORT OUR WORK",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 145,
+    "fields": {
+      "key": "ui-explore",
+      "value": "Explore",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 146,
+    "fields": {
+      "key": "ui-our-impact",
+      "value": "Our Impact",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 147,
+    "fields": {
+      "key": "ui-community-hub",
+      "value": "Community Hub",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 148,
+    "fields": {
+      "key": "ui-transparency-centre",
+      "value": "Transparency Centre",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 149,
+    "fields": {
+      "key": "ui-support-us",
+      "value": "Support Us",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 150,
+    "fields": {
+      "key": "ui-accountability",
+      "value": "Accountability",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 151,
+    "fields": {
+      "key": "ui-privacy-amp-safeguarding",
+      "value": "Privacy &amp; Safeguarding",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 152,
+    "fields": {
+      "key": "ui-contact-2",
+      "value": "Contact",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 153,
+    "fields": {
+      "key": "ui-sitemap",
+      "value": "Sitemap",
+      "description": "Interface copy from components/Layout.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 154,
+    "fields": {
+      "key": "ui-loading-page",
+      "value": "Loading page…",
+      "description": "Interface copy from components/PageRenderer.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 155,
+    "fields": {
+      "key": "ui-we-couldn-t-find-that-page",
+      "value": "We couldn't find that page.",
+      "description": "Interface copy from components/PageRenderer.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 156,
+    "fields": {
+      "key": "ui-badge-section-badge",
+      "value": "badge section-badge",
+      "description": "Interface copy from components/PageRenderer.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 157,
+    "fields": {
+      "key": "ui-our-team",
+      "value": "our team",
+      "description": "Interface copy from components/PageRenderer.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 158,
+    "fields": {
+      "key": "ui-if-error-return",
+      "value": "if (error) return",
+      "description": "Interface copy from components/PageRenderer.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 159,
+    "fields": {
+      "key": "ui-if-page-return",
+      "value": "if (!page) return",
+      "description": "Interface copy from components/PageRenderer.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 160,
+    "fields": {
+      "key": "ui-return",
+      "value": "return (",
+      "description": "Interface copy from components/PageRenderer.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 161,
+    "fields": {
+      "key": "ui-t",
+      "value": "T",
+      "description": "Interface copy from components/Records.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 162,
+    "fields": {
+      "key": "ui-en-ke",
+      "value": "en-KE",
+      "description": "Interface copy from components/Records.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 163,
+    "fields": {
+      "key": "ui-arrowright",
+      "value": "arrowRight",
+      "description": "Interface copy from components/Records.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 164,
+    "fields": {
+      "key": "ui-read-more",
+      "value": "Read more",
+      "description": "Interface copy from components/Records.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 165,
+    "fields": {
+      "key": "ui-formatdate",
+      "value": "formatDate",
+      "description": "Interface copy from components/Records.test.js",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 166,
+    "fields": {
+      "key": "ui-formats-date-only-api-values",
+      "value": "formats date-only API values",
+      "description": "Interface copy from components/Records.test.js",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 167,
+    "fields": {
+      "key": "ui-formats-iso-timestamps-already-containing-a-time",
+      "value": "formats ISO timestamps already containing a time",
+      "description": "Interface copy from components/Records.test.js",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 168,
+    "fields": {
+      "key": "ui-2026-01-01t00-00-00z",
+      "value": "2026-01-01T00:00:00Z",
+      "description": "Interface copy from components/Records.test.js",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 169,
+    "fields": {
+      "key": "ui-returns-an-empty-value-unchanged",
+      "value": "returns an empty value unchanged",
+      "description": "Interface copy from components/Records.test.js",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 170,
+    "fields": {
+      "key": "ui-loading-team",
+      "value": "Loading team…",
+      "description": "Interface copy from components/TeamSection.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 171,
+    "fields": {
+      "key": "ui-our-team-2",
+      "value": "Our team",
+      "description": "Interface copy from components/TeamSection.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 172,
+    "fields": {
+      "key": "ui-the-people-behind-the-work",
+      "value": "The people behind the work.",
+      "description": "Interface copy from components/TeamSection.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 173,
+    "fields": {
+      "key": "ui-organization",
+      "value": "Organization",
+      "description": "Interface copy from meta.js",
+      "category": "seo",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 174,
+    "fields": {
+      "key": "ui-community-hub-254-active-love",
+      "value": "Community Hub | 254 Active Love",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 175,
+    "fields": {
+      "key": "ui-activities-support-requests-and-volunteer-opportunities-from-254-active-love",
+      "value": "Activities, support requests and volunteer opportunities from 254 Active Love.",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 176,
+    "fields": {
+      "key": "ui-search-activities-needs-or-opportunities",
+      "value": "Search activities, needs or opportunities…",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 177,
+    "fields": {
+      "key": "ui-no-activities-to-show-yet",
+      "value": "No activities to show yet.",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 178,
+    "fields": {
+      "key": "ui-content-section-content-section-tint",
+      "value": "content-section content-section--tint",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 179,
+    "fields": {
+      "key": "ui-no-support-requests-to-show-yet",
+      "value": "No support requests to show yet.",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 180,
+    "fields": {
+      "key": "ui-no-volunteer-opportunities-to-show-yet",
+      "value": "No volunteer opportunities to show yet.",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 181,
+    "fields": {
+      "key": "ui-volunteer",
+      "value": "Volunteer",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 182,
+    "fields": {
+      "key": "ui-container-form-panel-grid",
+      "value": "container form-panel-grid",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 183,
+    "fields": {
+      "key": "ui-see-the-work-find-your-place-in-it",
+      "value": "See the work. Find your place in it.",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 184,
+    "fields": {
+      "key": "ui-activities-support-requests-and-ways-to-volunteer-gathered-in-one-place",
+      "value": "Activities, support requests and ways to volunteer, gathered in one place.",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 185,
+    "fields": {
+      "key": "ui-search-the-community-hub",
+      "value": "Search the Community Hub",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 186,
+    "fields": {
+      "key": "ui-error",
+      "value": ": error ?",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 187,
+    "fields": {
+      "key": "ui-text-2",
+      "value": ": (",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 188,
+    "fields": {
+      "key": "ui-activities",
+      "value": "Activities",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 189,
+    "fields": {
+      "key": "ui-what-has-been-happening",
+      "value": "What has been happening.",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 190,
+    "fields": {
+      "key": "ui-support-requests",
+      "value": "Support requests",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 191,
+    "fields": {
+      "key": "ui-real-needs-shared-openly",
+      "value": "Real needs, shared openly.",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 192,
+    "fields": {
+      "key": "ui-volunteer-opportunities",
+      "value": "Volunteer opportunities",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 193,
+    "fields": {
+      "key": "ui-give-your-time-share-your-skills",
+      "value": "Give your time. Share your skills.",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 194,
+    "fields": {
+      "key": "ui-register-your-interest",
+      "value": "Register your interest.",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 195,
+    "fields": {
+      "key": "ui-respond-to-a-need",
+      "value": "Respond to a need.",
+      "description": "Interface copy from pages/CommunityHub.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 196,
+    "fields": {
+      "key": "ui-contact-254-active-love",
+      "value": "Contact | 254 Active Love",
+      "description": "Interface copy from pages/Contact.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 197,
+    "fields": {
+      "key": "ui-container-container-narrow",
+      "value": "container container--narrow",
+      "description": "Interface copy from pages/Contact.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 198,
+    "fields": {
+      "key": "ui-stay-connected",
+      "value": "Stay connected",
+      "description": "Interface copy from pages/Contact.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 199,
+    "fields": {
+      "key": "ui-occasional-updates-no-noise",
+      "value": "Occasional updates, no noise.",
+      "description": "Interface copy from pages/Contact.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 200,
+    "fields": {
+      "key": "ui-receive-updates-from-254-active-love",
+      "value": "Receive updates from 254 Active Love.",
+      "description": "Interface copy from pages/Contact.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 201,
+    "fields": {
+      "key": "ui-field-note-254-active-love",
+      "value": "Field Note | 254 Active Love",
+      "description": "Interface copy from pages/FieldNoteDetail.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 202,
+    "fields": {
+      "key": "ui-loading-field-note",
+      "value": "Loading Field Note…",
+      "description": "Interface copy from pages/FieldNoteDetail.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 203,
+    "fields": {
+      "key": "ui-page-hero-page-hero-article",
+      "value": "page-hero page-hero--article",
+      "description": "Interface copy from pages/FieldNoteDetail.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 204,
+    "fields": {
+      "key": "ui-field-note-not-found",
+      "value": "Field Note not found",
+      "description": "Interface copy from pages/FieldNoteDetail.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 205,
+    "fields": {
+      "key": "ui-field-note-unavailable",
+      "value": "Field Note unavailable",
+      "description": "Interface copy from pages/FieldNoteDetail.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 206,
+    "fields": {
+      "key": "ui-this-field-note-is-not-available-it-may-still-be-in-review",
+      "value": "This Field Note is not available. It may still be in review.",
+      "description": "Interface copy from pages/FieldNoteDetail.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 207,
+    "fields": {
+      "key": "ui-arrowleft",
+      "value": "arrowLeft",
+      "description": "Interface copy from pages/FieldNoteDetail.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 208,
+    "fields": {
+      "key": "ui-linked-activities",
+      "value": "Linked activities",
+      "description": "Interface copy from pages/FieldNoteDetail.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 209,
+    "fields": {
+      "key": "ui-linked-contributions",
+      "value": "Linked contributions",
+      "description": "Interface copy from pages/FieldNoteDetail.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 210,
+    "fields": {
+      "key": "ui-linked-reports",
+      "value": "Linked reports",
+      "description": "Interface copy from pages/FieldNoteDetail.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 211,
+    "fields": {
+      "key": "ui-field-notes-3",
+      "value": "Field Notes",
+      "description": "Interface copy from pages/FieldNoteDetail.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 212,
+    "fields": {
+      "key": "ui-back-to-all-field-notes",
+      "value": "Back to all Field Notes",
+      "description": "Interface copy from pages/FieldNoteDetail.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 213,
+    "fields": {
+      "key": "ui-open-document",
+      "value": "(open document)",
+      "description": "Interface copy from pages/FieldNoteDetail.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 214,
+    "fields": {
+      "key": "ui-field-notes-254-active-love",
+      "value": "Field Notes | 254 Active Love",
+      "description": "Interface copy from pages/FieldNotes.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 215,
+    "fields": {
+      "key": "ui-community-activities-visits-contributions-and-updates-from-254-active-love",
+      "value": "Community activities, visits, contributions and updates from 254 Active Love.",
+      "description": "Interface copy from pages/FieldNotes.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 216,
+    "fields": {
+      "key": "ui-category",
+      "value": "Category",
+      "description": "Interface copy from pages/FieldNotes.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 217,
+    "fields": {
+      "key": "ui-year",
+      "value": "Year",
+      "description": "Interface copy from pages/FieldNotes.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 218,
+    "fields": {
+      "key": "ui-search-field-notes",
+      "value": "Search Field Notes…",
+      "description": "Interface copy from pages/FieldNotes.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 219,
+    "fields": {
+      "key": "ui-no-matching-field-notes",
+      "value": "No matching Field Notes",
+      "description": "Interface copy from pages/FieldNotes.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 220,
+    "fields": {
+      "key": "ui-try-a-different-search-or-check-back-for-new-stories",
+      "value": "Try a different search, or check back for new stories.",
+      "description": "Interface copy from pages/FieldNotes.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 221,
+    "fields": {
+      "key": "ui-stories-from-the-journey",
+      "value": "Stories from the journey.",
+      "description": "Interface copy from pages/FieldNotes.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 222,
+    "fields": {
+      "key": "ui-every-activity-contribution-and-shared-moment-is-part-of-a-story-worth-rememberi",
+      "value": "Every activity, contribution and shared moment is part of a story worth remembering. Search the stories below.",
+      "description": "Interface copy from pages/FieldNotes.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 223,
+    "fields": {
+      "key": "ui-notes-length-0",
+      "value": ": notes.length === 0 ? (",
+      "description": "Interface copy from pages/FieldNotes.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 224,
+    "fields": {
+      "key": "ui-content-section-content-section-dark",
+      "value": "content-section content-section--dark",
+      "description": "Interface copy from pages/Home.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 225,
+    "fields": {
+      "key": "ui-no-field-notes-yet",
+      "value": "No Field Notes yet",
+      "description": "Interface copy from pages/Home.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 226,
+    "fields": {
+      "key": "ui-stories-will-appear-here-once-they-are-ready",
+      "value": "Stories will appear here once they are ready.",
+      "description": "Interface copy from pages/Home.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 227,
+    "fields": {
+      "key": "ui-from-the-journal",
+      "value": "From the journal",
+      "description": "Interface copy from pages/Home.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 228,
+    "fields": {
+      "key": "ui-the-latest-field-notes",
+      "value": "The latest Field Notes.",
+      "description": "Interface copy from pages/Home.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 229,
+    "fields": {
+      "key": "ui-view-all-stories",
+      "value": "View all stories",
+      "description": "Interface copy from pages/Home.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 230,
+    "fields": {
+      "key": "ui-page-not-found-254-active-love",
+      "value": "Page not found | 254 Active Love",
+      "description": "Interface copy from pages/NotFound.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 231,
+    "fields": {
+      "key": "ui-this-page-is-not-available",
+      "value": "This page is not available.",
+      "description": "Interface copy from pages/NotFound.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 232,
+    "fields": {
+      "key": "ui-the-page-may-have-moved-or-no-longer-exists-please-return-to-the-home-page-or-us",
+      "value": "The page may have moved or no longer exists. Please return to the home page or use the navigation above.",
+      "description": "Interface copy from pages/NotFound.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 233,
+    "fields": {
+      "key": "ui-go-home",
+      "value": "Go home",
+      "description": "Interface copy from pages/NotFound.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 234,
+    "fields": {
+      "key": "ui-transparency-centre-254-active-love",
+      "value": "Transparency Centre | 254 Active Love",
+      "description": "Interface copy from pages/Transparency.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 235,
+    "fields": {
+      "key": "ui-contributions-and-reports-from-254-active-love",
+      "value": "Contributions and reports from 254 Active Love.",
+      "description": "Interface copy from pages/Transparency.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 236,
+    "fields": {
+      "key": "ui-type",
+      "value": "Type",
+      "description": "Interface copy from pages/Transparency.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 237,
+    "fields": {
+      "key": "ui-search-contributions-and-reports",
+      "value": "Search contributions and reports…",
+      "description": "Interface copy from pages/Transparency.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 238,
+    "fields": {
+      "key": "ui-no-contributions-to-show-yet",
+      "value": "No contributions to show yet.",
+      "description": "Interface copy from pages/Transparency.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 239,
+    "fields": {
+      "key": "ui-no-reports-to-show-yet",
+      "value": "No reports to show yet.",
+      "description": "Interface copy from pages/Transparency.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 240,
+    "fields": {
+      "key": "ui-report",
+      "value": "Report",
+      "description": "Interface copy from pages/Transparency.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 241,
+    "fields": {
+      "key": "ui-every-contribution-deserves-to-be-accounted-for",
+      "value": "Every contribution deserves to be accounted for.",
+      "description": "Interface copy from pages/Transparency.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 242,
+    "fields": {
+      "key": "ui-a-clear-view-of-the-contributions-and-reports-behind-our-work",
+      "value": "A clear view of the contributions and reports behind our work.",
+      "description": "Interface copy from pages/Transparency.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 243,
+    "fields": {
+      "key": "ui-contributions",
+      "value": "Contributions",
+      "description": "Interface copy from pages/Transparency.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 244,
+    "fields": {
+      "key": "ui-recorded-support",
+      "value": "Recorded support.",
+      "description": "Interface copy from pages/Transparency.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 245,
+    "fields": {
+      "key": "ui-reports",
+      "value": "Reports",
+      "description": "Interface copy from pages/Transparency.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 246,
+    "fields": {
+      "key": "ui-documents-for-open-review",
+      "value": "Documents for open review.",
+      "description": "Interface copy from pages/Transparency.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 247,
+    "fields": {
+      "key": "ui-reports-length-0",
+      "value": ": reports.length === 0 ?",
+      "description": "Interface copy from pages/Transparency.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 248,
+    "fields": {
+      "key": "ui-open-document-2",
+      "value": "Open document",
+      "description": "Interface copy from pages/Transparency.jsx",
+      "category": "public",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 249,
+    "fields": {
+      "key": "ui-please-enter-your-current-password-and-a-new-password",
+      "value": "Please enter your current password and a new password.",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 250,
+    "fields": {
+      "key": "ui-the-new-passwords-do-not-match",
+      "value": "The new passwords do not match.",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 251,
+    "fields": {
+      "key": "ui-your-password-has-been-changed",
+      "value": "Your password has been changed.",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 252,
+    "fields": {
+      "key": "ui-we-could-not-change-your-password-please-try-again",
+      "value": "We could not change your password. Please try again.",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 253,
+    "fields": {
+      "key": "ui-your-account",
+      "value": "Your account",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 254,
+    "fields": {
+      "key": "ui-account",
+      "value": "Account",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 255,
+    "fields": {
+      "key": "ui-manage-your-studio-password-and-session",
+      "value": "Manage your studio password and session.",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 256,
+    "fields": {
+      "key": "ui-studio-columns-studio-columns-account",
+      "value": "studio-columns studio-columns--account",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 257,
+    "fields": {
+      "key": "ui-change-password",
+      "value": "Change password",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 258,
+    "fields": {
+      "key": "ui-current-password",
+      "value": "Current password",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 259,
+    "fields": {
+      "key": "ui-new-password",
+      "value": "New password",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 260,
+    "fields": {
+      "key": "ui-confirm-new-password",
+      "value": "Confirm new password",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 261,
+    "fields": {
+      "key": "ui-studio-alert-studio-alert-error",
+      "value": "studio-alert studio-alert--error",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 262,
+    "fields": {
+      "key": "ui-studio-alert-studio-alert-success",
+      "value": "studio-alert studio-alert--success",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 263,
+    "fields": {
+      "key": "ui-studio-btn-studio-btn-primary",
+      "value": "studio-btn studio-btn--primary",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 264,
+    "fields": {
+      "key": "ui-saving",
+      "value": "Saving…",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 265,
+    "fields": {
+      "key": "ui-update-password",
+      "value": "Update password",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 266,
+    "fields": {
+      "key": "ui-session-details",
+      "value": "Session details",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 267,
+    "fields": {
+      "key": "ui-superuser",
+      "value": "Superuser",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 268,
+    "fields": {
+      "key": "ui-staff",
+      "value": "Staff",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 269,
+    "fields": {
+      "key": "ui-studio-btn-studio-btn-danger",
+      "value": "studio-btn studio-btn--danger",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 270,
+    "fields": {
+      "key": "ui-session",
+      "value": "Session",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 271,
+    "fields": {
+      "key": "ui-username",
+      "value": "Username",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 272,
+    "fields": {
+      "key": "ui-access",
+      "value": "Access",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 273,
+    "fields": {
+      "key": "ui-log-out-of-studio",
+      "value": "Log out of studio",
+      "description": "Interface copy from studio/StudioAccount.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 274,
+    "fields": {
+      "key": "ui-published-pages",
+      "value": "Published pages",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 275,
+    "fields": {
+      "key": "ui-published-field-notes",
+      "value": "Published Field Notes",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 276,
+    "fields": {
+      "key": "ui-new-submissions",
+      "value": "New submissions",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 277,
+    "fields": {
+      "key": "ui-safeguarding-review",
+      "value": "Safeguarding review",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 278,
+    "fields": {
+      "key": "ui-metric",
+      "value": "Metric",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 279,
+    "fields": {
+      "key": "ui-loading-dashboard",
+      "value": "Loading dashboard…",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 280,
+    "fields": {
+      "key": "ui-studio-page-studio-dashboard",
+      "value": "studio-page studio-dashboard",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 281,
+    "fields": {
+      "key": "ui-overview",
+      "value": "Overview",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 282,
+    "fields": {
+      "key": "ui-studio-dashboard",
+      "value": "Studio dashboard",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 283,
+    "fields": {
+      "key": "ui-a-live-view-of-the-content-and-requests-across-your-site",
+      "value": "A live view of the content and requests across your site.",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 284,
+    "fields": {
+      "key": "ui-no-recent-records",
+      "value": "No recent records",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 285,
+    "fields": {
+      "key": "ui-new-and-updated-records-will-appear-here",
+      "value": "New and updated records will appear here.",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 286,
+    "fields": {
+      "key": "ui-nothing-needs-attention",
+      "value": "Nothing needs attention",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 287,
+    "fields": {
+      "key": "ui-there-are-no-flagged-records-right-now",
+      "value": "There are no flagged records right now.",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 288,
+    "fields": {
+      "key": "ui-studio-btn-studio-btn-secondary-studio-btn-sm",
+      "value": "studio-btn studio-btn--secondary studio-btn--sm",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 289,
+    "fields": {
+      "key": "ui-studio",
+      "value": "Studio",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 290,
+    "fields": {
+      "key": "ui-no-studio-activity-yet",
+      "value": "No studio activity yet",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 291,
+    "fields": {
+      "key": "ui-actions-in-the-studio-will-be-recorded-here",
+      "value": "Actions in the studio will be recorded here.",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 292,
+    "fields": {
+      "key": "ui-if-url-return",
+      "value": "if (url) return",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 293,
+    "fields": {
+      "key": "ui-if-action-url-return",
+      "value": "if (action.url) return",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 294,
+    "fields": {
+      "key": "ui-records-that-need-a-safeguarding-or-editorial-check-are-listed-in-needs-attentio",
+      "value": "Records that need a safeguarding or editorial check are listed in Needs attention.",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 295,
+    "fields": {
+      "key": "ui-0",
+      "value": "0 && (",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 296,
+    "fields": {
+      "key": "ui-at-a-glance",
+      "value": "At a glance",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 297,
+    "fields": {
+      "key": "ui-quick-actions",
+      "value": "Quick actions",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 298,
+    "fields": {
+      "key": "ui-recent-records",
+      "value": "Recent records",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 299,
+    "fields": {
+      "key": "ui-needs-attention",
+      "value": "Needs attention",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 300,
+    "fields": {
+      "key": "ui-recent-activity",
+      "value": "Recent activity",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 301,
+    "fields": {
+      "key": "ui-view-all-logs",
+      "value": "View all logs",
+      "description": "Interface copy from studio/StudioDashboard.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 302,
+    "fields": {
+      "key": "ui-loading-options",
+      "value": "Loading options…",
+      "description": "Interface copy from studio/StudioField.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 303,
+    "fields": {
+      "key": "ui-current-file",
+      "value": "Current file",
+      "description": "Interface copy from studio/StudioField.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 304,
+    "fields": {
+      "key": "ui-results",
+      "value": "Results",
+      "description": "Interface copy from studio/StudioGlobalSearch.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 305,
+    "fields": {
+      "key": "ui-search-all-content",
+      "value": "Search all content…",
+      "description": "Interface copy from studio/StudioGlobalSearch.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 306,
+    "fields": {
+      "key": "ui-clear-search",
+      "value": "Clear search",
+      "description": "Interface copy from studio/StudioGlobalSearch.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 307,
+    "fields": {
+      "key": "ui-search-results",
+      "value": "Search results",
+      "description": "Interface copy from studio/StudioGlobalSearch.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 308,
+    "fields": {
+      "key": "ui-search-all-studio-content",
+      "value": "Search all studio content",
+      "description": "Interface copy from studio/StudioGlobalSearch.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 309,
+    "fields": {
+      "key": "ui-searching",
+      "value": "Searching…",
+      "description": "Interface copy from studio/StudioGlobalSearch.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 310,
+    "fields": {
+      "key": "ui-1-2",
+      "value": "$1 $2",
+      "description": "Interface copy from studio/studioHelpers.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 311,
+    "fields": {
+      "key": "ui-yes",
+      "value": "Yes",
+      "description": "Interface copy from studio/studioHelpers.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 312,
+    "fields": {
+      "key": "ui-no",
+      "value": "No",
+      "description": "Interface copy from studio/studioHelpers.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 313,
+    "fields": {
+      "key": "ui-untitled-record",
+      "value": "Untitled record",
+      "description": "Interface copy from studio/studioHelpers.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 314,
+    "fields": {
+      "key": "ui-no-summary-has-been-added-yet",
+      "value": "No summary has been added yet.",
+      "description": "Interface copy from studio/studioHelpers.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 315,
+    "fields": {
+      "key": "ui-draft",
+      "value": "Draft",
+      "description": "Interface copy from studio/studioHelpers.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 316,
+    "fields": {
+      "key": "ui-choice-and-filter-helpers",
+      "value": "choice and filter helpers",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 317,
+    "fields": {
+      "key": "ui-normalises-choice-arrays-and-maps",
+      "value": "normalises choice arrays and maps",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 318,
+    "fields": {
+      "key": "ui-one",
+      "value": "One",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 319,
+    "fields": {
+      "key": "ui-published",
+      "value": "Published",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 320,
+    "fields": {
+      "key": "ui-normalises-string-and-object-filter-definitions",
+      "value": "normalises string and object filter definitions",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 321,
+    "fields": {
+      "key": "ui-status",
+      "value": "Status",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 322,
+    "fields": {
+      "key": "ui-format-helpers",
+      "value": "format helpers",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 323,
+    "fields": {
+      "key": "ui-formats-booleans-choices-and-empty-values",
+      "value": "formats booleans, choices and empty values",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 324,
+    "fields": {
+      "key": "ui-builds-a-title-from-common-record-fields",
+      "value": "builds a title from common record fields",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 325,
+    "fields": {
+      "key": "ui-home-2",
+      "value": "Home",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 326,
+    "fields": {
+      "key": "ui-record-9",
+      "value": "Record #9",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 327,
+    "fields": {
+      "key": "ui-text-record",
+      "value": "Text record",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 328,
+    "fields": {
+      "key": "ui-assigns-chip-tones-from-status-values",
+      "value": "assigns chip tones from status values",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 329,
+    "fields": {
+      "key": "ui-maps-categories-and-studio-fields-to-local-icons",
+      "value": "maps categories and studio fields to local icons",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 330,
+    "fields": {
+      "key": "ui-community-outreach-2",
+      "value": "Community outreach",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 331,
+    "fields": {
+      "key": "ui-unknown-category",
+      "value": "Unknown category",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 332,
+    "fields": {
+      "key": "ui-converts-input-values-for-date-datetime-and-colour-fields",
+      "value": "converts input values for date, datetime and colour fields",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 333,
+    "fields": {
+      "key": "ui-2026-01-01t10-00-00z",
+      "value": "2026-01-01T10:00:00Z",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 334,
+    "fields": {
+      "key": "ui-2026-01-02t03-04-05",
+      "value": "2026-01-02T03:04:05",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 335,
+    "fields": {
+      "key": "ui-converts-submitted-values-and-formdata-values",
+      "value": "converts submitted values and FormData values",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 336,
+    "fields": {
+      "key": "ui-2026-01-02t03-04",
+      "value": "2026-01-02T03:04",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 337,
+    "fields": {
+      "key": "ui-2026-01-02t03-04-00",
+      "value": "2026-01-02T03:04:00",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 338,
+    "fields": {
+      "key": "ui-provides-safe-initial-values-for-common-field-types",
+      "value": "provides safe initial values for common field types",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 339,
+    "fields": {
+      "key": "ui-hello",
+      "value": "Hello",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 340,
+    "fields": {
+      "key": "ui-builds-a-preview-summary-from-the-first-meaningful-field",
+      "value": "builds a preview summary from the first meaningful field",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 341,
+    "fields": {
+      "key": "ui-field-update",
+      "value": "Field update",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 342,
+    "fields": {
+      "key": "ui-team-role",
+      "value": "Team role",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 343,
+    "fields": {
+      "key": "ui-no-summary",
+      "value": "No summary",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 344,
+    "fields": {
+      "key": "ui-reports-preview-publication-state-without-implying-approval",
+      "value": "reports preview publication state without implying approval",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 345,
+    "fields": {
+      "key": "ui-filters-preview-metadata-to-useful-editable-fields",
+      "value": "filters preview metadata to useful editable fields",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 346,
+    "fields": {
+      "key": "ui-title",
+      "value": "Title",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 347,
+    "fields": {
+      "key": "ui-photo",
+      "value": "Photo",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 348,
+    "fields": {
+      "key": "ui-id",
+      "value": "ID",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 349,
+    "fields": {
+      "key": "ui-note",
+      "value": "Note",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 350,
+    "fields": {
+      "key": "ui-navigation-helpers",
+      "value": "navigation helpers",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 351,
+    "fields": {
+      "key": "ui-builds-list-and-record-paths-from-a-manifest-resource",
+      "value": "builds list and record paths from a manifest resource",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 352,
+    "fields": {
+      "key": "ui-uses-server-provided-quick-actions",
+      "value": "uses server-provided quick actions",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 353,
+    "fields": {
+      "key": "ui-review-queue",
+      "value": "Review queue",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 354,
+    "fields": {
+      "key": "ui-storage-docs",
+      "value": "Storage docs",
+      "description": "Interface copy from studio/studioHelpers.test.js",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 355,
+    "fields": {
+      "key": "ui-studio-nav-link-studio-nav-link-active",
+      "value": "studio-nav__link studio-nav__link--active",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 356,
+    "fields": {
+      "key": "ui-dashboard",
+      "value": "Dashboard",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 357,
+    "fields": {
+      "key": "ui-upload-media",
+      "value": "Upload media",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 358,
+    "fields": {
+      "key": "ui-page-preview",
+      "value": "Page preview",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 359,
+    "fields": {
+      "key": "ui-studio-logs",
+      "value": "Studio logs",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 360,
+    "fields": {
+      "key": "ui-resources",
+      "value": "Resources",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 361,
+    "fields": {
+      "key": "ui-studio-shell-al-studio",
+      "value": "studio-shell al-studio",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 362,
+    "fields": {
+      "key": "ui-close-navigation",
+      "value": "Close navigation",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 363,
+    "fields": {
+      "key": "ui-254-active-love",
+      "value": "254 Active Love",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 364,
+    "fields": {
+      "key": "ui-studio-navigation",
+      "value": "Studio navigation",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 365,
+    "fields": {
+      "key": "ui-studio-nav-message-studio-nav-message-error",
+      "value": "studio-nav__message studio-nav__message--error",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 366,
+    "fields": {
+      "key": "ui-studio-btn-studio-btn-ghost-studio-btn-sm",
+      "value": "studio-btn studio-btn--ghost studio-btn--sm",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 367,
+    "fields": {
+      "key": "ui-skip-to-studio-content",
+      "value": "Skip to studio content",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 368,
+    "fields": {
+      "key": "ui-studio-2",
+      "value": "STUDIO",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 369,
+    "fields": {
+      "key": "ui-loading-resources",
+      "value": "Loading resources…",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 370,
+    "fields": {
+      "key": "ui-resources-unavailable",
+      "value": "Resources unavailable.",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 371,
+    "fields": {
+      "key": "ui-workspace",
+      "value": "Workspace",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 372,
+    "fields": {
+      "key": "ui-toggle-studio-navigation",
+      "value": "Toggle studio navigation",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 373,
+    "fields": {
+      "key": "ui-studio-workspace",
+      "value": "Studio workspace",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 374,
+    "fields": {
+      "key": "ui-view-website",
+      "value": "View website",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 375,
+    "fields": {
+      "key": "ui-log-out",
+      "value": "Log out",
+      "description": "Interface copy from studio/StudioLayout.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 376,
+    "fields": {
+      "key": "ui-please-enter-both-your-username-and-password",
+      "value": "Please enter both your username and password.",
+      "description": "Interface copy from studio/StudioLogin.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 377,
+    "fields": {
+      "key": "ui-incorrect-username-or-password",
+      "value": "Incorrect username or password.",
+      "description": "Interface copy from studio/StudioLogin.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 378,
+    "fields": {
+      "key": "ui-we-could-not-sign-you-in-please-try-again",
+      "value": "We could not sign you in. Please try again.",
+      "description": "Interface copy from studio/StudioLogin.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 379,
+    "fields": {
+      "key": "ui-studio-login-al-studio",
+      "value": "studio-login al-studio",
+      "description": "Interface copy from studio/StudioLogin.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 380,
+    "fields": {
+      "key": "ui-about-the-studio",
+      "value": "About the studio",
+      "description": "Interface copy from studio/StudioLogin.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 381,
+    "fields": {
+      "key": "ui-password",
+      "value": "Password",
+      "description": "Interface copy from studio/StudioLogin.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 382,
+    "fields": {
+      "key": "ui-studio-btn-studio-btn-primary-studio-btn-wide",
+      "value": "studio-btn studio-btn--primary studio-btn--wide",
+      "description": "Interface copy from studio/StudioLogin.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 383,
+    "fields": {
+      "key": "ui-signing-in",
+      "value": "Signing in…",
+      "description": "Interface copy from studio/StudioLogin.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 384,
+    "fields": {
+      "key": "ui-sign-in",
+      "value": "Sign in",
+      "description": "Interface copy from studio/StudioLogin.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 385,
+    "fields": {
+      "key": "ui-workspace-access",
+      "value": "Workspace access",
+      "description": "Interface copy from studio/StudioLogin.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 386,
+    "fields": {
+      "key": "ui-love-in-action-behind-the-scenes",
+      "value": "Love in action, behind the scenes.",
+      "description": "Interface copy from studio/StudioLogin.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 387,
+    "fields": {
+      "key": "ui-manage-the-stories-media-and-requests-that-keep-the-work-moving",
+      "value": "Manage the stories, media and requests that keep the work moving.",
+      "description": "Interface copy from studio/StudioLogin.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 388,
+    "fields": {
+      "key": "ui-visit-the-public-website",
+      "value": "Visit the public website",
+      "description": "Interface copy from studio/StudioLogin.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 389,
+    "fields": {
+      "key": "ui-studio-sign-in",
+      "value": "Studio sign in",
+      "description": "Interface copy from studio/StudioLogin.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 390,
+    "fields": {
+      "key": "ui-use-your-staff-account-to-continue",
+      "value": "Use your staff account to continue.",
+      "description": "Interface copy from studio/StudioLogin.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 391,
+    "fields": {
+      "key": "ui-need-access-ask-an-administrator-to-enable-your-staff-account",
+      "value": "Need access? Ask an administrator to enable your staff account.",
+      "description": "Interface copy from studio/StudioLogin.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 392,
+    "fields": {
+      "key": "ui-a-dated-audit-trail-of-studio-activity-including-record-changes-publishing-decis",
+      "value": "A dated audit trail of studio activity, including record changes, publishing decisions and sign-ins.",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 393,
+    "fields": {
+      "key": "ui-studio-notice-studio-notice-soft",
+      "value": "studio-notice studio-notice--soft",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 394,
+    "fields": {
+      "key": "ui-studio-card-studio-card-flush",
+      "value": "studio-card studio-card--flush",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 395,
+    "fields": {
+      "key": "ui-search-actions-records-or-users",
+      "value": "Search actions, records or users…",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 396,
+    "fields": {
+      "key": "ui-loading-studio-logs",
+      "value": "Loading studio logs…",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 397,
+    "fields": {
+      "key": "ui-no-matching-logs",
+      "value": "No matching logs",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 398,
+    "fields": {
+      "key": "ui-studio-actions-will-appear-here-as-they-happen",
+      "value": "Studio actions will appear here as they happen.",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 399,
+    "fields": {
+      "key": "ui-studio-table-studio-table-logs",
+      "value": "studio-table studio-table--logs",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 400,
+    "fields": {
+      "key": "ui-system",
+      "value": "System",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 401,
+    "fields": {
+      "key": "ui-no-field-changes-recorded",
+      "value": "No field changes recorded",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 402,
+    "fields": {
+      "key": "ui-refresh",
+      "value": "Refresh",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 403,
+    "fields": {
+      "key": "ui-read-only-audit-trail",
+      "value": "Read-only audit trail",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 404,
+    "fields": {
+      "key": "ui-entries-are-created-automatically-by-studio-actions-and-cannot-be-edited-or-dele",
+      "value": "Entries are created automatically by studio actions and cannot be edited or deleted here.",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 405,
+    "fields": {
+      "key": "ui-activity",
+      "value": "Activity",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 406,
+    "fields": {
+      "key": "ui-search-logs",
+      "value": "Search logs",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 407,
+    "fields": {
+      "key": "ui-action",
+      "value": "Action",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 408,
+    "fields": {
+      "key": "ui-all-actions",
+      "value": "All actions",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 409,
+    "fields": {
+      "key": "ui-resource",
+      "value": "Resource",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 410,
+    "fields": {
+      "key": "ui-all-resources",
+      "value": "All resources",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 411,
+    "fields": {
+      "key": "ui-error-2",
+      "value": ") : error ? (",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 412,
+    "fields": {
+      "key": "ui-logs-length-0",
+      "value": ") : logs.length === 0 ? (",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 413,
+    "fields": {
+      "key": "ui-when",
+      "value": "When",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 414,
+    "fields": {
+      "key": "ui-user",
+      "value": "User",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 415,
+    "fields": {
+      "key": "ui-record",
+      "value": "Record",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 416,
+    "fields": {
+      "key": "ui-details",
+      "value": "Details",
+      "description": "Interface copy from studio/StudioLogs.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 417,
+    "fields": {
+      "key": "ui-loading-preview",
+      "value": "Loading preview…",
+      "description": "Interface copy from studio/StudioPagePreview.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 418,
+    "fields": {
+      "key": "ui-studio-preview",
+      "value": "Studio preview",
+      "description": "Interface copy from studio/StudioPagePreview.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 419,
+    "fields": {
+      "key": "ui-page",
+      "value": "Page",
+      "description": "Interface copy from studio/StudioPagePreview.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 420,
+    "fields": {
+      "key": "ui-draft-and-unapproved-content-is-visible-here-for-review-only",
+      "value": "Draft and unapproved content is visible here for review only.",
+      "description": "Interface copy from studio/StudioPagePreview.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 421,
+    "fields": {
+      "key": "ui-choose-a-page-to-preview",
+      "value": "Choose a page to preview",
+      "description": "Interface copy from studio/StudioPagePreview.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 422,
+    "fields": {
+      "key": "ui-studio-card-body-studio-preview-picker",
+      "value": "studio-card__body studio-preview-picker",
+      "description": "Interface copy from studio/StudioPagePreview.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 423,
+    "fields": {
+      "key": "ui-safeguarding-approved",
+      "value": "Safeguarding approved",
+      "description": "Interface copy from studio/StudioPagePreview.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 424,
+    "fields": {
+      "key": "ui-team-card-studio-preview-team-card",
+      "value": "team-card studio-preview__team-card",
+      "description": "Interface copy from studio/StudioPagePreview.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 425,
+    "fields": {
+      "key": "ui-inactive",
+      "value": "Inactive",
+      "description": "Interface copy from studio/StudioPagePreview.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 426,
+    "fields": {
+      "key": "ui-back-to-pages",
+      "value": "Back to Pages",
+      "description": "Interface copy from studio/StudioPagePreview.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 427,
+    "fields": {
+      "key": "ui-preview-mode",
+      "value": "Preview mode",
+      "description": "Interface copy from studio/StudioPagePreview.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 428,
+    "fields": {
+      "key": "ui-this-is-not-the-public-website-nothing-changes-here-until-you-publish-the-page-a",
+      "value": "This is not the public website. Nothing changes here until you publish the page and its related records.",
+      "description": "Interface copy from studio/StudioPagePreview.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 429,
+    "fields": {
+      "key": "ui-none-available",
+      "value": "none available",
+      "description": "Interface copy from studio/StudioPreview.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 430,
+    "fields": {
+      "key": "ui-close",
+      "value": "Close",
+      "description": "Interface copy from studio/StudioPreview.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 431,
+    "fields": {
+      "key": "ui-preview-only",
+      "value": "Preview only",
+      "description": "Interface copy from studio/StudioPreview.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 432,
+    "fields": {
+      "key": "ui-this-shows-the-current-form-values-nothing-is-published-until-you-save-publish-a",
+      "value": "This shows the current form values. Nothing is published until you save, publish and complete the safeguarding check.",
+      "description": "Interface copy from studio/StudioPreview.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 433,
+    "fields": {
+      "key": "ui-we-could-not-save-this-record-please-try-again",
+      "value": "We could not save this record. Please try again.",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 434,
+    "fields": {
+      "key": "ui-loading-studio-manifest",
+      "value": "Loading studio manifest…",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 435,
+    "fields": {
+      "key": "ui-update-the-details-below-and-save-your-changes",
+      "value": "Update the details below and save your changes.",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 436,
+    "fields": {
+      "key": "ui-complete-the-details-below-to-create-a-new-record",
+      "value": "Complete the details below to create a new record.",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 437,
+    "fields": {
+      "key": "ui-loading-record",
+      "value": "Loading record…",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 438,
+    "fields": {
+      "key": "ui-record-details",
+      "value": "Record details",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 439,
+    "fields": {
+      "key": "ui-no-editable-fields",
+      "value": "No editable fields",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 440,
+    "fields": {
+      "key": "ui-this-resource-does-not-expose-any-editable-fields",
+      "value": "This resource does not expose any editable fields.",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 441,
+    "fields": {
+      "key": "ui-record-information",
+      "value": "Record information",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 442,
+    "fields": {
+      "key": "ui-save-changes",
+      "value": "Save changes",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 443,
+    "fields": {
+      "key": "ui-create-record",
+      "value": "Create record",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 444,
+    "fields": {
+      "key": "ui-studio-btn-studio-btn-secondary",
+      "value": "studio-btn studio-btn--secondary",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 445,
+    "fields": {
+      "key": "ui-studio-btn-studio-btn-ghost",
+      "value": "studio-btn studio-btn--ghost",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 446,
+    "fields": {
+      "key": "ui-if-manifesterror-return",
+      "value": "if (manifestError) return",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 447,
+    "fields": {
+      "key": "ui-if-resource-return",
+      "value": "if (!resource) return",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 448,
+    "fields": {
+      "key": "ui-back-to-list",
+      "value": "Back to list",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 449,
+    "fields": {
+      "key": "ui-safeguarding-check",
+      "value": "Safeguarding check",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 450,
+    "fields": {
+      "key": "ui-review-the-safeguarding-fields-carefully-before-saving-this-record",
+      "value": "Review the safeguarding fields carefully before saving this record.",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 451,
+    "fields": {
+      "key": "ui-preview-before-publishing",
+      "value": "Preview before publishing",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 452,
+    "fields": {
+      "key": "ui-cancel",
+      "value": "Cancel",
+      "description": "Interface copy from studio/StudioRecordForm.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 453,
+    "fields": {
+      "key": "ui-record-deleted",
+      "value": "Record deleted.",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 454,
+    "fields": {
+      "key": "ui-search-records",
+      "value": "Search records…",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 455,
+    "fields": {
+      "key": "ui-select-all-records",
+      "value": "Select all records",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 456,
+    "fields": {
+      "key": "ui-select-all",
+      "value": "Select all",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 457,
+    "fields": {
+      "key": "ui-bulk-action",
+      "value": "Bulk action",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 458,
+    "fields": {
+      "key": "ui-loading-records",
+      "value": "Loading records…",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 459,
+    "fields": {
+      "key": "ui-no-records-found",
+      "value": "No records found",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 460,
+    "fields": {
+      "key": "ui-try-a-different-search-or-filter-or-add-a-new-record",
+      "value": "Try a different search or filter, or add a new record.",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 461,
+    "fields": {
+      "key": "ui-a-button-input-select",
+      "value": "a, button, input, select",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 462,
+    "fields": {
+      "key": "ui-enter",
+      "value": "Enter",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 463,
+    "fields": {
+      "key": "ui-studio-btn-studio-btn-danger-studio-btn-sm",
+      "value": "studio-btn studio-btn--danger studio-btn--sm",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 464,
+    "fields": {
+      "key": "ui-add-new",
+      "value": "Add new",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 465,
+    "fields": {
+      "key": "ui-search-records-2",
+      "value": "Search records",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 466,
+    "fields": {
+      "key": "ui-all",
+      "value": "All",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 467,
+    "fields": {
+      "key": "ui-clear-filters",
+      "value": "Clear filters",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 468,
+    "fields": {
+      "key": "ui-choose-action",
+      "value": "Choose action…",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 469,
+    "fields": {
+      "key": "ui-apply",
+      "value": "Apply",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 470,
+    "fields": {
+      "key": "ui-rows-length-0",
+      "value": ") : rows.length === 0 ? (",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 471,
+    "fields": {
+      "key": "ui-select-2",
+      "value": "Select",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 472,
+    "fields": {
+      "key": "ui-actions",
+      "value": "Actions",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 473,
+    "fields": {
+      "key": "ui-edit",
+      "value": "Edit",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 474,
+    "fields": {
+      "key": "ui-delete",
+      "value": "Delete",
+      "description": "Interface copy from studio/StudioResourceList.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 475,
+    "fields": {
+      "key": "ui-studio-state-studio-state-loading",
+      "value": "studio-state studio-state--loading",
+      "description": "Interface copy from studio/StudioState.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 476,
+    "fields": {
+      "key": "ui-something-went-wrong-please-try-again",
+      "value": "Something went wrong. Please try again.",
+      "description": "Interface copy from studio/StudioState.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 477,
+    "fields": {
+      "key": "ui-try-again",
+      "value": "Try again",
+      "description": "Interface copy from studio/StudioState.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 478,
+    "fields": {
+      "key": "ui-studio-state-studio-state-error",
+      "value": "studio-state studio-state--error",
+      "description": "Interface copy from studio/StudioState.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 479,
+    "fields": {
+      "key": "ui-nothing-here-yet",
+      "value": "Nothing here yet",
+      "description": "Interface copy from studio/StudioState.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 480,
+    "fields": {
+      "key": "ui-we-could-not-load-this-section",
+      "value": "We could not load this section.",
+      "description": "Interface copy from studio/StudioState.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 481,
+    "fields": {
+      "key": "ui-please-add-a-title-for-this-asset",
+      "value": "Please add a title for this asset.",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 482,
+    "fields": {
+      "key": "ui-please-choose-a-file-to-upload",
+      "value": "Please choose a file to upload.",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 483,
+    "fields": {
+      "key": "ui-please-confirm-the-safeguarding-check-before-uploading",
+      "value": "Please confirm the safeguarding check before uploading.",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 484,
+    "fields": {
+      "key": "ui-upload-complete",
+      "value": "Upload complete.",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 485,
+    "fields": {
+      "key": "ui-media-storage-is-not-configured-please-ask-an-administrator-to-enable-it",
+      "value": "Media storage is not configured. Please ask an administrator to enable it.",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 486,
+    "fields": {
+      "key": "ui-we-could-not-upload-this-file-please-try-again",
+      "value": "We could not upload this file. Please try again.",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 487,
+    "fields": {
+      "key": "ui-media-library",
+      "value": "Media library",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 488,
+    "fields": {
+      "key": "ui-add-an-asset-to-the-site-with-its-safeguarding-details",
+      "value": "Add an asset to the site with its safeguarding details.",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 489,
+    "fields": {
+      "key": "ui-upload-details",
+      "value": "Upload details",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 490,
+    "fields": {
+      "key": "ui-studio-field-studio-form-grid-item-wide",
+      "value": "studio-field studio-form-grid__item--wide",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 491,
+    "fields": {
+      "key": "ui-studio-field-studio-field-check",
+      "value": "studio-field studio-field--check",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 492,
+    "fields": {
+      "key": "ui-uploading",
+      "value": "Uploading…",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 493,
+    "fields": {
+      "key": "ui-upload-asset",
+      "value": "Upload asset",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 494,
+    "fields": {
+      "key": "ui-view-media-library",
+      "value": "View media library",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 495,
+    "fields": {
+      "key": "ui-safeguarding-comes-first",
+      "value": "Safeguarding comes first",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 496,
+    "fields": {
+      "key": "ui-confirm-that-you-have-checked-the-image-before-publishing-flag-any-images-contai",
+      "value": "Confirm that you have checked the image before publishing. Flag any images containing children’s faces.",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 497,
+    "fields": {
+      "key": "ui-asset-details",
+      "value": "Asset details",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 498,
+    "fields": {
+      "key": "ui-file",
+      "value": "File",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 499,
+    "fields": {
+      "key": "ui-alt-text",
+      "value": "Alt text",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 500,
+    "fields": {
+      "key": "ui-describe-the-image-for-people-using-screen-readers",
+      "value": "Describe the image for people using screen readers.",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 501,
+    "fields": {
+      "key": "ui-notes",
+      "value": "Notes",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 502,
+    "fields": {
+      "key": "ui-this-asset-contains-children-s-faces",
+      "value": "This asset contains children’s faces",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 503,
+    "fields": {
+      "key": "ui-i-have-completed-the-safeguarding-check",
+      "value": "I have completed the safeguarding check",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  },
+  {
+    "model": "site_api.uistring",
+    "pk": 504,
+    "fields": {
+      "key": "ui-view-asset",
+      "value": "View asset",
+      "description": "Interface copy from studio/StudioUpload.jsx",
+      "category": "studio",
+      "is_active": true
+    }
+  }
+]

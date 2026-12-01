@@ -100,28 +100,31 @@ Fonts load from Google Fonts via the import at the top of `frontend/src/styles.c
 
 No new technologies were added; the studio uses the existing React/Vite, Django and Django REST Framework stack. Interface icons are a small local set of inline SVG components, so no icon package or external icon service was introduced. The dashboard colour reference uses CSS custom properties only.
 
-Local PostgreSQL remains the source of truth for pages, Field Notes, activities, contributions, reports, forms and submissions. Supabase is used only for approved public files; its object paths and public URLs are recorded in the local database.
+Local PostgreSQL remains the source of truth for pages, Field Notes, activities, contributions, reports, forms, submissions, Team Members and editable UI strings. Team records are seeded from `backend/site_api/fixtures/team_seed.json`; no hard-coded team HTML remains. Organisation name, slogan and tagline come from SiteSettings, and public/studio labels come from `GET /api/ui-strings/`. Supabase is used only for approved public files; its object paths and public URLs are recorded in the local database.
 
 ## 1. Configure the environment
 
-From the `backend` folder, copy `.env.example` to `.env`, then set `DB_USER=active_love` and `DB_PASSWORD` to the local role password. The local `.env` is gitignored.
+From the `backend` folder, copy `.env.example` to `.env`, then set real values for every required variable. Django fails fast with a clear message if a required variable is missing. The local `.env` is gitignored and credentials are never documented here.
 
 ```powershell
-cd "C:\Users\Admin IT\Downloads\254 Revamp\254 Active Love Revamp\backend"
+cd backend
 Copy-Item .env.example .env
 ```
+
+Required variables: `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_HOST` and `DB_PORT`. Supabase variables stay blank until a real project and bucket exist.
 
 Create the database once, if it does not already exist:
 
 ```powershell
-$env:PGPASSWORD = 'your-local-postgres-password'
+$secure = Read-Host "Postgres password" -AsSecureString
+$env:PGPASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure))
 & "C:\Program Files\PostgreSQL\18\bin\psql.exe" -h 127.0.0.1 -p 5432 -U postgres -w -c 'CREATE DATABASE "254_revamp";'
 ```
 
-The role `active_love` is already configured on this machine. On a fresh machine, create it as a PostgreSQL superuser and grant access:
+On a fresh machine, create the application role with your own password and grant access:
 
 ```sql
-CREATE ROLE active_love LOGIN PASSWORD '<role-password>';
+CREATE ROLE active_love LOGIN PASSWORD 'replace-with-your-local-password';
 GRANT CONNECT ON DATABASE "254_revamp" TO active_love;
 GRANT CREATE, USAGE ON SCHEMA public TO active_love;
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO active_love;
@@ -158,19 +161,14 @@ Open <http://127.0.0.1:8000/> for the public site. The CMS is the React studio a
 For frontend development with hot reload:
 
 ```powershell
-cd "C:\Users\Admin IT\Downloads\254 Revamp\254 Active Love Revamp\frontend"
+cd frontend
 npm run dev
 # http://127.0.0.1:5173/studio is the CMS; /api proxies to Django on port 8000
 ```
 
-## Current local studio account
+## Studio account
 
-The studio uses Django auth/sessions with the same credentials:
-
-- Username: `active_love`
-- Password: `active@2026`
-
-You can change this later from the studio's password-change screen.
+The studio uses Django auth/sessions. Create your local staff account with `manage.py createsuperuser`; credentials are not stored in this repository or documentation. You can change the password later from the studio's password-change screen.
 
 ## Tests
 
@@ -190,7 +188,7 @@ npm test
 npm run build
 ```
 
-Automated checks cover published/safeguarded content filtering (including Team Members), Field Note search and filters, consent validation, honeypot spam protection, studio dashboard/manifest, studio CRUD and audit logs, per-resource search, global studio search, staff-only page preview, record previews, bulk actions, session login/logout and password change, sitemap/robots, the safe Supabase-not-configured state and frontend helpers. Studio API tests replace the former Django Admin template tests.
+Automated checks cover published/safeguarded content filtering (including Team Members), active-only UI string delivery, Field Note search and filters, consent validation, honeypot spam protection, studio dashboard/manifest, studio CRUD and audit logs, per-resource search, global studio search, staff-only page preview, record previews, bulk actions, session login/logout and password change, sitemap/robots, the safe Supabase-not-configured state and frontend helpers. Studio API tests replace the former Django Admin template tests.
 
 ## Content and safeguarding rules
 

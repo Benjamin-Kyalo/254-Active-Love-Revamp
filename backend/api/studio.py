@@ -37,6 +37,7 @@ GROUPS = [
 # studio navigation professional without changing the database schema.
 RESOURCE_LABELS = {
     "activities": "Activities",
+    "ui-strings": "UI Strings",
     "team-members": "Team Members",
     "volunteer-opportunities": "Volunteer Opportunities",
     "enquiries": "Enquiries",
@@ -44,6 +45,7 @@ RESOURCE_LABELS = {
 
 RESOURCE_SINGULAR_LABELS = {
     "activities": "Activity",
+    "ui-strings": "UI String",
     "brand": "Brand Asset",
     "enquiries": "Enquiry",
     "settings": "Site Setting",
@@ -87,6 +89,7 @@ SEARCH_CANDIDATES = (
     "description",
     "body",
     "notes",
+    "value",
     "message",
     "email",
     "contributor_name",
@@ -119,6 +122,7 @@ LIST_FIELDS = {
     "pages": ("id", "title", "slug", "status", "safeguarding_approved", "updated_at"),
     "page-sections": ("id", "page", "label", "kind", "order"),
     "settings": ("id", "label", "key", "kind", "value"),
+    "ui-strings": ("id", "key", "category", "value", "is_active", "updated_at"),
     "themes": ("id", "name", "slug", "is_active", "updated_at"),
     "brand": ("id", "name", "is_active", "show_wordmark", "updated_at"),
     "media-assets": ("id", "title", "content_type", "contains_children_faces", "safeguarding_approved", "created_at"),
@@ -189,6 +193,7 @@ RESOURCES = {
         make_resource("pages", site_models.Page, "content", CONTENT_ACTIONS),
         make_resource("page-sections", site_models.PageSection, "content"),
         make_resource("settings", site_models.SiteSetting, "site"),
+        make_resource("ui-strings", site_models.UiString, "site"),
         make_resource("themes", site_models.Theme, "site", ACTIVATION_ACTIONS),
         make_resource("brand", site_models.BrandAsset, "site", ACTIVATION_ACTIONS),
         make_resource("media-assets", site_models.MediaAsset, "content", CONTENT_ACTIONS),

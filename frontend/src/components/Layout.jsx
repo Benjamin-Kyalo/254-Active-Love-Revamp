@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import Icon from './Icon'
-import { getBranding } from '../siteBranding'
+import { getBranding, getSiteSetting } from '../siteBranding'
 
 const primaryNav = [
   { label: 'HOME', to: '/', icon: 'home' },
@@ -15,6 +15,9 @@ const primaryNav = [
 export default function Layout({ children }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [brand] = useState(() => getBranding().brand)
+  const organisationName = getSiteSetting('organisation_name')
+  const slogan = getSiteSetting('slogan')
+  const tagline = getSiteSetting('tagline')
   const location = useLocation()
   const navRef = useRef(null)
   const toggleRef = useRef(null)
@@ -55,7 +58,7 @@ export default function Layout({ children }) {
         <div className="container site-header__inner">
           <Link to="/" className={`brand ${brand?.logo_url ? 'brand--logo' : ''}`}>
             {brand?.logo_url ? (
-              <img className="brand__logo" src={brand.logo_url} alt={brand.alt_text || '254 Active Love'} />
+              <img className="brand__logo" src={brand.logo_url} alt={brand.alt_text || organisationName} />
             ) : (
               <span className="brand__mark" aria-hidden="true">254</span>
             )}
@@ -110,12 +113,12 @@ export default function Layout({ children }) {
               <img
                 className="footer-logo"
                 src={footerLogo}
-                alt={brand.alt_text || '254 Active Love'}
+                alt={brand.alt_text || organisationName}
                 onError={(event) => { event.currentTarget.src = brand.logo_url }}
               />
             )}
-            <p className="kicker kicker--light">One visit. One smile. One child at a time.</p>
-            <h2>Love is more than a feeling. It shows up.</h2>
+            <p className="kicker kicker--light">{slogan}</p>
+            <h2>{tagline}</h2>
           </div>
           <div>
             <h3><Icon name="grid" /> Explore</h3>
@@ -136,7 +139,7 @@ export default function Layout({ children }) {
           </div>
         </div>
         <div className="container footer-bottom">
-          <p>© {new Date().getFullYear()} 254 Active Love. Love in action.</p>
+          <p>© {new Date().getFullYear()} {organisationName}.</p>
         </div>
       </footer>
     </>

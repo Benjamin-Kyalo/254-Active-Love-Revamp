@@ -67,13 +67,14 @@ Django Admin templates and admin CSS are no longer used.
 
 ## Theme and brand flow
 
-`Theme` and `BrandAsset` are studio-managed records. Exactly one of each is active. The public endpoints `/api/themes/active/` and `/api/brand/active/` are loaded before React renders; the theme sets CSS custom properties on `document.documentElement`, and the brand replaces the header/footer logo and browser icon. The active theme, brand assets and site URL (the `site_url` `SiteSetting`, exposed as `site_web_url`) are managed in the studio and applied to both the website and the studio. Navigation, search, filter, category, status and link icons use one local inline SVG component shared by the public site and studio; no icon package is installed. The studio has one Overview dashboard at `/studio`, with the sidebar as the single navigation, global search in the header, a read-only audit trail at `/studio/logs`, unsaved record previews in forms and staff-only full-page preview at `/studio/preview/<slug>/`. The dashboard accent colours are scoped to `.studio-dashboard` and taken from the supplied design reference; the public green/gold palette is unchanged. Django Admin is removed and `/admin/` returns 404.
+`Theme` and `BrandAsset` are studio-managed records. Exactly one of each is active. The public endpoints `/api/themes/active/`, `/api/brand/active/`, `/api/settings/` and `/api/ui-strings/` are loaded before React renders; the theme sets CSS custom properties on `document.documentElement`, the brand replaces the header/footer logo and browser icon, SiteSettings supply organisation identity, and UI strings supply interface copy. The active theme, brand assets, site URL and UI strings (the `site_url` `SiteSetting`, exposed as `site_web_url`) are managed in the studio and applied to both the website and the studio. Navigation, search, filter, category, status and link icons use one local inline SVG component shared by the public site and studio; no icon package is installed. The studio has one Overview dashboard at `/studio`, with the sidebar as the single navigation, global search in the header, a read-only audit trail at `/studio/logs`, unsaved record previews in forms and staff-only full-page preview at `/studio/preview/<slug>/`. The dashboard accent colours are scoped to `.studio-dashboard` and taken from the supplied design reference; the public green/gold palette is unchanged. Django Admin is removed and `/admin/` returns 404.
 
 ## Database model groups
 
 ### CMS and settings
 - `Page` + `PageSection` — public page copy and editorial blocks.
-- `SiteSetting` — small confirmed strings such as the slogan and safeguarding note.
+- `SiteSetting` — small confirmed strings such as the organisation name, slogan, tagline and safeguarding note.
+- `UiString` — editable runtime interface labels and messages for the public site and studio, exposed at `GET /api/ui-strings/`.
 - `Theme` — studio-managed colour palette mapped to frontend CSS variables.
 - `BrandAsset` — uploaded logo, favicon, alt text and wordmark choice.
 - `StudioLog` — append-only audit entry for studio actions, with user, timestamp, action, resource, record and change details.
@@ -102,20 +103,20 @@ Every public content model inherits:
 - `status` (`draft`, `published`, `archived`)
 - `safeguarding_approved` (boolean)
 
-Public API querysets call `.public()`, which requires **both** `status = published` and `safeguarding_approved = true`. A draft or unapproved record is never exposed even if its slug is known. Team Members additionally require `is_active = true`; the existing Our Story team HTML is the fallback until structured records are published. The staff-only full-page preview can show drafts and unapproved records to authenticated staff, but it does not change the public gate.
+Public API querysets call `.public()`, which requires **both** `status = published` and `safeguarding_approved = true`. A draft or unapproved record is never exposed even if its slug is known. Team Members additionally require `is_active = true`; the eight structured records are seeded from `backend/site_api/fixtures/team_seed.json`, and no hard-coded team HTML remains. The staff-only full-page preview can show drafts and unapproved records to authenticated staff, but it does not change the public gate.
 
 The upload form at `/studio/upload` requires an administrator to confirm that the file is approved for publication and that the required permissions have been verified. It also records whether children's faces are visible, rather than blocking the upload.
 
 ## API endpoints
 
-Public website routes are unchanged. The Team endpoint is a new read-only public API; all other public read/write endpoints are unchanged.
+Public website routes are unchanged. New read-only public APIs expose Team Members (`/api/team/`) and editable UI strings (`/api/ui-strings/`); organisation identity, slogan and tagline come from `/api/settings/`.
 
 Studio CMS (`/api/studio/`, Django session-authenticated):
 
 - Session login and logout
 - Manifest and dashboard data, including recent audit activity
 - Read-only audit logs (`GET /api/studio/logs/`) filtered by action, resource and search text
-- CRUD and bulk actions for managed records, including Team Members
+- CRUD and bulk actions for managed records, including Team Members and UI Strings
 - Global studio search (`GET /api/studio/search/?q=…`) with at least two characters and up to five results per resource
 - Staff-only page preview (`GET /api/studio/preview/<slug>/`) backed by the studio UI at `/studio/preview/<slug>`
 - Asset upload (studio UI at `/studio/upload`)
@@ -148,7 +149,7 @@ SEO:
 ## Supabase adoption path
 
 Phase 1 — **local testing (now)**:
-Local PostgreSQL holds everything. Supabase values in `backend/.env` remain placeholders until real credentials are supplied. The `/studio/upload` screen explains that configuration is needed and does not crash.
+Local PostgreSQL holds everything. Supabase values in `backend/.env` remain blank until real credentials are supplied. The `/studio/upload` screen explains that configuration is needed and does not crash.
 
 Phase 2 — **storage only**:
 Add Supabase URL/keys and a public bucket. Approved images and reports are uploaded from `/studio/upload`. The returned public URL is stored locally and rendered by React. No Supabase key is sent to the browser.

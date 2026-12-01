@@ -30,7 +30,7 @@ export default function PageRenderer({ page, loading, error, children }) {
                 </p>
               )}
               {String(section.label || '').toLowerCase() === 'our team' ? (
-                <TeamSection fallbackHtml={section.body} />
+                <TeamSection />
               ) : (
                 <TrustedHTML html={section.body} />
               )}

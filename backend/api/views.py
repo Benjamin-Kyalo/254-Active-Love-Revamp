@@ -6,10 +6,12 @@ from django.core.cache import cache
 from django.conf import settings
 from django.db.models import Q
 from django.http import HttpResponse
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from django.utils.html import escape
 from rest_framework import generics, status
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from config.env import ROOT_DIR
 
@@ -74,6 +76,17 @@ class SubmissionCreateMixin:
         return Response({"ok": True}, status=status.HTTP_201_CREATED)
 
 
+class UiStringView(APIView):
+    """Return active UI strings as a key/value map for the public site and studio."""
+
+    def get(self, request, *args, **kwargs):
+        values = {
+            item.key: item.value
+            for item in models.UiString.objects.filter(is_active=True).only("key", "value")
+        }
+        return Response(values)
+
+
 class PageListAPIView(generics.ListAPIView):
     serializer_class = serializers.PageSerializer
 
@@ -113,23 +126,14 @@ class ActiveThemeAPIView(generics.RetrieveAPIView):
     serializer_class = serializers.ThemeSerializer
 
     def get_object(self):
-        theme = models.Theme.objects.filter(is_active=True).first()
-        if not theme:
-            theme = models.Theme()
-            theme.name = "254 Active Love"
-            theme.slug = "default"
-            theme.is_active = True
-        return theme
+        return get_object_or_404(models.Theme.objects.filter(is_active=True))
 
 
 class ActiveBrandAPIView(generics.RetrieveAPIView):
     serializer_class = serializers.BrandAssetSerializer
 
     def get_object(self):
-        brand = models.BrandAsset.objects.filter(is_active=True).first()
-        if not brand:
-            brand = models.BrandAsset(name="254 Active Love", alt_text="254 Active Love")
-        return brand
+        return get_object_or_404(models.BrandAsset.objects.filter(is_active=True))
 
 
 class FieldNoteListAPIView(generics.ListAPIView):

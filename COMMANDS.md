@@ -26,30 +26,31 @@ All commands are PowerShell commands. Use the **working directory** shown in eac
 └── COMMANDS.md
 ```
 
-Django Admin templates and admin CSS are removed; `/admin/` returns 404. The CMS is the React studio at `/studio`, backed by Django auth/sessions and `/api/studio/` endpoints. It includes global search, a read-only audit log at `/studio/logs`, staff-only page preview, record previews, visible inline icons and structured Team Members. The dashboard uses the supplied design-reference colours, scoped to `.studio-dashboard`. No new technologies or dependencies were added.
+Django Admin templates and admin CSS are removed; `/admin/` returns 404. The CMS is the React studio at `/studio`, backed by Django auth/sessions and `/api/studio/` endpoints. It includes global search, a read-only audit log at `/studio/logs`, staff-only page preview, record previews, visible inline icons, structured Team Members and editable UI strings. Team records are seeded from `backend/site_api/fixtures/team_seed.json`; interface copy is seeded from `backend/site_api/fixtures/ui_strings.json` and editable in the studio. The dashboard uses the supplied design-reference colours, scoped to `.studio-dashboard`. No new technologies or dependencies were added.
 
-## Absolute locations
+## Project locations
+
+All paths are relative to the project root.
 
 | Item | Path |
 | --- | --- |
-| Project root | `C:\Users\Admin IT\Downloads\254 Revamp\254 Active Love Revamp` |
-| Backend folder | `C:\Users\Admin IT\Downloads\254 Revamp\254 Active Love Revamp\backend` |
-| Frontend folder | `C:\Users\Admin IT\Downloads\254 Revamp\254 Active Love Revamp\frontend` |
-| API folder | `C:\Users\Admin IT\Downloads\254 Revamp\254 Active Love Revamp\backend\api` |
-| Django project | `C:\Users\Admin IT\Downloads\254 Revamp\254 Active Love Revamp\backend\config` |
-| Django app / studio APIs | `C:\Users\Admin IT\Downloads\254 Revamp\254 Active Love Revamp\backend\site_api` (`/api/studio/`) |
-| Studio UI source | `C:\Users\Admin IT\Downloads\254 Revamp\254 Active Love Revamp\frontend\src` |
-| Brand assets | `C:\Users\Admin IT\Downloads\254 Revamp\254 Active Love Revamp\backend\media\brand` |
-| Brand script | `C:\Users\Admin IT\Downloads\254 Revamp\254 Active Love Revamp\backend\scripts\prepare_brand_assets.py` |
-| pytest config | `C:\Users\Admin IT\Downloads\254 Revamp\254 Active Love Revamp\backend\pytest.ini` |
-| Python interpreter | `C:\Users\Admin IT\Downloads\254 Revamp\254 Active Love Revamp\.venv\Scripts\python.exe` |
+| Backend folder | `backend/` |
+| Frontend folder | `frontend/` |
+| API folder | `backend/api/` |
+| Django project | `backend/config/` |
+| Django app / studio APIs | `backend/site_api/` (`/api/studio/`) |
+| Studio UI source | `frontend/src/` |
+| Brand assets | `backend/media/brand/` |
+| Brand script | `backend/scripts/prepare_brand_assets.py` |
+| pytest config | `backend/pytest.ini` |
+| Python interpreter | `.venv/Scripts/python.exe` |
 
 ## Backend — run from the `backend` folder
 
 Working directory:
 
 ```powershell
-cd "C:\Users\Admin IT\Downloads\254 Revamp\254 Active Love Revamp\backend"
+cd backend
 ```
 
 The Python environment remains in the project root, so backend commands use `..\.venv\Scripts\python.exe`.
@@ -86,7 +87,7 @@ If Django tests report that `test_254_revamp` already exists, add `--noinput` to
 Working directory:
 
 ```powershell
-cd "C:\Users\Admin IT\Downloads\254 Revamp\254 Active Love Revamp\frontend"
+cd frontend
 ```
 
 ```powershell
@@ -120,7 +121,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 | Active brand API | `http://127.0.0.1:8000/api/brand/active/` |
 | Vite development site | `http://127.0.0.1:5173/` |
 
-Studio sign-in uses Django auth/sessions with `active_love` / `active@2026`. The active theme, brand assets and site URL are managed in the studio and applied to both the website and studio. Public website routes are unchanged; Team Members are available at `/api/team/` only when published, safeguarding-approved and active. Supabase values in `backend/.env` remain placeholders until real credentials are supplied.
+Studio sign-in uses Django auth/sessions with the staff account you create locally; credentials are intentionally not documented. The active theme, brand assets, site URL, team records and UI strings are managed in the studio and applied to both the website and studio. Public website routes are unchanged; Team Members are available at `/api/team/` only when published, safeguarding-approved and active. Supabase values in `backend/.env` remain blank until real credentials are supplied.
 
 ## Health checks
 

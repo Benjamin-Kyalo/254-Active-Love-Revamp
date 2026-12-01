@@ -1,0 +1,122 @@
+[
+  {
+    "model": "site_api.teammember",
+    "pk": 1,
+    "fields": {
+      "name": "Stephanie Mwikya",
+      "role": "",
+      "description": "Leads outreach efforts with a warm approach to building strong community relationships.",
+      "photo": "archive/web/stephanie.jpg",
+      "photo_alt": "Stephanie Mwikya",
+      "order": 1,
+      "is_active": true,
+      "status": "published",
+      "safeguarding_approved": true
+    }
+  },
+  {
+    "model": "site_api.teammember",
+    "pk": 2,
+    "fields": {
+      "name": "Mary Mwikali",
+      "role": "",
+      "description": "Drives creative planning and helps shape meaningful community engagement activities.",
+      "photo": "archive/web/mwikali.jpg",
+      "photo_alt": "Mary Mwikali",
+      "order": 2,
+      "is_active": true,
+      "status": "published",
+      "safeguarding_approved": true
+    }
+  },
+  {
+    "model": "site_api.teammember",
+    "pk": 3,
+    "fields": {
+      "name": "Vitalis Okanga",
+      "role": "",
+      "description": "Brings consistency, structure, and dependable coordination to every task.",
+      "photo": "archive/web/vitalis.jpg",
+      "photo_alt": "Vitalis Okanga",
+      "order": 3,
+      "is_active": true,
+      "status": "published",
+      "safeguarding_approved": true
+    }
+  },
+  {
+    "model": "site_api.teammember",
+    "pk": 4,
+    "fields": {
+      "name": "Benjamin Kyalo",
+      "role": "",
+      "description": "Supports strategic planning with a clear focus on vision, order, and progress.",
+      "photo": "archive/web/benjamin.jpg",
+      "photo_alt": "Benjamin Kyalo",
+      "order": 4,
+      "is_active": true,
+      "status": "published",
+      "safeguarding_approved": true
+    }
+  },
+  {
+    "model": "site_api.teammember",
+    "pk": 5,
+    "fields": {
+      "name": "Janet Kyalo",
+      "role": "",
+      "description": "Ensures smooth operations by keeping activities organized and aligned with goals.",
+      "photo": "archive/web/janet.jpg",
+      "photo_alt": "Janet Kyalo",
+      "order": 5,
+      "is_active": true,
+      "status": "published",
+      "safeguarding_approved": true
+    }
+  },
+  {
+    "model": "site_api.teammember",
+    "pk": 6,
+    "fields": {
+      "name": "Getry Omulako",
+      "role": "",
+      "description": "Contributes fresh ideas, positive energy, and a strong passion for community impact.",
+      "photo": "archive/web/getry.jpg",
+      "photo_alt": "Getry Omulako",
+      "order": 6,
+      "is_active": true,
+      "status": "published",
+      "safeguarding_approved": true
+    }
+  },
+  {
+    "model": "site_api.teammember",
+    "pk": 7,
+    "fields": {
+      "name": "Ian Karimi",
+      "role": "",
+      "description": "Brings enthusiasm and initiative, helping turn ideas into practical action.",
+      "photo": "archive/web/ian.jpg",
+      "photo_alt": "Ian Karimi",
+      "order": 7,
+      "is_active": true,
+      "status": "published",
+      "safeguarding_approved": true
+    }
+  },
+  {
+    "model": "site_api.teammember",
+    "pk": 8,
+    "fields": {
+      "name": "Stephan Makiya",
+      "role": "",
+      "description": "Supports teamwork with creativity, dedication, and a strong sense of purpose.",
+      "photo": "archive/web/stephan.jpg",
+      "photo_alt": "Stephan Makiya",
+      "order": 8,
+      "is_active": true,
+      "status": "published",
+      "safeguarding_approved": true
+    }
+  }
+]

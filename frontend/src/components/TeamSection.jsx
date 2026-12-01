@@ -38,7 +38,7 @@ function StructuredTeam({ members }) {
   )
 }
 
-export default function TeamSection({ fallbackHtml }) {
+export default function TeamSection() {
   const [members, setMembers] = useState(null)
 
   useEffect(() => {
@@ -51,9 +51,7 @@ export default function TeamSection({ fallbackHtml }) {
 
   if (members === null) return <LoadingState label="Loading team…" />
 
-  if (!members.length) {
-    return <div className="prose" dangerouslySetInnerHTML={{ __html: fallbackHtml || '' }} />
-  }
+  if (!members.length) return null
 
   return (
     <div className="prose">
