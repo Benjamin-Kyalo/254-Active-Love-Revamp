@@ -132,7 +132,7 @@ LIST_FIELDS = {
     "ui-strings": ("id", "key", "category", "value", "is_active", "updated_at"),
     "themes": ("id", "name", "slug", "is_active", "updated_at"),
     "brand": ("id", "name", "is_active", "show_wordmark", "updated_at"),
-    "media-assets": ("id", "title", "content_type", "contains_children_faces", "safeguarding_approved", "created_at"),
+    "media-assets": ("id", "title", "content_type", "status", "safeguarding_approved", "created_at"),
     "activities": ("id", "title", "activity_date", "category", "status", "safeguarding_approved"),
     "contributions": ("id", "title", "contributor_name", "received_at", "status"),
     "reports": ("id", "title", "published_at", "status", "safeguarding_approved"),
@@ -1076,7 +1076,12 @@ class BulkActionView(StaffStudioAPIView):
                 )
             updated = len(targets)
         else:
-            updates = ACTION_UPDATES[action]
+            updates = dict(ACTION_UPDATES[action])
+            if key == "team-members" and action == "publish":
+                # The public team endpoint requires is_active as well as
+                # published + safeguarding approval, so publishing a member
+                # must also make them visible.
+                updates["is_active"] = True
             # Publish media only after the asset is approved and the private-to-public
             # storage copy succeeds. Other resources retain the existing bulk update.
             if key == "media-assets" and action in {"publish", "approve_safeguarding"}:
@@ -1321,14 +1326,6 @@ class UploadView(StaffStudioAPIView):
             ]
         if errors:
             return Response(errors, status=status.HTTP_400_BAD_REQUEST)
-        if not storage.is_configured():
-            return Response(
-                {
-                    "detail": "Asset storage is not configured. Add SUPABASE_URL and "
-                    "SUPABASE_SERVICE_ROLE_KEY, SUPABASE_STORAGE_BUCKET and SUPABASE_REVIEW_BUCKET to the local .env file, then create both buckets."
-                },
-                status=status.HTTP_503_SERVICE_UNAVAILABLE,
-            )
 
         try:
             uploaded = storage.upload_file(
@@ -1339,9 +1336,18 @@ class UploadView(StaffStudioAPIView):
         except (storage.StorageNotConfigured, storage.StorageOperationError) as exc:
             return Response({"detail": str(exc)}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
 
+        # Local uploads return a root-relative path. Store an absolute URL so
+        # the same value can be reused by team profiles and page image fields.
+        file_url = uploaded["file_url"]
+        if file_url.startswith("/"):
+            file_url = request.build_absolute_uri(file_url)
+        preview_url = uploaded.get("preview_url", "")
+        if preview_url.startswith("/"):
+            preview_url = request.build_absolute_uri(preview_url)
+
         asset = site_models.MediaAsset.objects.create(
             title=title,
-            file_url=uploaded["file_url"],
+            file_url=file_url,
             storage_path=uploaded["path"],
             alt_text=str(request.data.get("alt_text") or ""),
             content_type=uploaded["content_type"],
@@ -1356,11 +1362,11 @@ class UploadView(StaffStudioAPIView):
             resource_key="media-assets",
             record=asset,
             summary=f"Uploaded media asset for review: {title}",
-            changes=update_changes(asset, {"file_url": uploaded["file_url"], "storage_path": uploaded["path"]}),
+            changes=update_changes(asset, {"file_url": file_url, "storage_path": uploaded["path"]}),
         )
         serializer_class = build_serializer(RESOURCES["media-assets"].model)
         response_data = serializer_class(asset, context={"request": request}).data
-        response_data["preview_url"] = uploaded.get("preview_url", "")
+        response_data["preview_url"] = preview_url
         return Response(response_data, status=status.HTTP_201_CREATED)
 
 
@@ -1528,8 +1534,20 @@ def build_viewset(resource):
 
         def perform_update(self, serializer):
             instance = serializer.instance
+            if (
+                resource.key == "team-members"
+                and serializer.validated_data.get("status") == site_models.Status.PUBLISHED
+            ):
+                # Publishing a team member also makes them visible; the public
+                # API requires is_active in addition to status and approval.
+                serializer.validated_data["is_active"] = True
             if hasattr(instance, "safeguarding_approved"):
-                changed_content = set(serializer.validated_data) - {"status", "safeguarding_approved"}
+                exempt_fields = {"status", "safeguarding_approved"}
+                if resource.key == "team-members":
+                    # Visibility is not editorial content, so toggling it must
+                    # not revoke safeguarding approval.
+                    exempt_fields.add("is_active")
+                changed_content = set(serializer.validated_data) - exempt_fields
                 if changed_content:
                     requested_status = serializer.validated_data.get("status")
                     serializer.validated_data["safeguarding_approved"] = False
@@ -1586,11 +1604,14 @@ def build_viewset(resource):
             label = str(instance)
             record_id = str(instance.pk)
             parent_page = instance.page if resource.key == "page-sections" else None
-            if resource.key == "media-assets" and storage.is_managed_public_file(instance.file_url, instance.storage_path):
-                try:
-                    storage.delete_public_file(instance.storage_path)
-                except (storage.StorageNotConfigured, storage.StorageOperationError) as exc:
-                    raise exceptions.ValidationError({"file_url": str(exc)}) from exc
+            if resource.key == "media-assets":
+                if storage.is_managed_public_file(instance.file_url, instance.storage_path):
+                    try:
+                        storage.delete_public_file(instance.storage_path)
+                    except (storage.StorageNotConfigured, storage.StorageOperationError) as exc:
+                        raise exceptions.ValidationError({"file_url": str(exc)}) from exc
+                else:
+                    storage.delete_local_file(instance.storage_path)
             super().perform_destroy(instance)
             log_studio_action(
                 self.request,

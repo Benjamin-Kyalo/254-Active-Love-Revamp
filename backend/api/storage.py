@@ -10,6 +10,7 @@ import json
 import mimetypes
 import uuid
 from datetime import date
+from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
@@ -24,13 +25,57 @@ class StorageOperationError(RuntimeError):
     """Raised when Supabase rejects or cannot complete a storage operation."""
 
 
-def is_configured():
+LOCAL_UPLOAD_PREFIX = "uploads"
+
+
+def is_supabase_configured():
     return bool(
         settings.SUPABASE_URL
         and settings.SUPABASE_SERVICE_ROLE_KEY
         and settings.SUPABASE_STORAGE_BUCKET
         and settings.SUPABASE_REVIEW_BUCKET
     )
+
+
+def is_configured():
+    """Storage is available either through Supabase or the local media folder."""
+    return True
+
+
+def local_url(object_path):
+    """Return a browser URL for a file saved under MEDIA_ROOT."""
+    if not object_path:
+        return ""
+    media_url = str(settings.MEDIA_URL or "media/").strip()
+    if not media_url.startswith(("http://", "https://")):
+        media_url = "/" + media_url.strip("/")
+    return f"{media_url.rstrip('/')}/{quote(str(object_path).lstrip('/'), safe='/')}"
+
+
+def local_path(object_path):
+    """Resolve a path under MEDIA_ROOT and reject traversal attempts."""
+    root = Path(settings.MEDIA_ROOT).resolve()
+    target = (root / str(object_path).lstrip("/\\")).resolve()
+    if target != root and root not in target.parents:
+        raise StorageOperationError("The media path is outside the local media folder.")
+    return target
+
+
+def delete_local_file(object_path):
+    """Remove a locally stored upload if it belongs to this project's media folder."""
+    if not object_path or is_supabase_configured():
+        return False
+    try:
+        target = local_path(object_path)
+    except StorageOperationError:
+        return False
+    if target.is_file():
+        try:
+            target.unlink()
+        except OSError as exc:
+            raise StorageOperationError("The local media file could not be deleted.") from exc
+        return True
+    return False
 
 
 def _headers(content_type="application/json"):
@@ -71,16 +116,26 @@ def pending_url(object_path):
 
 
 def upload_file(*, content, filename, content_type=None):
-    """Upload to the private review bucket and return private object metadata."""
-    if not is_configured():
-        raise StorageNotConfigured(
-            "Configure SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, "
-            "SUPABASE_STORAGE_BUCKET and SUPABASE_REVIEW_BUCKET. The review "
-            "bucket must be private and the public bucket must be public."
-        )
+    """Store an upload locally, or in Supabase review storage when configured."""
     safe_name = "".join(char for char in filename if char.isalnum() or char in "._-") or "file"
-    object_path = f"{date.today():%Y/%m}/{uuid.uuid4().hex}-{safe_name}"
     guessed_type = content_type or mimetypes.guess_type(safe_name)[0] or "application/octet-stream"
+    if not is_supabase_configured():
+        object_path = f"{LOCAL_UPLOAD_PREFIX}/{date.today():%Y/%m}/{uuid.uuid4().hex}-{safe_name}"
+        target = local_path(object_path)
+        try:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(content)
+        except OSError as exc:
+            raise StorageOperationError("The file could not be saved to the local media folder.") from exc
+        url = local_url(object_path)
+        return {
+            "path": object_path,
+            "file_url": url,
+            "preview_url": url,
+            "content_type": guessed_type,
+        }
+
+    object_path = f"{date.today():%Y/%m}/{uuid.uuid4().hex}-{safe_name}"
     endpoint = (
         f"{settings.SUPABASE_URL}/storage/v1/object/"
         f"{quote(settings.SUPABASE_REVIEW_BUCKET, safe='')}/{quote(object_path, safe='/')}"
@@ -103,8 +158,13 @@ def upload_file(*, content, filename, content_type=None):
 
 def create_signed_preview_url(object_path, *, expires_in=900):
     """Create a short-lived URL for authorised Studio review of a private file."""
-    if not is_configured() or not object_path:
+    if not object_path:
         return ""
+    if not is_supabase_configured():
+        try:
+            return local_url(object_path) if local_path(object_path).is_file() else ""
+        except StorageOperationError:
+            return ""
     bucket = quote(settings.SUPABASE_REVIEW_BUCKET, safe="")
     path = quote(object_path, safe="/")
     try:
@@ -124,10 +184,12 @@ def create_signed_preview_url(object_path, *, expires_in=900):
 
 def promote_file(object_path):
     """Copy an approved file from private review storage to public storage."""
-    if not is_configured():
-        raise StorageNotConfigured("Configure both private review and public Supabase Storage buckets first.")
     if not object_path:
         raise StorageOperationError("This media record has no storage object path to publish.")
+    if not is_supabase_configured():
+        if not local_path(object_path).is_file():
+            raise StorageOperationError("The local media file is missing and cannot be published.")
+        return local_url(object_path)
     result = _request_json(
         "/object/copy",
         payload={
@@ -152,10 +214,9 @@ def is_managed_public_file(file_url, object_path):
 
 def delete_public_file(object_path):
     """Remove a public object when its approval or publication is revoked."""
-    if not is_configured():
-        raise StorageNotConfigured(
-            "Configure Supabase Storage before revoking publication of a managed public asset."
-        )
+    if not is_supabase_configured():
+        delete_local_file(object_path)
+        return
     if not object_path:
         raise StorageOperationError("This published media asset has no storage object path to remove.")
     bucket = quote(settings.SUPABASE_STORAGE_BUCKET, safe="")

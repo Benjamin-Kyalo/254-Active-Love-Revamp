@@ -1,6 +1,7 @@
 from datetime import date
 from io import BytesIO
 import json
+from pathlib import Path
 import shutil
 import tempfile
 from unittest.mock import patch
@@ -655,6 +656,47 @@ class StudioApiTests(APITestCase):
         self.assertEqual(deleted.status_code, status.HTTP_204_NO_CONTENT)
         self.assertEqual(self.client.get("/api/team/").data, [])
 
+    def test_publishing_an_inactive_team_member_activates_them(self):
+        member = TeamMember.objects.create(
+            name="Inactive Member",
+            status="published",
+            safeguarding_approved=True,
+            is_active=False,
+        )
+        self.assertEqual(self.client.get("/api/team/").data, [])
+
+        self.login_staff()
+        published = self.client.patch(
+            f"/api/studio/team-members/{member.pk}/",
+            {"status": "published"},
+            format="json",
+        )
+        self.assertEqual(published.status_code, status.HTTP_200_OK, published.data)
+        member.refresh_from_db()
+        self.assertTrue(member.is_active)
+        public = self.client.get("/api/team/")
+        self.assertEqual([item["name"] for item in public.data], ["Inactive Member"])
+
+    def test_bulk_publishing_team_members_activates_them(self):
+        member = TeamMember.objects.create(
+            name="Bulk Member",
+            status="draft",
+            safeguarding_approved=True,
+            is_active=False,
+        )
+        self.login_staff()
+        response = self.client.post(
+            "/api/studio/bulk/",
+            {"resource": "team-members", "action": "publish", "ids": [member.pk]},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.data)
+        member.refresh_from_db()
+        self.assertEqual(member.status, "published")
+        self.assertTrue(member.is_active)
+        public = self.client.get("/api/team/")
+        self.assertEqual([item["name"] for item in public.data], ["Bulk Member"])
+
     def test_global_studio_search_covers_multiple_resources(self):
         Page.objects.create(
             slug="orchard-page", title="Orchard Page", status="draft", safeguarding_approved=False
@@ -714,20 +756,59 @@ class StudioApiTests(APITestCase):
         self.assertIn(anonymous.status_code, (401, 403))
 
     @override_settings(SUPABASE_URL="", SUPABASE_SERVICE_ROLE_KEY="")
-    def test_upload_degrades_without_supabase_credentials(self):
+    def test_upload_saves_to_local_media_without_supabase_credentials(self):
+        media_root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, media_root)
         self.login_staff()
-        response = self.client.post(
-            "/api/studio/upload/",
-            {
-                "title": "Photo",
-                "file": SimpleUploadedFile("photo.png", make_test_png(), content_type="image/png"),
-                "safeguarding_confirmed": "true",
-            },
-            format="multipart",
-        )
-        self.assertEqual(response.status_code, status.HTTP_503_SERVICE_UNAVAILABLE)
-        self.assertIn("not configured", response.data["detail"])
-        self.assertEqual(MediaAsset.objects.count(), 0)
+        with override_settings(MEDIA_ROOT=media_root):
+            response = self.client.post(
+                "/api/studio/upload/",
+                {
+                    "title": "Photo",
+                    "file": SimpleUploadedFile("photo.png", make_test_png(), content_type="image/png"),
+                    "safeguarding_confirmed": "true",
+                },
+                format="multipart",
+            )
+            self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.data)
+            asset = MediaAsset.objects.get(title="Photo")
+            self.assertTrue(asset.storage_path.startswith("uploads/"))
+            self.assertIn("/media/uploads/", asset.file_url)
+            self.assertTrue(Path(media_root, asset.storage_path).is_file())
+            self.assertEqual(asset.status, "draft")
+            self.assertFalse(asset.safeguarding_approved)
+
+    @override_settings(SUPABASE_URL="", SUPABASE_SERVICE_ROLE_KEY="")
+    def test_local_media_can_be_published_without_moving_the_file(self):
+        media_root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, media_root)
+        with override_settings(MEDIA_ROOT=media_root):
+            asset = MediaAsset.objects.create(
+                title="Local community image",
+                file_url="http://testserver/media/uploads/2026/12/community.png",
+                storage_path="uploads/2026/12/community.png",
+                content_type="image/png",
+                status="draft",
+                safeguarding_approved=False,
+            )
+            target = Path(media_root, asset.storage_path)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(make_test_png())
+            self.login_staff()
+
+            approved = self.client.patch(
+                f"/api/studio/media-assets/{asset.id}/", {"safeguarding_approved": True}, format="json",
+            )
+            self.assertEqual(approved.status_code, status.HTTP_200_OK, approved.data)
+            published = self.client.patch(
+                f"/api/studio/media-assets/{asset.id}/", {"status": "published"}, format="json",
+            )
+            self.assertEqual(published.status_code, status.HTTP_200_OK, published.data)
+            asset.refresh_from_db()
+            self.assertEqual(asset.status, "published")
+            self.assertTrue(asset.safeguarding_approved)
+            self.assertEqual(asset.file_url, "http://testserver/media/uploads/2026/12/community.png")
+            self.assertTrue(target.is_file())
 
     @override_settings(SUPABASE_URL="https://supabase.example", SUPABASE_SERVICE_ROLE_KEY="service-key", SUPABASE_STORAGE_BUCKET="254-active-love", SUPABASE_REVIEW_BUCKET="254-active-love-review")
     def test_upload_records_draft_for_separate_review(self):
@@ -1088,4 +1169,22 @@ class ThemeAndBrandTests(APITestCase):
             self.assertEqual(response.data["alt_text"], "254 Active Love")
             self.assertIn("/media/brand/", response.data["logo_url"])
             self.assertIn("favicon.png", response.data["favicon_url"])
+            self.assertEqual(response.data["hero_image_url"], "")
             self.assertTrue(brand.logo.name.startswith("brand/"))
+
+    def test_active_brand_exposes_homepage_hero_image_url(self):
+        from .models import BrandAsset
+
+        media_root = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, media_root)
+        with override_settings(MEDIA_ROOT=media_root):
+            BrandAsset.objects.create(
+                name="Hero brand",
+                logo=SimpleUploadedFile("logo.png", b"image-bytes", content_type="image/png"),
+                hero_image=SimpleUploadedFile("hero.png", b"image-bytes", content_type="image/png"),
+                is_active=True,
+            )
+            response = self.client.get("/api/brand/active/")
+            self.assertEqual(response.status_code, status.HTTP_200_OK)
+            self.assertIn("/media/brand/", response.data["hero_image_url"])
+            self.assertIn("hero.png", response.data["hero_image_url"])

@@ -1,5 +1,6 @@
 import { LoadingState, ErrorState } from './AsyncState'
 import TeamSection from './TeamSection'
+import { getBranding, getSiteSetting } from '../siteBranding'
 
 // Page content is managed by authorised administrators.
 function TrustedHTML({ html }) {
@@ -12,6 +13,13 @@ export default function PageRenderer({ page, loading, error, children }) {
   if (!page) return <ErrorState message="We couldn't find that page." />
 
   const isHome = page.slug === 'home'
+  const brand = getBranding().brand
+  // Prefer the image uploaded in Studio → Brand. Existing sites fall back to
+  // the light footer version of the main logo, then to the typographic stamp.
+  const heroImage = brand?.hero_image_url
+    || brand?.logo_url?.replace(/\.png(\?.*)?$/, '-footer.png$1')
+    || brand?.logo_url
+  const heroSlogan = getSiteSetting('slogan') || 'One visit. One smile. One child at a time.'
 
   return (
     <article className={`page-shell${isHome ? ' page-shell--home' : ''}`}>
@@ -27,6 +35,7 @@ export default function PageRenderer({ page, loading, error, children }) {
         return (
           <section
             key={`${section.label}-${index}`}
+            id={label === 'our team' ? 'team' : undefined}
             className={`content-section ${variant}${isHero ? ' content-section--hero' : ''}`}
             aria-label={section.label || undefined}
             data-section-label={label.replace(/[^a-z0-9-]+/g, '-') || undefined}
@@ -38,9 +47,46 @@ export default function PageRenderer({ page, loading, error, children }) {
               ) : isHero ? (
                 <div className="hero-composition">
                   <TrustedHTML html={section.body} />
-                  <aside className="hero-stamp" aria-label="254 Active Love, Kenya">
-                    <span className="hero-stamp__number">254</span>
-                    <span className="hero-stamp__label">One visit. One smile. One child at a time.</span>
+                  <aside
+                    className={`hero-stamp${heroImage ? ' hero-stamp--image' : ''}`}
+                    aria-label="254 Active Love, Kenya"
+                  >
+                    {heroImage ? (
+                      <>
+                        <div className="hero-stamp__media">
+                          <img
+                            className="hero-stamp__image hero-stamp__image--backdrop"
+                            src={heroImage}
+                            alt=""
+                            aria-hidden="true"
+                            loading="eager"
+                            onError={(event) => {
+                              if (!brand?.logo_url) return
+                              event.currentTarget.onerror = null
+                              event.currentTarget.src = brand.logo_url
+                            }}
+                          />
+                          <img
+                            className="hero-stamp__image"
+                            src={heroImage}
+                            alt={brand?.alt_text || '254 Active Love'}
+                            loading="eager"
+                            onError={(event) => {
+                              if (!brand?.logo_url) return
+                              event.currentTarget.onerror = null
+                              event.currentTarget.src = brand.logo_url
+                            }}
+                          />
+                          <span className="hero-stamp__scrim" aria-hidden="true" />
+                        </div>
+                        <span className="hero-stamp__label">{heroSlogan}</span>
+                      </>
+                    ) : (
+                      <>
+                        <span className="hero-stamp__number">254</span>
+                        <span className="hero-stamp__label">{heroSlogan}</span>
+                      </>
+                    )}
                   </aside>
                 </div>
               ) : (

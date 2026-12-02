@@ -64,6 +64,7 @@ export default function StudioResourceList() {
   const canCreate = allowedMethods.includes('POST')
   const canEdit = allowedMethods.includes('PUT') || allowedMethods.includes('PATCH')
   const canDelete = allowedMethods.includes('DELETE')
+  const isMediaLibrary = resourceKey === 'media-assets'
 
   useEffect(() => {
     setSearchInput('')
@@ -136,8 +137,11 @@ export default function StudioResourceList() {
     return raw
       .map(actionName)
       .filter((name) => BULK_ACTIONS.includes(name))
+      // Media files are unpublished one at a time so their stored file is
+      // never removed by accident. Approval and publishing can be bulk.
+      .filter((name) => !isMediaLibrary || ['approve_safeguarding', 'publish'].includes(name))
       .filter((name, index, all) => all.indexOf(name) === index)
-  }, [resource])
+  }, [resource, isMediaLibrary])
 
   useEffect(() => {
     if (bulkAction && !bulkActions.includes(bulkAction)) setBulkAction('')
@@ -203,9 +207,15 @@ export default function StudioResourceList() {
       <StudioPageHeader
         eyebrow={resource.group ? humanLabel(resource.group) : 'Resource'}
         title={resource.label || humanLabel(resource.key)}
-        description={`Review and manage ${String(resource.label || resource.key).toLowerCase()} records.`}
+        description={isMediaLibrary
+          ? 'Upload images and documents from this computer, then approve and publish them for the website.'
+          : `Review and manage ${String(resource.label || resource.key).toLowerCase()} records.`}
         icon={studioResourceIcon(resource.key)}
-        actions={canCreate ? (
+        actions={isMediaLibrary ? (
+          <Link className="studio-btn studio-btn--primary" to="/studio/upload">
+            <Icon name="upload" /> Upload media
+          </Link>
+        ) : canCreate ? (
           <Link className="studio-btn studio-btn--primary" to={recordPath(resource, '')}>
             <Icon name="plus" /> Add new
           </Link>
@@ -293,9 +303,18 @@ export default function StudioResourceList() {
         ) : rows.length === 0 ? (
           <div className="studio-card__body">
             <StudioEmpty
-              title="No records found"
-              message="Try a different search or filter, or add a new record."
+              title={isMediaLibrary ? 'No media here yet' : 'No records found'}
+              message={isMediaLibrary
+                ? 'Upload an image or document from this computer to get started.'
+                : 'Try a different search or filter, or add a new record.'}
             />
+            {isMediaLibrary && (
+              <div className="studio-empty__actions">
+                <Link className="studio-btn studio-btn--primary studio-btn--sm" to="/studio/upload">
+                  <Icon name="upload" /> Upload media
+                </Link>
+              </div>
+            )}
           </div>
         ) : (
           <div className="studio-table-wrap">

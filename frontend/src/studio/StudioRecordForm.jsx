@@ -13,11 +13,14 @@ import {
   normaliseChoices,
   normaliseList,
   objectLabel,
+  recordPath,
   recordTitle,
   resourcePath,
   studioResourceIcon,
 } from './studioHelpers'
 import { findResource, resourceApiPath } from './studioManifest'
+
+const TEAM_VISIBILITY_FIELDS = ['status', 'is_active', 'safeguarding_approved']
 
 function isUpload(value) {
   if (value === null || value === undefined) return false
@@ -57,6 +60,8 @@ export default function StudioRecordForm() {
   const navigate = useNavigate()
   const resource = findResource(manifest, resourceKey)
   const apiPath = resourceApiPath(resource ?? resourceKey)
+  const isTeamMember = resource?.key === 'team-members'
+  const isMediaAsset = resource?.key === 'media-assets'
 
   const fields = useMemo(() => (Array.isArray(resource?.fields) ? resource.fields : []), [resource])
   const allowedMethods = resource?.allowedMethods ?? ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']
@@ -67,10 +72,18 @@ export default function StudioRecordForm() {
   const formFields = useMemo(() => {
     if (!canEdit && recordId) return []
     if (!canCreate && !recordId) return []
-    return fields.filter((field) => field && !field.read_only && (
-      safeguardingReviewer ? field.name === 'safeguarding_approved' : field.name !== 'safeguarding_approved'
-    ))
-  }, [fields, canEdit, canCreate, recordId, safeguardingReviewer])
+    return fields.filter((field) => {
+      if (!field || field.read_only) return false
+      if (safeguardingReviewer) return field.name === 'safeguarding_approved'
+      // Team visibility is handled by the one-click panel instead of three
+      // separate fields that must be set in the right order.
+      if (isTeamMember && TEAM_VISIBILITY_FIELDS.includes(field.name)) return false
+      // Media publication is also a one-click panel; status is not edited
+      // directly in the form.
+      if (isMediaAsset && field.name === 'status') return false
+      return field.name !== 'safeguarding_approved'
+    })
+  }, [fields, canEdit, canCreate, recordId, safeguardingReviewer, isTeamMember, isMediaAsset])
   const readOnlyFields = useMemo(() => {
     if (recordId && (!canEdit || safeguardingReviewer)) {
       return fields.filter((field) => field && (safeguardingReviewer ? field.name !== 'safeguarding_approved' : true))
@@ -87,6 +100,10 @@ export default function StudioRecordForm() {
   const [loading, setLoading] = useState(Boolean(recordId))
   const [saving, setSaving] = useState(false)
   const [previewOpen, setPreviewOpen] = useState(false)
+  const [visibilityBusy, setVisibilityBusy] = useState(false)
+  const [visibilityNotice, setVisibilityNotice] = useState('')
+  const canApproveSafeguarding = Array.isArray(resource?.actions)
+    && resource.actions.includes('approve_safeguarding')
 
   const resetFields = useCallback(() => {
     setValues(Object.fromEntries(formFields.map((field) => [field.name, initialFieldValue(field)])))
@@ -98,6 +115,11 @@ export default function StudioRecordForm() {
   useEffect(() => {
     resetFields()
   }, [resetFields])
+
+  // Media files are created by the upload page, not by an empty record form.
+  useEffect(() => {
+    if (isMediaAsset && !recordId) navigate('/studio/upload', { replace: true })
+  }, [isMediaAsset, recordId, navigate])
 
   useEffect(() => {
     if (!recordId) {
@@ -166,6 +188,7 @@ export default function StudioRecordForm() {
     const endpoint = recordId ? `${apiPath}${encodeURIComponent(recordId)}/` : apiPath
 
     try {
+      let saved
       if (hasUpload) {
         const formData = new FormData()
         formFields.forEach((field) => {
@@ -176,14 +199,18 @@ export default function StudioRecordForm() {
           }
           formData.append(field.name, String(payloadValue(field, value) ?? ''))
         })
-        if (recordId) await patchForm(endpoint, formData)
-        else await postForm(endpoint, formData)
+        saved = recordId ? await patchForm(endpoint, formData) : await postForm(endpoint, formData)
       } else {
         const payload = Object.fromEntries(formFields
           .filter((field) => field.type !== 'file')
           .map((field) => [field.name, payloadValue(field, values[field.name])]))
-        if (recordId) await patchJSON(endpoint, payload)
-        else await postJSON(endpoint, payload)
+        saved = recordId ? await patchJSON(endpoint, payload) : await postJSON(endpoint, payload)
+      }
+      // Send new team members straight to their record so the single
+      // "Approve & publish" button is the next thing they see.
+      if (isTeamMember && !recordId && saved?.id) {
+        navigate(recordPath(resource, saved.id))
+        return
       }
       navigate(resourcePath(resource))
     } catch (requestError) {
@@ -191,6 +218,76 @@ export default function StudioRecordForm() {
       setFormError(requestError.message || 'We could not save this record. Please try again.')
     } finally {
       setSaving(false)
+    }
+  }
+
+  const handleMediaVisibility = async (makeLive) => {
+    if (!recordId || !record) return
+    const endpoint = `${apiPath}${encodeURIComponent(recordId)}/`
+    setVisibilityBusy(true)
+    setVisibilityNotice('')
+    setFormError('')
+    setErrors({})
+    try {
+      if (makeLive) {
+        // Approval and publication stay separate audited steps, but the Studio
+        // chains them so publishing a file is one clear action.
+        if (!record.safeguarding_approved) {
+          if (!canApproveSafeguarding) {
+            throw new Error('This file is waiting for safeguarding approval. A reviewer or administrator can approve it here first.')
+          }
+          await patchJSON(endpoint, { safeguarding_approved: true })
+        }
+        await patchJSON(endpoint, { status: 'published' })
+      } else {
+        await patchJSON(endpoint, { status: 'draft' })
+      }
+      const fresh = await getJSON(endpoint)
+      setRecord(fresh ?? {})
+      setValues((current) => ({
+        ...current,
+        ...Object.fromEntries(formFields.map((field) => [field.name, valueFromRecord(field, fresh ?? {})])),
+      }))
+      setVisibilityNotice(makeLive
+        ? 'Published. The file can now be used in page content and team profiles.'
+        : 'Unpublished. The file is safely back in the Studio as a draft.')
+    } catch (requestError) {
+      setFormError(requestError.message || 'We could not change media publication. Please try again.')
+    } finally {
+      setVisibilityBusy(false)
+    }
+  }
+
+  const handleTeamVisibility = async (makeLive) => {
+    if (!recordId || !record) return
+    const endpoint = `${apiPath}${encodeURIComponent(recordId)}/`
+    setVisibilityBusy(true)
+    setVisibilityNotice('')
+    setFormError('')
+    setErrors({})
+    try {
+      if (makeLive) {
+        // Approval and publication stay separate audited steps, but the
+        // Studio chains them so the owner only has to click once.
+        if (!record.safeguarding_approved) {
+          if (!canApproveSafeguarding) {
+            throw new Error('This member is waiting for safeguarding approval. A reviewer or administrator can approve them here first.')
+          }
+          await patchJSON(endpoint, { safeguarding_approved: true })
+        }
+        await patchJSON(endpoint, { status: 'published' })
+      } else {
+        await patchJSON(endpoint, { status: 'draft', is_active: false })
+      }
+      const fresh = await getJSON(endpoint)
+      setRecord(fresh ?? {})
+      setVisibilityNotice(makeLive
+        ? 'Live on the website. Their card now appears in the leadership section.'
+        : 'Hidden from the website. Their record is safe in the Studio as a draft.')
+    } catch (requestError) {
+      setFormError(requestError.message || 'We could not change website visibility. Please try again.')
+    } finally {
+      setVisibilityBusy(false)
     }
   }
 
@@ -210,6 +307,12 @@ export default function StudioRecordForm() {
         : []
     )),
   ]
+  const showTeamVisibility = isTeamMember && Boolean(recordId) && !safeguardingReviewer
+  const teamIsLive = Boolean(
+    record && record.status === 'published' && record.is_active && record.safeguarding_approved,
+  )
+  const showMediaVisibility = isMediaAsset && Boolean(recordId) && !safeguardingReviewer
+  const mediaIsLive = Boolean(record && record.status === 'published' && record.safeguarding_approved)
 
   return (
     <div className="studio-page">
@@ -234,6 +337,118 @@ export default function StudioRecordForm() {
       ) : (
         <form className="studio-form" onSubmit={handleSubmit} noValidate>
           {formError && <div className="studio-alert studio-alert--error" role="alert">{formError}</div>}
+          {visibilityNotice && <div className="studio-alert studio-alert--success" role="status">{visibilityNotice}</div>}
+
+          {showTeamVisibility && (
+            <section className="studio-card studio-team-visibility" aria-label="Website visibility">
+              <div className="studio-card__header">
+                <h2><Icon name="user" /> Website visibility</h2>
+              </div>
+              <div className="studio-card__body">
+                <div className="studio-team-visibility__state">
+                  <span className={`studio-team-visibility__dot${teamIsLive ? ' is-live' : ''}`} aria-hidden="true" />
+                  <div>
+                    <strong>{teamIsLive ? 'Live on the website' : 'Not visible yet'}</strong>
+                    <p>
+                      {teamIsLive
+                        ? 'This member appears in the leadership section of Our Story.'
+                        : record?.safeguarding_approved
+                          ? 'Safeguarding approved. One click puts them on the website.'
+                          : 'Publishing records the safeguarding approval and puts them live in one go.'}
+                    </p>
+                  </div>
+                </div>
+                <div className="studio-team-visibility__actions">
+                  {teamIsLive ? (
+                    <>
+                      <Link className="studio-btn studio-btn--secondary" to="/our-story#team" target="_blank" rel="noreferrer">
+                        <Icon name="page" /> View leadership
+                      </Link>
+                      <button className="studio-btn studio-btn--ghost" type="button" onClick={() => handleTeamVisibility(false)} disabled={visibilityBusy}>
+                        <Icon name="close" /> {visibilityBusy ? 'Updating…' : 'Hide from website'}
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      className="studio-btn studio-btn--primary"
+                      type="button"
+                      onClick={() => handleTeamVisibility(true)}
+                      disabled={visibilityBusy || (!record?.safeguarding_approved && !canApproveSafeguarding)}
+                    >
+                      <Icon name="check" />
+                      {visibilityBusy ? 'Publishing…' : record?.safeguarding_approved ? 'Publish to website' : 'Approve & publish'}
+                    </button>
+                  )}
+                </div>
+                {!teamIsLive && (
+                  <p className="studio-team-visibility__hint">Publishing uses the last saved details, so save any edits first.</p>
+                )}
+                {!teamIsLive && !record?.safeguarding_approved && !canApproveSafeguarding && (
+                  <p className="studio-team-visibility__hint">
+                    A safeguarding reviewer needs to approve this member before they can go live.
+                  </p>
+                )}
+              </div>
+            </section>
+          )}
+
+          {showMediaVisibility && (
+            <section className="studio-card studio-team-visibility" aria-label="Media publication">
+              <div className="studio-card__header">
+                <h2><Icon name="image" /> Website visibility</h2>
+              </div>
+              <div className="studio-card__body">
+                <div className="studio-team-visibility__state">
+                  <span className={`studio-team-visibility__dot${mediaIsLive ? ' is-live' : ''}`} aria-hidden="true" />
+                  <div>
+                    <strong>{mediaIsLive ? 'Published for website use' : 'Not published yet'}</strong>
+                    <p>
+                      {mediaIsLive
+                        ? 'This file has passed safeguarding review and can be used in pages and team profiles.'
+                        : record?.safeguarding_approved
+                          ? 'Safeguarding approved. One click publishes it for website use.'
+                          : 'Publishing records the safeguarding approval and makes the file available in one go.'}
+                    </p>
+                  </div>
+                </div>
+                <div className="studio-team-visibility__actions">
+                  {mediaIsLive ? (
+                    <>
+                      {record?.file_url && (
+                        <a className="studio-btn studio-btn--secondary" href={record.file_url} target="_blank" rel="noreferrer">
+                          <Icon name="image" /> Open file
+                        </a>
+                      )}
+                      <button className="studio-btn studio-btn--ghost" type="button" onClick={() => handleMediaVisibility(false)} disabled={visibilityBusy}>
+                        <Icon name="close" /> {visibilityBusy ? 'Updating…' : 'Unpublish'}
+                      </button>
+                    </>
+                  ) : (
+                    <button
+                      className="studio-btn studio-btn--primary"
+                      type="button"
+                      onClick={() => handleMediaVisibility(true)}
+                      disabled={visibilityBusy || (!record?.safeguarding_approved && !canApproveSafeguarding)}
+                    >
+                      <Icon name="check" />
+                      {visibilityBusy ? 'Publishing…' : record?.safeguarding_approved ? 'Publish for website use' : 'Approve & publish'}
+                    </button>
+                  )}
+                </div>
+                {!mediaIsLive && (
+                  <p className="studio-team-visibility__hint">Publishing uses the last saved details, so save any edits first.</p>
+                )}
+                {!mediaIsLive && !record?.safeguarding_approved && !canApproveSafeguarding && (
+                  <p className="studio-team-visibility__hint">
+                    A safeguarding reviewer needs to approve this file before it can be published.
+                  </p>
+                )}
+                {mediaIsLive && record?.file_url && (
+                  <p className="studio-team-visibility__hint studio-media-url">Use this URL in page image fields and team profiles: <code>{record.file_url}</code></p>
+                )}
+              </div>
+            </section>
+          )}
 
           {resource.key === 'media-assets' && record?.preview_url && (
             <section className="studio-card studio-media-preview" aria-label="Private media preview">

@@ -75,10 +75,20 @@ class ThemeSerializer(serializers.ModelSerializer):
 class BrandAssetSerializer(serializers.ModelSerializer):
     logo_url = serializers.SerializerMethodField()
     favicon_url = serializers.SerializerMethodField()
+    hero_image_url = serializers.SerializerMethodField()
 
     class Meta:
         model = BrandAsset
-        fields = ("id", "name", "logo_url", "favicon_url", "alt_text", "show_wordmark", "updated_at")
+        fields = (
+            "id",
+            "name",
+            "logo_url",
+            "favicon_url",
+            "hero_image_url",
+            "alt_text",
+            "show_wordmark",
+            "updated_at",
+        )
 
     def absolute_url(self, field):
         request = self.context.get("request")
@@ -92,6 +102,9 @@ class BrandAssetSerializer(serializers.ModelSerializer):
 
     def get_favicon_url(self, obj):
         return self.absolute_url(obj.favicon or obj.logo)
+
+    def get_hero_image_url(self, obj):
+        return self.absolute_url(obj.hero_image)
 
 
 class ActivitySummarySerializer(serializers.ModelSerializer):

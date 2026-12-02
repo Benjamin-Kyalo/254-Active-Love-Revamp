@@ -29,8 +29,25 @@ export default function Layout({ children }) {
 
   useEffect(() => {
     setMenuOpen(false)
-    window.scrollTo({ top: 0, behavior: 'instant' })
-  }, [location.pathname])
+    if (!location.hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' })
+      return undefined
+    }
+    const id = decodeURIComponent(location.hash.slice(1))
+    const reveal = () => {
+      document.getElementById(id)?.scrollIntoView({ block: 'start' })
+    }
+    // Content loads progressively, so keep the anchor settled for a moment
+    // instead of jumping once and drifting as sections grow above it.
+    let attempts = 0
+    reveal()
+    const timer = window.setInterval(() => {
+      attempts += 1
+      reveal()
+      if (attempts >= 8) window.clearInterval(timer)
+    }, 180)
+    return () => window.clearInterval(timer)
+  }, [location.pathname, location.hash])
 
   useEffect(() => {
     if (!menuOpen) return undefined
@@ -121,6 +138,11 @@ export default function Layout({ children }) {
             )}
             <p className="kicker kicker--light">{slogan}</p>
             <h2>{tagline}</h2>
+            <Link className="footer-leadership" to="/our-story#team">
+              <span className="footer-leadership__label">Leadership</span>
+              <span className="footer-leadership__title">The hands and hearts behind the work</span>
+              <span className="footer-leadership__arrow" aria-hidden="true"><Icon name="arrowRight" /></span>
+            </Link>
           </div>
           <div>
             <h3>Explore</h3>

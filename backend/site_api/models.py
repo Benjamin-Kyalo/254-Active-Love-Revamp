@@ -192,6 +192,14 @@ class BrandAsset(models.Model):
     name = models.CharField(max_length=100)
     logo = models.ImageField(upload_to="brand/")
     favicon = models.ImageField(upload_to="brand/", blank=True)
+    hero_image = models.ImageField(
+        upload_to="brand/",
+        blank=True,
+        help_text=(
+            "Optional image for the large homepage hero stamp. "
+            "Leave empty to use the main logo."
+        ),
+    )
     alt_text = models.CharField(max_length=240, default="254 Active Love")
     show_wordmark = models.BooleanField(
         default=False,
