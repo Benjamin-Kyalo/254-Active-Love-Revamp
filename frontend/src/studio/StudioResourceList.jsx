@@ -60,6 +60,10 @@ export default function StudioResourceList() {
   const fields = useMemo(() => (Array.isArray(resource?.fields) ? resource.fields : []), [resource])
   const filters = useMemo(() => normaliseFilters(resource?.filters), [resource])
   const filtersKey = JSON.stringify(resource?.filters ?? [])
+  const allowedMethods = resource?.allowedMethods ?? ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']
+  const canCreate = allowedMethods.includes('POST')
+  const canEdit = allowedMethods.includes('PUT') || allowedMethods.includes('PATCH')
+  const canDelete = allowedMethods.includes('DELETE')
 
   useEffect(() => {
     setSearchInput('')
@@ -128,7 +132,7 @@ export default function StudioResourceList() {
   }), [filters, filtersKey, rows])
 
   const bulkActions = useMemo(() => {
-    const raw = Array.isArray(resource?.actions) && resource.actions.length ? resource.actions : BULK_ACTIONS
+    const raw = Array.isArray(resource?.actions) ? resource.actions : BULK_ACTIONS
     return raw
       .map(actionName)
       .filter((name) => BULK_ACTIONS.includes(name))
@@ -199,13 +203,13 @@ export default function StudioResourceList() {
       <StudioPageHeader
         eyebrow={resource.group ? humanLabel(resource.group) : 'Resource'}
         title={resource.label || humanLabel(resource.key)}
-        description={resource.endpoint ? `Managing ${resource.endpoint.replace(/\/$/, '')}.` : ''}
+        description={`Review and manage ${String(resource.label || resource.key).toLowerCase()} records.`}
         icon={studioResourceIcon(resource.key)}
-        actions={
+        actions={canCreate ? (
           <Link className="studio-btn studio-btn--primary" to={recordPath(resource, '')}>
             <Icon name="plus" /> Add new
           </Link>
-        }
+        ) : null}
       />
 
       {notice && <div className="studio-alert studio-alert--success" role="status">{notice}</div>}
@@ -250,37 +254,39 @@ export default function StudioResourceList() {
           )}
         </div>
 
-        <div className="studio-bulkbar">
-          <label className="studio-bulkbar__select">
-            <input
-              type="checkbox"
-              checked={allSelected}
-              onChange={toggleAll}
-              disabled={!rows.length}
-              aria-label="Select all records"
-            />
-            <span><Icon name="list" /> {selected.length ? `${selected.length} selected` : 'Select all'}</span>
-          </label>
-          <div className="studio-bulkbar__actions">
-            <select
-              value={bulkAction}
-              onChange={(event) => setBulkAction(event.target.value)}
-              aria-label="Bulk action"
-              disabled={!selected.length || busy}
-            >
-              <option value="">Choose action…</option>
-              {bulkActions.map((name) => <option key={name} value={name}>{humanLabel(name)}</option>)}
-            </select>
-            <button
-              className="studio-btn studio-btn--secondary studio-btn--sm"
-              type="button"
-              onClick={handleBulk}
-              disabled={!selected.length || !bulkAction || busy}
-            >
-              <Icon name="check" /> Apply
-            </button>
+        {bulkActions.length > 0 && (
+          <div className="studio-bulkbar">
+            <label className="studio-bulkbar__select">
+              <input
+                type="checkbox"
+                checked={allSelected}
+                onChange={toggleAll}
+                disabled={!rows.length}
+                aria-label="Select all records"
+              />
+              <span><Icon name="list" /> {selected.length ? `${selected.length} selected` : 'Select all'}</span>
+            </label>
+            <div className="studio-bulkbar__actions">
+              <select
+                value={bulkAction}
+                onChange={(event) => setBulkAction(event.target.value)}
+                aria-label="Bulk action"
+                disabled={!selected.length || busy}
+              >
+                <option value="">Choose action…</option>
+                {bulkActions.map((name) => <option key={name} value={name}>{humanLabel(name)}</option>)}
+              </select>
+              <button
+                className="studio-btn studio-btn--secondary studio-btn--sm"
+                type="button"
+                onClick={handleBulk}
+                disabled={!selected.length || !bulkAction || busy}
+              >
+                <Icon name="check" /> Apply
+              </button>
+            </div>
           </div>
-        </div>
+        )}
 
         {loading ? (
           <StudioLoading label="Loading records…" />
@@ -322,13 +328,15 @@ export default function StudioResourceList() {
                       }}
                     >
                       <td className="studio-table__check" onClick={(event) => event.stopPropagation()}>
-                        <input
-                          type="checkbox"
-                          checked={selected.includes(id)}
-                          onChange={() => toggleRow(id)}
-                          disabled={!id}
-                          aria-label={`Select ${recordTitle(row)}`}
-                        />
+                        {bulkActions.length > 0 && (
+                          <input
+                            type="checkbox"
+                            checked={selected.includes(id)}
+                            onChange={() => toggleRow(id)}
+                            disabled={!id}
+                            aria-label={`Select ${recordTitle(row)}`}
+                          />
+                        )}
                       </td>
                       {columns.map((column, columnIndex) => {
                         const value = row?.[column.name]
@@ -351,19 +359,21 @@ export default function StudioResourceList() {
                         )
                       })}
                       <td className="studio-table__actions" onClick={(event) => event.stopPropagation()}>
-                        {id && (
+                        {id && canEdit && (
                           <Link className="studio-btn studio-btn--ghost studio-btn--sm" to={path}>
-                            <Icon name="edit" /> Edit
+                            <Icon name="edit" /> {resource.actions?.includes('approve_safeguarding') && !resource.actions?.some((action) => ['publish', 'draft', 'archive'].includes(action)) ? 'Review' : 'Edit'}
                           </Link>
                         )}
-                        <button
-                          className="studio-btn studio-btn--danger studio-btn--sm"
-                          type="button"
-                          onClick={() => handleDelete(row)}
-                          disabled={busy || !id}
-                        >
-                          <Icon name="trash" /> Delete
-                        </button>
+                        {canDelete && (
+                          <button
+                            className="studio-btn studio-btn--danger studio-btn--sm"
+                            type="button"
+                            onClick={() => handleDelete(row)}
+                            disabled={busy || !id}
+                          >
+                            <Icon name="trash" /> Delete
+                          </button>
+                        )}
                       </td>
                     </tr>
                   )

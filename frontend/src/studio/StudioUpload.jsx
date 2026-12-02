@@ -8,7 +8,6 @@ const EMPTY = {
   title: '',
   alt_text: '',
   notes: '',
-  contains_children_faces: false,
   safeguarding_confirmed: false,
 }
 
@@ -40,7 +39,7 @@ export default function StudioUpload() {
       return
     }
     if (!values.safeguarding_confirmed) {
-      setError('Please confirm the safeguarding check before uploading.')
+      setError('Please confirm that you have permission to store this file and submit it for review.')
       return
     }
 
@@ -49,7 +48,6 @@ export default function StudioUpload() {
     formData.append('file', file)
     formData.append('alt_text', values.alt_text)
     formData.append('notes', values.notes)
-    formData.append('contains_children_faces', values.contains_children_faces ? 'true' : 'false')
     formData.append('safeguarding_confirmed', 'true')
 
     setSaving(true)
@@ -85,10 +83,10 @@ export default function StudioUpload() {
       />
 
       <div className="studio-notice">
-        <span className="studio-notice__icon"><Icon name="warning" /></span>
+        <span className="studio-notice__icon"><Icon name="shield" /></span>
         <div>
-          <strong>Safeguarding comes first</strong>
-          <p>Confirm that you have checked the image before publishing. Flag any images containing children’s faces.</p>
+          <strong>Upload does not mean approval to publish</strong>
+          <p>Files are held as drafts until a safeguarding reviewer approves them. Do not upload images that show identifiable children’s faces.</p>
         </div>
       </div>
 
@@ -144,19 +142,6 @@ export default function StudioUpload() {
               </div>
 
               <div className="studio-field studio-field--check">
-                <label className="studio-field__check" htmlFor="studio-upload-faces">
-                  <input
-                    id="studio-upload-faces"
-                    name="contains_children_faces"
-                    type="checkbox"
-                    checked={values.contains_children_faces}
-                    onChange={(event) => update('contains_children_faces', event.target.checked)}
-                  />
-                  <span><Icon name="warning" /> This asset contains children’s faces</span>
-                </label>
-              </div>
-
-              <div className="studio-field studio-field--check">
                 <label className="studio-field__check" htmlFor="studio-upload-confirm">
                   <input
                     id="studio-upload-confirm"
@@ -166,7 +151,7 @@ export default function StudioUpload() {
                     onChange={(event) => update('safeguarding_confirmed', event.target.checked)}
                     required
                   />
-                  <span><Icon name="shield" /> I have completed the safeguarding check <span aria-hidden="true">*</span></span>
+                  <span><Icon name="shield" /> I confirm I have permission to store this file and submit it for review. <span aria-hidden="true">*</span></span>
                 </label>
               </div>
             </div>
@@ -177,8 +162,8 @@ export default function StudioUpload() {
         {result && (
           <div className="studio-alert studio-alert--success" role="status">
             {result.title && <strong>{result.title}</strong>}
-            {result.detail ? ` ${result.detail}` : ' Upload complete.'}
-            {result.url && <a href={result.url} target="_blank" rel="noreferrer"> View asset</a>}
+            {result.detail ? ` ${result.detail}` : ' Upload received. It is saved privately as a draft and must pass safeguarding review before publication.'}
+            {result.preview_url && <a href={result.preview_url} target="_blank" rel="noreferrer"> Preview private upload</a>}
           </div>
         )}
 

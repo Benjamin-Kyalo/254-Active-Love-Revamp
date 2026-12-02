@@ -20,7 +20,7 @@ All commands are PowerShell commands. Use the **working directory** shown in eac
 │   ├── public/         Static public files
 │   ├── dist/           Production build output
 │   └── package.json
-├── .venv/              Python environment for the backend
+├── .venv/              Created locally during setup (not included in the handoff archive)
 ├── README.md
 ├── ARCHITECTURE.md
 └── COMMANDS.md
@@ -80,6 +80,29 @@ The Python environment remains in the project root, so backend commands use `..\
 
 Use `manage.py runserver` without `--noreload` if you want automatic restarts while editing backend files.
 
+### One-time database access repair
+
+On this machine `postgres` owns the database and Django connects as `postgres`, so no extra grants are needed. If a repair attempt left `254_revamp` owned by `active_love`, restore ownership once:
+
+```powershell
+$secure = Read-Host "Postgres password" -AsSecureString
+$env:PGPASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure))
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -h 127.0.0.1 -p 5432 -U postgres -w -d postgres -c 'ALTER DATABASE "254_revamp" OWNER TO postgres;'
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -h 127.0.0.1 -p 5432 -U postgres -w -d 254_revamp -c 'ALTER SCHEMA public OWNER TO postgres;'
+Remove-Item Env:\PGPASSWORD
+```
+
+If you prefer to run the site as the restricted `active_love` role while `postgres` stays the owner, grant access once instead. Migrations must then be run as `postgres`:
+
+```powershell
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -h 127.0.0.1 -p 5432 -U postgres -w -d postgres -f "scripts\fix_local_db_access.sql"
+
+$env:DB_USER = "postgres"
+$env:DB_PASSWORD = $env:PGPASSWORD
+..\.venv\Scripts\python.exe manage.py migrate
+Remove-Item Env:\DB_USER, Env:\DB_PASSWORD, Env:\PGPASSWORD
+```
+
 If Django tests report that `test_254_revamp` already exists, add `--noinput` to the test command.
 
 ## Frontend — run from the `frontend` folder
@@ -121,7 +144,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 | Active brand API | `http://127.0.0.1:8000/api/brand/active/` |
 | Vite development site | `http://127.0.0.1:5173/` |
 
-Studio sign-in uses Django auth/sessions with the staff account you create locally; credentials are intentionally not documented. The active theme, brand assets, site URL, team records and UI strings are managed in the studio and applied to both the website and studio. Public website routes are unchanged; Team Members are available at `/api/team/` only when published, safeguarding-approved and active. Supabase values in `backend/.env` remain blank until real credentials are supplied.
+Studio sign-in uses Django auth/sessions with the staff account you create locally; credentials are intentionally not documented. The active theme, brand assets, site URL, team records and UI strings are managed in the studio and applied to both the website and studio. Public website routes are unchanged; Team Members are available at `/api/team/` only when published, safeguarding-approved and active. Supabase values in `backend/.env` remain blank until real credentials and both storage buckets are supplied. Pending uploads require a private review bucket; only reviewed and deliberately published assets are copied to the public bucket.
 
 ## Health checks
 

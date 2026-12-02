@@ -1,0 +1,319 @@
+/* Generated using AppDeploy UI skill */
+/* Purposeful interaction layer for the public 254 Active Love website. */
+
+:root {
+  --site-header-expanded: 82px;
+  --site-header-compact: 66px;
+}
+
+/* Scroll reveals are opt-in from the public content layer and degrade visibly. */
+.reveal-pending {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 540ms cubic-bezier(.2, .65, .3, 1),
+    transform 540ms cubic-bezier(.2, .65, .3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-pending.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* The sticky site header tightens after the visitor begins scrolling. */
+.site-header {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.site-header__inner {
+  transition: min-height 180ms ease;
+}
+
+.site-header.is-compact {
+  background: rgba(255, 255, 255, .94);
+  border-bottom-color: rgba(23, 43, 35, .12);
+  box-shadow: 0 5px 20px rgba(16, 47, 37, .08);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.site-header.is-compact .site-header__inner {
+  min-height: var(--site-header-compact);
+}
+
+.site-header.is-compact .brand__logo {
+  max-height: 50px;
+  transition: max-height 180ms ease;
+}
+
+/* Magnetic movement uses the independent CSS translate property so it does
+   not overwrite an element's existing transform or hover treatment. */
+.site-header .support-button,
+.hero-actions .button--primary,
+.hero-actions .btn--primary,
+.hero-actions button.button--primary,
+[data-magnetic] {
+  translate: var(--magnet-x, 0px) var(--magnet-y, 0px);
+  transition:
+    translate 220ms cubic-bezier(.2, .75, .25, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+  will-change: translate;
+}
+
+/* A very restrained pointer response on linked record cards only. */
+.record-card[data-tilt] {
+  transform-style: preserve-3d;
+  transition:
+    transform 240ms cubic-bezier(.2, .7, .25, 1),
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.record-card[data-tilt].is-tilting {
+  transform:
+    perspective(900px)
+    rotateX(var(--tilt-y, 0deg))
+    rotateY(var(--tilt-x, 0deg))
+    translateY(-2px);
+}
+
+/* The spotlight only appears inside the site's existing dark content areas. */
+.content-section--dark.has-cursor-spotlight,
+.page-hero.has-cursor-spotlight,
+.site-footer.has-cursor-spotlight {
+  background-image: radial-gradient(
+    circle 250px at var(--spot-x, -600px) var(--spot-y, -600px),
+    rgba(224, 181, 68, .105),
+    transparent 72%
+  );
+}
+
+/* Interactive feedback should be legible and consistent, not theatrical. */
+.nav-link,
+.footer-links a,
+.story-row,
+.record-card__link,
+.button,
+.btn,
+.support-button {
+  transition-property: color, background-color, border-color, box-shadow, transform;
+  transition-duration: 160ms;
+  transition-timing-function: ease;
+}
+
+.story-row__arrow,
+.record-card__link .ui-icon {
+  transition: transform 180ms ease;
+}
+
+.story-row:hover .story-row__arrow,
+.story-row:focus-visible .story-row__arrow,
+.record-card:hover .record-card__link .ui-icon {
+  transform: translate(3px, -2px);
+}
+
+.button:active:not(:disabled),
+.btn:active:not(:disabled),
+.support-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* The existing mobile navigation acts as the site's dropdown panel. */
+@media (max-width: 1160px) {
+  .primary-nav {
+    display: flex;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, -8px, 0);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease,
+      visibility 180ms ease;
+  }
+
+  .primary-nav.is-open {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 760px) {
+  .primary-nav {
+    display: flex;
+  }
+
+  .primary-nav.is-open {
+    display: flex;
+  }
+}
+
+/* A small custom pointer accent is used only while hovering actionable items.
+   Native cursors remain intact elsewhere, including text fields and touch UI. */
+.custom-cursor {
+  position: fixed;
+  z-index: 1000;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(224, 181, 68, .88);
+  border-radius: 50%;
+  background: rgba(224, 181, 68, .08);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(var(--cursor-x, -100px), var(--cursor-y, -100px), 0) translate(-50%, -50%);
+  transition:
+    opacity 140ms ease,
+    visibility 140ms ease,
+    width 140ms ease,
+    height 140ms ease,
+    background-color 140ms ease;
+  will-change: transform;
+}
+
+.custom-cursor::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: var(--highlight);
+}
+
+html.has-custom-cursor.is-cursor-hovered .custom-cursor {
+  opacity: 1;
+  visibility: visible;
+}
+
+html.has-custom-cursor.is-cursor-hovered .custom-cursor::after {
+  inset: 13px;
+}
+
+html.has-custom-cursor.is-cursor-pressed .custom-cursor {
+  width: 27px;
+  height: 27px;
+  background: rgba(224, 181, 68, .18);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor a[href]:not([aria-disabled="true"]),
+  html.has-custom-cursor button:not(:disabled):not([aria-disabled="true"]),
+  html.has-custom-cursor [role="button"]:not([aria-disabled="true"]) {
+    cursor: none;
+  }
+}
+
+/* Back-to-top is available after meaningful scrolling and remains keyboard
+   accessible once visible. */
+.back-to-top {
+  position: fixed;
+  right: clamp(1rem, 2.6vw, 2rem);
+  bottom: clamp(1rem, 2.6vw, 2rem);
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  border-radius: 3px;
+  background: var(--green-deep);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(16, 47, 37, .2);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 10px, 0);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 180ms ease,
+    background-color 160ms ease;
+}
+
+.back-to-top .ui-icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.back-to-top:hover {
+  background: var(--coral);
+}
+
+.back-to-top:focus-visible {
+  outline: 3px solid var(--highlight);
+  outline-offset: 3px;
+}
+
+/* Smooth in-page links and sticky-header landing offset. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+main [id] {
+  scroll-margin-top: 100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    scroll-padding-top: 0;
+  }
+
+  .reveal-pending,
+  .reveal-pending.is-revealed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .custom-cursor,
+  .back-to-top,
+  .site-header,
+  .site-header__inner,
+  .record-card[data-tilt],
+  .site-header .support-button,
+  .hero-actions .button--primary,
+  .hero-actions .btn--primary,
+  [data-magnetic] {
+    transition: none !important;
+  }
+
+  .record-card[data-tilt].is-tilting {
+    transform: none;
+  }
+
+  .site-header.is-compact {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .back-to-top {
+    right: .85rem;
+    bottom: .85rem;
+    width: 42px;
+    height: 42px;
+  }
+}

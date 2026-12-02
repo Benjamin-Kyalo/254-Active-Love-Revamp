@@ -38,6 +38,10 @@ export default function StudioLayout() {
   const current = sectionLabel(location.pathname, manifest)
   const brand = branding?.brand
   const theme = branding?.theme
+  const roleLabel = user?.is_superuser ? 'Studio Administrator' : (user?.roles ?? []).join(', ')
+  const isStudioAdmin = Boolean(user?.is_superuser || user?.roles?.includes('Studio Administrator'))
+  const canUploadMedia = Boolean(manifest?.resources?.find((item) => item.key === 'media-assets')?.allowedMethods?.includes('POST'))
+  const canPreviewContent = Boolean(isStudioAdmin || user?.roles?.includes('Content Editor') || user?.roles?.includes('Safeguarding Reviewer') || (user?.is_staff && !user?.roles?.length))
 
   useEffect(() => {
     let active = true
@@ -129,15 +133,21 @@ export default function StudioLayout() {
 
           <div className="studio-nav__group">
             <p className="studio-nav__heading"><Icon name="grid" /> Workspace</p>
-            <NavLink to="/studio/logs" className={navClass}>
-              <Icon name="history" /> Studio logs
-            </NavLink>
-            <NavLink to="/studio/preview/our-story" className={navClass}>
-              <Icon name="page" /> Page preview
-            </NavLink>
-            <NavLink to="/studio/upload" className={navClass}>
-              <Icon name="upload" /> Upload media
-            </NavLink>
+            {isStudioAdmin && (
+              <NavLink to="/studio/logs" className={navClass}>
+                <Icon name="history" /> Studio logs
+              </NavLink>
+            )}
+            {canPreviewContent && (
+              <NavLink to="/studio/preview/our-story" className={navClass}>
+                <Icon name="page" /> Page preview
+              </NavLink>
+            )}
+            {canUploadMedia && (
+              <NavLink to="/studio/upload" className={navClass}>
+                <Icon name="upload" /> Upload media
+              </NavLink>
+            )}
             <NavLink to="/studio/account" className={navClass}>
               <Icon name="user" /> Account
             </NavLink>
@@ -175,7 +185,9 @@ export default function StudioLayout() {
               <a className="studio-header__website" href={website} target="_blank" rel="noreferrer" title={website}>
                 View website <Icon name="external" />
               </a>
-              <span className="studio-header__user"><Icon name="user" /> Welcome, {user?.username || 'there'}</span>
+              <span className="studio-header__user" title={roleLabel || 'Studio access'}>
+                <Icon name="user" /> {user?.username || 'Account'}{roleLabel ? ` · ${roleLabel}` : ''}
+              </span>
               <button className="studio-btn studio-btn--ghost studio-btn--sm" type="button" onClick={handleLogout}>
                 <Icon name="logout" /> Log out
               </button>

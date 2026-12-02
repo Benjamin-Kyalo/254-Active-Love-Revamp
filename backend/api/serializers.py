@@ -53,11 +53,9 @@ class TeamMemberSerializer(serializers.ModelSerializer):
         fields = ("id", "name", "role", "description", "photo_url", "photo_alt", "order", "is_active", "updated_at")
 
     def get_photo_url(self, obj):
-        if not obj.photo:
-            return ""
-        url = obj.photo.url
-        request = self.context.get("request")
-        return request.build_absolute_uri(url) if request else url
+        # Team portraits must reference an image that has passed the Media Assets
+        # safeguarding and publication workflow. Do not serve a local upload URL.
+        return obj.photo or ""
 
 
 class SiteSettingSerializer(serializers.ModelSerializer):
@@ -151,12 +149,10 @@ class ContributionSerializer(serializers.ModelSerializer):
             "title",
             "slug",
             "summary",
-            "contributor_name",
             "contribution_type",
             "formatted_amount",
             "currency",
             "received_at",
-            "notes",
             "related_activities",
             "updated_at",
         )

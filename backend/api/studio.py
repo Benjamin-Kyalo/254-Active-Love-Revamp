@@ -7,7 +7,13 @@ the editable resources so the studio can generate its own navigation and forms.
 
 from dataclasses import dataclass
 from decimal import Decimal
+from html.parser import HTMLParser
+from pathlib import Path
+import re
 
+from PIL import Image, UnidentifiedImageError
+
+from django.conf import settings
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError as DjangoValidationError
@@ -26,6 +32,7 @@ from site_api import models as site_models
 
 
 READ_ONLY_FIELD_NAMES = frozenset({"id", "created_at", "updated_at", "ip_hash", "user_agent"})
+MEDIA_STORAGE_FIELDS = frozenset({"file_url", "storage_path", "content_type", "contains_children_faces"})
 
 GROUPS = [
     {"key": "content", "label": "Content", "order": 1},
@@ -337,6 +344,25 @@ def log_studio_action(
     )
 
 
+def mark_page_for_review(request, page):
+    """Return a page to draft whenever its section content changes."""
+    before = snapshot_record(page)
+    page.status = site_models.Status.DRAFT
+    page.safeguarding_approved = False
+    page.save(update_fields=["status", "safeguarding_approved", "updated_at"])
+    changes = record_changes(before, snapshot_record(page))
+    if changes:
+        action = log_action_for_changes(changes)
+        log_studio_action(
+            request,
+            action,
+            resource_key="pages",
+            record=page,
+            changes=changes,
+            summary=f"Returned page for review after section changes: {page}",
+        )
+
+
 def enforce_csrf(request):
     """Enforce CSRF on unsafe studio requests, including anonymous login."""
     underlying = getattr(request, "_request", request)
@@ -354,10 +380,155 @@ class StudioCSRFMixin:
             enforce_csrf(request)
 
 
+STUDIO_ROLE_NAMES = (
+    "Studio Administrator",
+    "Content Editor",
+    "Finance & Reporting",
+    "Safeguarding Reviewer",
+    "Read-only Viewer",
+)
+
+STUDIO_READ_METHODS = {"GET", "HEAD", "OPTIONS"}
+STUDIO_WRITE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
+CONTENT_RESOURCES = {
+    "pages", "page-sections", "media-assets", "activities", "field-notes",
+    "support-requests", "volunteer-opportunities", "team-members", "ui-strings",
+}
+SAFEGUARDING_RESOURCES = {
+    "pages", "media-assets", "activities", "field-notes", "reports",
+    "support-requests", "volunteer-opportunities", "team-members",
+}
+PUBLIC_IMAGE_REFERENCE_FIELDS = {
+    "pages": ("hero_image_url",),
+    "activities": ("image_url",),
+    "field-notes": ("image_url",),
+    "support-requests": ("image_url",),
+    "team-members": ("photo",),
+}
+
+
+class _ImageReferenceParser(HTMLParser):
+    """Collect image URLs used by trusted CMS markup for review validation."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.urls = []
+        self.in_style = False
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag.lower() == "img":
+            if values.get("src"):
+                self.urls.append(values["src"].strip())
+            if values.get("srcset"):
+                self.urls.extend(
+                    candidate.strip().split()[0]
+                    for candidate in values["srcset"].split(",")
+                    if candidate.strip()
+                )
+        if tag.lower() == "source" and values.get("srcset"):
+            self.urls.extend(
+                candidate.strip().split()[0]
+                for candidate in values["srcset"].split(",")
+                if candidate.strip()
+            )
+        if tag.lower() == "video" and values.get("poster"):
+            self.urls.append(values["poster"].strip())
+        if tag.lower() == "image":
+            image_href = values.get("href") or values.get("xlink:href")
+            if image_href:
+                self.urls.append(image_href.strip())
+        if tag.lower() == "style":
+            self.in_style = True
+        if values.get("style"):
+            self.urls.extend(re.findall(r"url\(['\"]?(.*?)['\"]?\)", values["style"], re.IGNORECASE))
+        if values.get("background"):
+            self.urls.append(values["background"].strip())
+
+    def handle_endtag(self, tag):
+        if tag.lower() == "style":
+            self.in_style = False
+
+    def handle_data(self, data):
+        if self.in_style:
+            self.urls.extend(re.findall(r"url\(['\"]?(.*?)['\"]?\)", data, re.IGNORECASE))
+
+
+def is_published_image_asset(url):
+    return site_models.MediaAsset.objects.filter(
+        file_url=url,
+        content_type__startswith="image/",
+        status=site_models.Status.PUBLISHED,
+        safeguarding_approved=True,
+    ).exists()
+
+ROLE_RESOURCE_METHODS = {
+    "Content Editor": {key: STUDIO_READ_METHODS | STUDIO_WRITE_METHODS for key in CONTENT_RESOURCES},
+    "Finance & Reporting": {
+        "contributions": STUDIO_READ_METHODS | STUDIO_WRITE_METHODS,
+        "reports": STUDIO_READ_METHODS | STUDIO_WRITE_METHODS,
+        "activities": STUDIO_READ_METHODS,
+        "field-notes": STUDIO_READ_METHODS,
+        "pages": STUDIO_READ_METHODS,
+    },
+    "Safeguarding Reviewer": {
+        key: STUDIO_READ_METHODS | {"PATCH"} for key in SAFEGUARDING_RESOURCES
+    },
+    "Read-only Viewer": {
+        key: STUDIO_READ_METHODS for key in (
+            "pages", "page-sections", "themes", "brand", "media-assets", "activities",
+            "reports", "field-notes", "volunteer-opportunities", "team-members",
+        )
+    },
+}
+
+
+def studio_roles_for(user):
+    if not user or not getattr(user, "is_authenticated", False):
+        return set()
+    return set(user.groups.filter(name__in=STUDIO_ROLE_NAMES).values_list("name", flat=True))
+
+
+def is_studio_administrator(user):
+    return bool(user and user.is_authenticated and (user.is_superuser or "Studio Administrator" in studio_roles_for(user)))
+
+
+def role_can_access_resource(user, resource_key, method):
+    if is_studio_administrator(user):
+        return True
+    roles = studio_roles_for(user)
+    if not roles:
+        # Backwards compatibility until the role groups have been created. Once the
+        # setup command is run, unassigned staff are denied by default.
+        from django.contrib.auth.models import Group
+        configured = Group.objects.filter(name__in=STUDIO_ROLE_NAMES).exists()
+        return bool(user and user.is_staff and user.is_active and not configured)
+    return any(method in ROLE_RESOURCE_METHODS.get(role, {}).get(resource_key, set()) for role in roles)
+
+
 class IsStudioStaff(permissions.BasePermission):
     def has_permission(self, request, view):
         user = request.user
-        return bool(user and user.is_authenticated and user.is_staff and user.is_active)
+        if not (user and user.is_authenticated and user.is_staff and user.is_active):
+            return False
+
+        resource_key = getattr(view, "resource_key", None)
+        if resource_key:
+            return role_can_access_resource(user, resource_key, request.method)
+
+        from django.contrib.auth.models import Group
+        roles_configured = Group.objects.filter(name__in=STUDIO_ROLE_NAMES).exists()
+        if user.is_superuser or not roles_configured:
+            return True
+        return bool(studio_roles_for(user))
+
+
+class IsStudioAdministrator(permissions.BasePermission):
+    def has_permission(self, request, view):
+        return bool(
+            request.user and request.user.is_authenticated and request.user.is_staff
+            and request.user.is_active and is_studio_administrator(request.user)
+        )
 
 
 class StudioAPIView(StudioCSRFMixin, APIView):
@@ -378,6 +549,7 @@ def user_payload(user):
         "email": user.email,
         "is_staff": user.is_staff,
         "is_superuser": user.is_superuser,
+        "roles": sorted(studio_roles_for(user)),
     }
 
 
@@ -442,6 +614,32 @@ def truthy(value):
     if isinstance(value, bool):
         return value
     return str(value or "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+def validate_public_image_references(resource_key, payload):
+    """Require public-facing image fields and CMS markup to use reviewed media."""
+    fields = PUBLIC_IMAGE_REFERENCE_FIELDS.get(resource_key, ())
+    for field_name in fields:
+        url = str(payload.get(field_name) or "").strip()
+        if url and not is_published_image_asset(url):
+            raise exceptions.ValidationError({
+                field_name: [
+                    "Choose an image from Media Assets that has passed safeguarding review and been published. "
+                    "Direct image uploads and unreviewed external image URLs are not accepted here."
+                ]
+            })
+
+    if resource_key == "page-sections" and payload.get("body"):
+        parser = _ImageReferenceParser()
+        parser.feed(str(payload.get("body") or ""))
+        unapproved = [url for url in parser.urls if not is_published_image_asset(url)]
+        if unapproved:
+            raise exceptions.ValidationError({
+                "body": [
+                    "Every image in page content must use a Media Assets URL that has passed safeguarding review and been published. "
+                    "Remove unreviewed image URLs and upload them through Studio media review first."
+                ]
+            })
 
 
 class PasswordView(StudioAPIView):
@@ -542,7 +740,12 @@ def describe_field(model, name):
             and not field.primary_key
             and not auto_timestamp
         ),
-        "read_only": bool(name in READ_ONLY_FIELD_NAMES or not field.editable or auto_timestamp),
+        "read_only": bool(
+            name in READ_ONLY_FIELD_NAMES
+            or (model is site_models.MediaAsset and name in MEDIA_STORAGE_FIELDS)
+            or not field.editable
+            or auto_timestamp
+        ),
         "choices": field_choices(field),
         "relatedResource": RESOURCE_KEYS_BY_MODEL.get(related_model) if related_model else None,
         "widget": "color" if is_hex_colour(field) else None,
@@ -554,7 +757,24 @@ def describe_field(model, name):
     return description
 
 
-def manifest_resource(resource):
+def manifest_resource(resource, user=None):
+    allowed_methods = [
+        method for method in ("GET", "POST", "PUT", "PATCH", "DELETE")
+        if user is None or role_can_access_resource(user, resource.key, method)
+    ]
+    roles = studio_roles_for(user) if user is not None else set()
+    if user is not None and is_studio_administrator(user):
+        actions = list(resource.actions)
+    elif "Safeguarding Reviewer" in roles:
+        actions = [action for action in resource.actions if action == "approve_safeguarding"]
+    elif "Content Editor" in roles:
+        actions = [action for action in resource.actions if action != "approve_safeguarding"]
+    elif "Finance & Reporting" in roles:
+        actions = [action for action in resource.actions if action in CONTENT_ACTIONS and action != "approve_safeguarding"]
+    elif "Read-only Viewer" in roles:
+        actions = []
+    else:
+        actions = list(resource.actions)
     return {
         "key": resource.key,
         "label": resource.label,
@@ -565,7 +785,8 @@ def manifest_resource(resource):
         "listFields": list(resource.list_fields),
         "searchFields": list(resource.search_fields),
         "filters": list(resource.filters),
-        "actions": list(resource.actions),
+        "actions": actions,
+        "allowedMethods": allowed_methods,
     }
 
 
@@ -574,7 +795,12 @@ class ManifestView(StaffStudioAPIView):
         return Response(
             {
                 "groups": [dict(group) for group in GROUPS],
-                "resources": [manifest_resource(resource) for resource in RESOURCES.values()],
+                "roles": sorted(studio_roles_for(request.user)),
+                "resources": [
+                    manifest_resource(resource, request.user)
+                    for resource in RESOURCES.values()
+                    if role_can_access_resource(request.user, resource.key, "GET")
+                ],
             }
         )
 
@@ -589,20 +815,32 @@ class DashboardView(StaffStudioAPIView):
         note_model = site_models.FieldNote
         activity_model = site_models.Activity
         media_model = site_models.MediaAsset
-        submission_models = (
-            site_models.Enquiry,
-            site_models.VolunteerInterest,
-            site_models.SupportOffer,
-            site_models.NewsletterSubscriber,
+        submission_sources = (
+            (site_models.Enquiry, "enquiries"),
+            (site_models.VolunteerInterest, "volunteer-interests"),
+            (site_models.SupportOffer, "support-offers"),
+            (site_models.NewsletterSubscriber, "newsletter-subscribers"),
         )
-
+        visible_submission_sources = [
+            (model, key) for model, key in submission_sources
+            if role_can_access_resource(request.user, key, "GET")
+        ]
         new_submissions = sum(
-            model.objects.filter(status=site_models.SubmissionStatus.NEW).count() for model in submission_models
+            model.objects.filter(status=site_models.SubmissionStatus.NEW).count()
+            for model, _key in visible_submission_sources
         )
-        pending_review = (
-            note_model.objects.filter(safeguarding_approved=False).count()
-            + activity_model.objects.filter(safeguarding_approved=False).count()
-            + media_model.objects.filter(safeguarding_approved=False).count()
+        review_sources = (
+            (note_model, "field-notes"),
+            (activity_model, "activities"),
+            (media_model, "media-assets"),
+        )
+        visible_review_sources = [
+            (model, key) for model, key in review_sources
+            if role_can_access_resource(request.user, key, "GET")
+        ]
+        pending_review = sum(
+            model.objects.filter(safeguarding_approved=False).count()
+            for model, _key in visible_review_sources
         )
         draft_notes = note_model.objects.filter(status=site_models.Status.DRAFT).count()
 
@@ -612,7 +850,7 @@ class DashboardView(StaffStudioAPIView):
                 "value": site_models.Page.objects.public().count(),
                 "note": "Live on the website",
                 "url": studio_url("pages"),
-                "tone": "purple",
+                "tone": "forest",
             },
             {
                 "label": "Published Field Notes",
@@ -633,9 +871,27 @@ class DashboardView(StaffStudioAPIView):
                 "value": pending_review,
                 "note": "Records needing approval",
                 "url": studio_url("media-assets"),
-                "tone": "rose",
+                "tone": "coral",
             },
         ]
+
+        metrics = [
+            metric for metric in metrics
+            if role_can_access_resource(request.user, metric["url"].rstrip("/").split("/")[-1], "GET")
+        ]
+        if visible_submission_sources:
+            metrics = [
+                metric for metric in metrics
+                if metric["label"] != "New submissions"
+            ] + [{
+                "label": "New submissions",
+                "value": new_submissions,
+                "note": "Messages, volunteers and offers",
+                "url": studio_url(visible_submission_sources[0][1]),
+                "tone": "gold",
+            }]
+        else:
+            metrics = [metric for metric in metrics if metric["label"] != "New submissions"]
 
         recent_sources = (
             (note_model, "Field Note", "field-notes"),
@@ -646,6 +902,8 @@ class DashboardView(StaffStudioAPIView):
         )
         recent_records = []
         for model, record_type, key in recent_sources:
+            if not role_can_access_resource(request.user, key, "GET"):
+                continue
             for obj in model.objects.order_by("-created_at")[:3]:
                 recent_records.append(
                     {
@@ -660,7 +918,8 @@ class DashboardView(StaffStudioAPIView):
         recent_records = recent_records[:6]
 
         attention = []
-        for note in note_model.objects.filter(status=site_models.Status.DRAFT).order_by("-updated_at")[:3]:
+        for note in (note_model.objects.filter(status=site_models.Status.DRAFT).order_by("-updated_at")[:3]
+                     if role_can_access_resource(request.user, "field-notes", "GET") else []):
             attention.append(
                 {
                     "title": note.title,
@@ -668,7 +927,8 @@ class DashboardView(StaffStudioAPIView):
                     "url": studio_url("field-notes", note.pk),
                 }
             )
-        for media in media_model.objects.filter(safeguarding_approved=False).order_by("-created_at")[:2]:
+        for media in (media_model.objects.filter(safeguarding_approved=False).order_by("-created_at")[:2]
+                      if role_can_access_resource(request.user, "media-assets", "GET") else []):
             attention.append(
                 {
                     "title": media.title,
@@ -677,10 +937,11 @@ class DashboardView(StaffStudioAPIView):
                 }
             )
 
-        recent_activity = [
-            log_payload(log)
-            for log in site_models.StudioLog.objects.select_related("user").all()[:5]
-        ]
+        recent_activity = (
+            [log_payload(log) for log in site_models.StudioLog.objects.select_related("user").all()[:5]]
+            if is_studio_administrator(request.user)
+            else []
+        )
 
         return Response(
             {
@@ -694,7 +955,8 @@ class DashboardView(StaffStudioAPIView):
 
 
 class LogsView(StaffStudioAPIView):
-    """Read-only audit trail for staff activity in the studio."""
+    """Read-only audit trail for platform administrators."""
+    permission_classes = [IsStudioAdministrator]
 
     def get(self, request):
         queryset = site_models.StudioLog.objects.select_related("user").all()
@@ -744,11 +1006,31 @@ class BulkActionView(StaffStudioAPIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
         action = str(request.data.get("action") or "").strip()
+        if key == "media-assets" and action in {"draft", "archive"}:
+            return Response(
+                {"detail": "Change media publication one record at a time so its public storage object can be safely removed."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
         if action not in resource.actions:
             return Response(
                 {"detail": f"Action '{action or '(empty)'}' is not available for {key}."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
+        if not is_studio_administrator(request.user):
+            roles = studio_roles_for(request.user)
+            if not roles and role_can_access_resource(request.user, key, "POST"):
+                allowed = True
+            else:
+                allowed = False
+            if "Safeguarding Reviewer" in roles:
+                allowed = action == "approve_safeguarding" and key in SAFEGUARDING_RESOURCES
+            if "Content Editor" in roles:
+                allowed = allowed or (key in CONTENT_RESOURCES and action != "approve_safeguarding")
+            if "Finance & Reporting" in roles:
+                allowed = allowed or (key in {"contributions", "reports"} and action in CONTENT_ACTIONS and action != "approve_safeguarding")
+            if not allowed:
+                raise exceptions.PermissionDenied("Your studio role cannot perform this action.")
+
         raw_ids = request.data.get("ids")
         if not isinstance(raw_ids, (list, tuple)):
             return Response({"detail": "ids must be a list of record IDs."}, status=status.HTTP_400_BAD_REQUEST)
@@ -760,6 +1042,22 @@ class BulkActionView(StaffStudioAPIView):
                 return Response({"detail": "ids must contain only integer record IDs."}, status=status.HTTP_400_BAD_REQUEST)
 
         targets = list(resource.model.objects.filter(pk__in=pks))
+        if action == "publish" and any(
+            (hasattr(obj, "safeguarding_approved") and not obj.safeguarding_approved)
+            or (getattr(obj, "contains_children_faces", False))
+            for obj in targets
+        ):
+            return Response(
+                {"detail": "One or more records still require safeguarding approval before publication."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        if key == "media-assets" and action == "approve_safeguarding" and any(
+            getattr(obj, "contains_children_faces", False) for obj in targets
+        ):
+            return Response(
+                {"detail": "Media flagged as containing identifiable children's faces cannot be approved for public use."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
         if action in ACTIVATION_ACTIONS:
             is_active = action == "activate"
             before = {obj.pk: snapshot_record(obj) for obj in targets}
@@ -779,17 +1077,66 @@ class BulkActionView(StaffStudioAPIView):
             updated = len(targets)
         else:
             updates = ACTION_UPDATES[action]
-            for obj in targets:
-                changes = update_changes(obj, updates)
-                log_studio_action(
-                    request,
-                    action,
-                    resource_key=key,
-                    record=obj,
-                    changes=changes,
-                    summary=f"Bulk {action_label(action)} — {resource.label}: {obj}",
-                )
-            updated = resource.model.objects.filter(pk__in=pks).update(**updates)
+            # Publish media only after the asset is approved and the private-to-public
+            # storage copy succeeds. Other resources retain the existing bulk update.
+            if key == "media-assets" and action in {"publish", "approve_safeguarding"}:
+                prepared = []
+                try:
+                    for obj in targets:
+                        next_status = updates.get("status", obj.status)
+                        next_approved = updates.get("safeguarding_approved", obj.safeguarding_approved)
+                        if action == "approve_safeguarding" and obj.status == site_models.Status.PUBLISHED:
+                            next_status = site_models.Status.DRAFT
+                        next_url = obj.file_url
+                        if next_status == site_models.Status.PUBLISHED and next_approved:
+                            if ".invalid/" in (obj.file_url or ""):
+                                next_url = storage.promote_file(obj.storage_path)
+                        elif obj.status == site_models.Status.PUBLISHED and storage.is_managed_public_file(obj.file_url, obj.storage_path):
+                            storage.delete_public_file(obj.storage_path)
+                            next_url = storage.pending_url(obj.storage_path)
+                        prepared.append((obj, next_url))
+                except (storage.StorageNotConfigured, storage.StorageOperationError) as exc:
+                    return Response({"detail": str(exc)}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+                updated = 0
+                for obj, next_url in prepared:
+                    before = snapshot_record(obj)
+                    for field, value in updates.items():
+                        setattr(obj, field, value)
+                    if action == "approve_safeguarding" and obj.status == site_models.Status.PUBLISHED:
+                        obj.status = site_models.Status.DRAFT
+                    if next_url != obj.file_url:
+                        obj.file_url = next_url
+                    obj.save()
+                    changes = record_changes(before, snapshot_record(obj))
+                    log_studio_action(
+                        request,
+                        action,
+                        resource_key=key,
+                        record=obj,
+                        changes=changes,
+                        summary=f"Bulk {action_label(action)} — {resource.label}: {obj}",
+                    )
+                    updated += 1
+            else:
+                for obj in targets:
+                    object_updates = dict(updates)
+                    if action == "approve_safeguarding" and getattr(obj, "status", None) == site_models.Status.PUBLISHED:
+                        object_updates["status"] = site_models.Status.DRAFT
+                    changes = update_changes(obj, object_updates)
+                    log_studio_action(
+                        request,
+                        action,
+                        resource_key=key,
+                        record=obj,
+                        changes=changes,
+                        summary=f"Bulk {action_label(action)} — {resource.label}: {obj}",
+                    )
+                for obj in targets:
+                    object_updates = dict(updates)
+                    if action == "approve_safeguarding" and getattr(obj, "status", None) == site_models.Status.PUBLISHED:
+                        object_updates["status"] = site_models.Status.DRAFT
+                    obj.__class__.objects.filter(pk=obj.pk).update(**object_updates)
+                updated = len(targets)
         return Response({"updated": updated})
 
 
@@ -806,6 +1153,8 @@ class SearchView(StaffStudioAPIView):
 
         results = []
         for resource in RESOURCES.values():
+            if not role_can_access_resource(request.user, resource.key, "GET"):
+                continue
             search_fields = [
                 name for name in resource.search_fields
                 if not resource.model._meta.get_field(name).is_relation
@@ -840,6 +1189,12 @@ class SearchView(StaffStudioAPIView):
 class PreviewView(StaffStudioAPIView):
     """Return a page with all sections and team records, including drafts."""
 
+    def initial(self, request, *args, **kwargs):
+        super().initial(request, *args, **kwargs)
+        roles = studio_roles_for(request.user)
+        if roles and not (request.user.is_superuser or "Studio Administrator" in roles or "Content Editor" in roles or "Safeguarding Reviewer" in roles):
+            raise exceptions.PermissionDenied("Your studio role cannot preview unpublished content.")
+
     def get(self, request, slug):
         page = site_models.Page.objects.filter(slug=slug).prefetch_related("sections").first()
         if page is None:
@@ -850,9 +1205,7 @@ class PreviewView(StaffStudioAPIView):
 
         team = []
         for member in site_models.TeamMember.objects.all().order_by("order", "name"):
-            photo_url = ""
-            if member.photo:
-                photo_url = request.build_absolute_uri(member.photo.url)
+            photo_url = member.photo or ""
             team.append(
                 {
                     "id": member.pk,
@@ -893,19 +1246,55 @@ class PreviewView(StaffStudioAPIView):
         )
 
 
+def validate_media_upload(uploaded_file):
+    """Validate the extension, declared MIME type and file signature/content."""
+    extension = Path(uploaded_file.name or "").suffix.lower()
+    declared_type = (uploaded_file.content_type or "").lower().strip()
+    allowed = {
+        ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png",
+        ".webp": "image/webp", ".pdf": "application/pdf", ".mp4": "video/mp4",
+    }
+    expected_type = allowed.get(extension)
+    if not expected_type or declared_type != expected_type:
+        return "Upload a JPG, PNG, WebP, PDF or MP4 file with a matching file type."
+
+    try:
+        uploaded_file.seek(0)
+        if expected_type.startswith("image/"):
+            with Image.open(uploaded_file) as image_file:
+                actual_format = (image_file.format or "").upper()
+                expected_formats = {
+                    "image/jpeg": {"JPEG"},
+                    "image/png": {"PNG"},
+                    "image/webp": {"WEBP"},
+                }
+                if actual_format not in expected_formats[expected_type]:
+                    return "The uploaded image content does not match its file type."
+                image_file.verify()
+        elif expected_type == "application/pdf":
+            if not uploaded_file.read(5).startswith(b"%PDF-"):
+                return "The uploaded file is not a valid PDF document."
+        elif expected_type == "video/mp4":
+            header = uploaded_file.read(12)
+            if len(header) < 12 or header[4:8] != b"ftyp":
+                return "The uploaded file is not a valid MP4 video."
+    except (UnidentifiedImageError, OSError, ValueError):
+        return "The uploaded file is not a valid image, document or video."
+    finally:
+        try:
+            uploaded_file.seek(0)
+        except (AttributeError, OSError):
+            pass
+    return ""
+
+
 class UploadView(StaffStudioAPIView):
     parser_classes = [parsers.MultiPartParser, parsers.FormParser]
 
     def post(self, request):
-        if not storage.is_configured():
-            return Response(
-                {
-                    "detail": "Asset storage is not configured. Add SUPABASE_URL and "
-                    "SUPABASE_SERVICE_ROLE_KEY to the local .env file, then create the bucket."
-                },
-                status=status.HTTP_503_SERVICE_UNAVAILABLE,
-            )
-
+        roles = studio_roles_for(request.user)
+        if not role_can_access_resource(request.user, "media-assets", "POST"):
+            raise exceptions.PermissionDenied("Your studio role cannot upload website media.")
         title = str(request.data.get("title") or "").strip()
         uploaded_file = request.FILES.get("file")
         errors = {}
@@ -913,10 +1302,33 @@ class UploadView(StaffStudioAPIView):
             errors["title"] = ["This field is required."]
         if uploaded_file is None:
             errors["file"] = ["This field is required."]
+        contains_children_faces = truthy(request.data.get("contains_children_faces"))
+        if uploaded_file is not None and uploaded_file.size > settings.STUDIO_UPLOAD_MAX_BYTES:
+            errors["file"] = [
+                f"Files must be no larger than {settings.STUDIO_UPLOAD_MAX_BYTES // (1024 * 1024)} MB."
+            ]
+        if uploaded_file is not None:
+            upload_error = validate_media_upload(uploaded_file)
+            if upload_error:
+                errors["file"] = [upload_error]
+        if contains_children_faces:
+            errors["contains_children_faces"] = [
+                "This file cannot be uploaded for public website use because it contains children's faces."
+            ]
         if not truthy(request.data.get("safeguarding_confirmed")):
-            errors["safeguarding_confirmed"] = ["Confirm safeguarding approval before uploading."]
+            errors["safeguarding_confirmed"] = [
+                "Confirm that the file has permission to be stored and submitted for review. This does not approve it for publication."
+            ]
         if errors:
             return Response(errors, status=status.HTTP_400_BAD_REQUEST)
+        if not storage.is_configured():
+            return Response(
+                {
+                    "detail": "Asset storage is not configured. Add SUPABASE_URL and "
+                    "SUPABASE_SERVICE_ROLE_KEY, SUPABASE_STORAGE_BUCKET and SUPABASE_REVIEW_BUCKET to the local .env file, then create both buckets."
+                },
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
 
         try:
             uploaded = storage.upload_file(
@@ -924,41 +1336,61 @@ class UploadView(StaffStudioAPIView):
                 filename=uploaded_file.name,
                 content_type=uploaded_file.content_type,
             )
-        except storage.StorageNotConfigured as exc:
+        except (storage.StorageNotConfigured, storage.StorageOperationError) as exc:
             return Response({"detail": str(exc)}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
 
         asset = site_models.MediaAsset.objects.create(
             title=title,
-            file_url=uploaded["public_url"],
+            file_url=uploaded["file_url"],
             storage_path=uploaded["path"],
             alt_text=str(request.data.get("alt_text") or ""),
             content_type=uploaded["content_type"],
             notes=str(request.data.get("notes") or ""),
-            contains_children_faces=truthy(request.data.get("contains_children_faces")),
-            safeguarding_approved=True,
-            status=site_models.Status.PUBLISHED,
+            contains_children_faces=False,
+            safeguarding_approved=False,
+            status=site_models.Status.DRAFT,
         )
         log_studio_action(
             request,
             site_models.StudioLogAction.UPLOAD,
             resource_key="media-assets",
             record=asset,
-            summary=f"Uploaded media asset: {title}",
-            changes=update_changes(asset, {"file_url": uploaded["public_url"], "storage_path": uploaded["path"]}),
+            summary=f"Uploaded media asset for review: {title}",
+            changes=update_changes(asset, {"file_url": uploaded["file_url"], "storage_path": uploaded["path"]}),
         )
         serializer_class = build_serializer(RESOURCES["media-assets"].model)
-        return Response(serializer_class(asset, context={"request": request}).data, status=status.HTTP_201_CREATED)
+        response_data = serializer_class(asset, context={"request": request}).data
+        response_data["preview_url"] = uploaded.get("preview_url", "")
+        return Response(response_data, status=status.HTTP_201_CREATED)
 
 
 def build_serializer(model):
     names = model_field_names(model)
-    read_only = tuple(name for name in READ_ONLY_FIELD_NAMES if name in names)
-    meta = type("Meta", (), {"model": model, "fields": "__all__", "read_only_fields": read_only})
-    return type(
-        f"{model.__name__}StudioSerializer",
-        (serializers.ModelSerializer,),
-        {"Meta": meta, "__module__": __name__},
+    read_only = tuple(
+        name for name in (READ_ONLY_FIELD_NAMES | (MEDIA_STORAGE_FIELDS if model is site_models.MediaAsset else frozenset()))
+        if name in names
     )
+    fields = "__all__"
+    attributes = {"__module__": __name__}
+    if model is site_models.MediaAsset:
+        # A signed preview is supplied only on an authenticated detail request,
+        # not for every row in a list response.
+        fields = tuple(names) + ("preview_url",)
+        attributes["preview_url"] = serializers.SerializerMethodField()
+
+        def get_preview_url(self, instance):
+            request = self.context.get("request")
+            view = self.context.get("view")
+            if not (request and request.user.is_authenticated and getattr(view, "action", None) == "retrieve"):
+                return ""
+            if ".invalid/" not in (instance.file_url or ""):
+                return instance.file_url
+            return storage.create_signed_preview_url(instance.storage_path)
+
+        attributes["get_preview_url"] = get_preview_url
+    meta = type("Meta", (), {"model": model, "fields": fields, "read_only_fields": read_only})
+    attributes["Meta"] = meta
+    return type(f"{model.__name__}StudioSerializer", (serializers.ModelSerializer,), attributes)
 
 
 def filter_queryset(resource, queryset, request):
@@ -1016,11 +1448,70 @@ def build_viewset(resource):
         authentication_classes = [SessionAuthentication]
         permission_classes = [IsStudioStaff]
         serializer_class = serializer_cls
+        resource_key = resource.key
 
-        def get_queryset(self):
-            return filter_queryset(resource, resource.model.objects.all(), self.request)
+        def update(self, request, *args, **kwargs):
+            roles = studio_roles_for(request.user)
+            is_privileged = is_studio_administrator(request.user)
+            is_reviewer = "Safeguarding Reviewer" in roles and not is_privileged
+            candidate = self.get_object()
+            request_fields = set(request.data.keys())
+
+            if is_reviewer:
+                if request.method != "PATCH" or request_fields != {"safeguarding_approved"} or resource.key not in SAFEGUARDING_RESOURCES:
+                    raise exceptions.PermissionDenied("Safeguarding reviewers may only change the safeguarding approval field using a partial update.")
+            if "safeguarding_approved" in request_fields and request_fields != {"safeguarding_approved"}:
+                raise exceptions.ValidationError({
+                    "safeguarding_approved": ["Safeguarding approval must be recorded separately from content edits or publication."]
+                })
+            if request.data.get("status") == site_models.Status.PUBLISHED:
+                if not hasattr(candidate, "safeguarding_approved") or not candidate.safeguarding_approved:
+                    raise exceptions.ValidationError({
+                        "status": ["This record must receive safeguarding approval in a separate review step before publication."]
+                    })
+                if request_fields != {"status"}:
+                    raise exceptions.ValidationError({
+                        "status": ["Publish an already-reviewed record separately. Content edits and publication cannot be combined."]
+                    })
+            if resource.key == "media-assets" and truthy(request.data.get("safeguarding_approved")):
+                if candidate.contains_children_faces:
+                    raise exceptions.PermissionDenied("Media flagged as containing identifiable children's faces cannot be approved for public use.")
+            if "safeguarding_approved" in request_fields and not (is_privileged or "Safeguarding Reviewer" in roles):
+                raise exceptions.PermissionDenied("Only a safeguarding reviewer or administrator can change safeguarding approval.")
+            if resource.key == "media-assets" and MEDIA_STORAGE_FIELDS.intersection(request_fields):
+                raise exceptions.PermissionDenied("Uploaded media storage details cannot be changed through the record editor. Upload a new asset instead.")
+            validate_public_image_references(resource.key, request.data)
+            if resource.key == "page-sections":
+                section = candidate
+                if "page" in request_fields and str(request.data.get("page")) != str(section.page_id):
+                    raise exceptions.ValidationError({"page": ["Page sections cannot be moved to another page. Delete and recreate the section on the intended draft page."]})
+                target_page = section.page
+                if target_page and target_page.status == site_models.Status.PUBLISHED and target_page.safeguarding_approved:
+                    raise exceptions.ValidationError({
+                        "page": ["Move the parent page to draft before changing its sections, then review and publish the page again."]
+                    })
+            self._audit_before = snapshot_record(candidate)
+            return super().update(request, *args, **kwargs)
+
+        def partial_update(self, request, *args, **kwargs):
+            return super().partial_update(request, *args, **kwargs)
 
         def perform_create(self, serializer):
+            validate_public_image_references(resource.key, serializer.validated_data)
+            if resource.key == "page-sections":
+                target_page = serializer.validated_data.get("page")
+                if target_page and target_page.status == site_models.Status.PUBLISHED and target_page.safeguarding_approved:
+                    raise exceptions.ValidationError({
+                        "page": ["Move the parent page to draft before adding sections, then review and publish the page again."]
+                    })
+            model_has_safeguarding = any(
+                field.name == "safeguarding_approved" for field in serializer.Meta.model._meta.fields
+            )
+            if model_has_safeguarding:
+                if truthy(serializer.validated_data.get("safeguarding_approved")):
+                    raise exceptions.PermissionDenied("New content must be created as a draft and receive a separate safeguarding review.")
+                if serializer.validated_data.get("status") == site_models.Status.PUBLISHED:
+                    raise exceptions.PermissionDenied("Create new content as a draft, then submit it for a separate review and publication.")
             instance = serializer.save()
             log_studio_action(
                 self.request,
@@ -1029,13 +1520,53 @@ def build_viewset(resource):
                 record=instance,
                 summary=f"Created {resource.singular_label}: {instance}",
             )
+            if resource.key == "page-sections":
+                mark_page_for_review(self.request, instance.page)
 
-        def update(self, request, *args, **kwargs):
-            self._audit_before = snapshot_record(self.get_object())
-            return super().update(request, *args, **kwargs)
+        def get_queryset(self):
+            return filter_queryset(resource, resource.model.objects.all(), self.request)
 
         def perform_update(self, serializer):
-            super().perform_update(serializer)
+            instance = serializer.instance
+            if hasattr(instance, "safeguarding_approved"):
+                changed_content = set(serializer.validated_data) - {"status", "safeguarding_approved"}
+                if changed_content:
+                    requested_status = serializer.validated_data.get("status")
+                    serializer.validated_data["safeguarding_approved"] = False
+                    if instance.status == site_models.Status.PUBLISHED or requested_status == site_models.Status.PUBLISHED:
+                        if requested_status != site_models.Status.ARCHIVED:
+                            serializer.validated_data["status"] = site_models.Status.DRAFT
+                elif "safeguarding_approved" in serializer.validated_data and instance.status == site_models.Status.PUBLISHED:
+                    # Approval changes are not publication. A legacy/inconsistent
+                    # published record must return to draft after either approval or revocation.
+                    serializer.validated_data["status"] = site_models.Status.DRAFT
+            removed_public_copy = False
+            if resource.key == "media-assets" and instance.status == site_models.Status.PUBLISHED:
+                next_status = serializer.validated_data.get("status", instance.status)
+                next_approved = serializer.validated_data.get("safeguarding_approved", instance.safeguarding_approved)
+                changes_media_content = bool(set(serializer.validated_data) - {"status", "safeguarding_approved"})
+                if next_status != site_models.Status.PUBLISHED or not next_approved or changes_media_content:
+                    if storage.is_managed_public_file(instance.file_url, instance.storage_path):
+                        try:
+                            storage.delete_public_file(instance.storage_path)
+                        except (storage.StorageNotConfigured, storage.StorageOperationError) as exc:
+                            raise exceptions.ValidationError({"status": str(exc)}) from exc
+                        removed_public_copy = True
+            if resource.key == "media-assets":
+                next_status = serializer.validated_data.get("status", instance.status)
+                next_approved = serializer.validated_data.get("safeguarding_approved", instance.safeguarding_approved)
+                if next_status == site_models.Status.PUBLISHED and next_approved and (".invalid/" in (instance.file_url or "") or removed_public_copy):
+                    try:
+                        promoted_url = storage.promote_file(instance.storage_path)
+                    except (storage.StorageNotConfigured, storage.StorageOperationError) as exc:
+                        raise exceptions.ValidationError({"file_url": str(exc)}) from exc
+                    serializer.save(file_url=promoted_url)
+                elif removed_public_copy:
+                    serializer.save(file_url=storage.pending_url(instance.storage_path))
+                else:
+                    super().perform_update(serializer)
+            else:
+                super().perform_update(serializer)
             instance = serializer.instance
             before = getattr(self, "_audit_before", None) or snapshot_record(instance)
             changes = record_changes(before, snapshot_record(instance))
@@ -1048,10 +1579,18 @@ def build_viewset(resource):
                 changes=changes,
                 summary=f"{action_label(action)} {resource.singular_label}: {instance}",
             )
+            if resource.key == "page-sections":
+                mark_page_for_review(self.request, instance.page)
 
         def perform_destroy(self, instance):
             label = str(instance)
             record_id = str(instance.pk)
+            parent_page = instance.page if resource.key == "page-sections" else None
+            if resource.key == "media-assets" and storage.is_managed_public_file(instance.file_url, instance.storage_path):
+                try:
+                    storage.delete_public_file(instance.storage_path)
+                except (storage.StorageNotConfigured, storage.StorageOperationError) as exc:
+                    raise exceptions.ValidationError({"file_url": str(exc)}) from exc
             super().perform_destroy(instance)
             log_studio_action(
                 self.request,
@@ -1061,6 +1600,8 @@ def build_viewset(resource):
                 record_id=record_id,
                 summary=f"Deleted {resource.singular_label}: {label}",
             )
+            if parent_page is not None:
+                mark_page_for_review(self.request, parent_page)
 
     StudioResourceViewSet.__name__ = f"{resource.model.__name__}StudioViewSet"
     StudioResourceViewSet.__qualname__ = StudioResourceViewSet.__name__

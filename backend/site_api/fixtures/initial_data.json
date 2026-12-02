@@ -32,9 +32,9 @@
     "pk": 2,
     "fields": {
       "page": 1,
-      "label": "Introducing",
+      "label": "About 254 Active Love",
       "kind": "html",
-      "body": "<p class=\"kicker\">Introducing 254 Active Love</p><h2 class=\"display\">A little kindness can go a long way.</h2><p>At 254 Active Love, we believe that everyone has something they can contribute.</p><p>Sometimes it is time. Sometimes it is resources. Sometimes it is simply the willingness to show up.</p><p>Our purpose is to bring people together in support of children's homes and encourage a culture where compassion is translated into action.</p><p>We believe that even the smallest contribution can become part of something meaningful.</p><a class=\"btn btn--secondary\" href=\"/our-story/\">Get to know us</a>",
+      "body": "<p class=\"kicker\">About 254 Active Love</p><h2 class=\"display\">A community that turns care into action.</h2><p>254 Active Love brings people together to support children’s homes through practical help, community involvement and acts of kindness.</p><p>People can take part by contributing time, skills, useful supplies or other support that responds to an identified need.</p>",
       "order": 2
     }
   },
@@ -45,7 +45,7 @@
       "page": 1,
       "label": "Our approach",
       "kind": "tint",
-      "body": "<p class=\"kicker\">Our approach</p><h2 class=\"display\">Different ways to make one difference.</h2><p>Making a difference does not always require grand gestures. It begins with recognising a need and being willing to respond.</p><div class=\"pathways\"><div class=\"pathway\"><h3>01. Showing up</h3><p>Sometimes the most meaningful thing you can give is your time. Being present, sharing experiences and showing genuine care can create moments that matter.</p></div><div class=\"pathway\"><h3>02. Practical support</h3><p>Everyday essentials and thoughtful contributions can help address real needs. We believe support should respond to what children's homes actually need.</p></div><div class=\"pathway\"><h3>03. Bringing people together</h3><p>Change becomes possible when individuals, groups and organisations choose to work together. We welcome people who want to be part of something meaningful.</p></div></div><a class=\"btn btn--secondary\" href=\"/how-we-help/\">Explore our work</a>",
+      "body": "<p class=\"kicker\">Our approach</p><h2 class=\"display\">Different ways to make one difference.</h2><p>Making a difference does not always require grand gestures. It begins with recognising a need and being willing to respond.</p><div class=\"pathways\"><div class=\"pathway\"><h3>Showing up</h3><p>Sometimes the most meaningful thing you can give is your time. Being present, sharing experiences and showing genuine care can create moments that matter.</p></div><div class=\"pathway\"><h3>Practical support</h3><p>Everyday essentials and thoughtful contributions can help address real needs. We believe support should respond to what children's homes actually need.</p></div><div class=\"pathway\"><h3>Bringing people together</h3><p>Change becomes possible when individuals, groups and organisations choose to work together. We welcome people who want to be part of something meaningful.</p></div></div><a class=\"btn btn--secondary\" href=\"/how-we-help/\">Explore our work</a>",
       "order": 3
     }
   },
@@ -67,7 +67,7 @@
       "page": 1,
       "label": "Human side",
       "kind": "tint",
-      "body": "<p class=\"kicker\">The human side of our work</p>\n<h2 class=\"display\">Behind every visit is a reason to smile.</h2>\n<p>Every moment of kindness tells a story. From preparation to participation, every contribution is part of a bigger journey.</p>\n<p class=\"archive-intro\">These moments come from our archive and are shared with permission.</p>",
+      "body": "<p class=\"kicker\">People make the work possible</p><h2 class=\"display\">Every contribution begins with someone choosing to take part.</h2><p>Visits, preparation, coordination and practical support all depend on people who are willing to contribute what they can.</p><p>Field Notes document activities and shared experiences when the information is ready for publication.</p>",
       "order": 5
     }
   },
@@ -100,7 +100,7 @@
       "page": 1,
       "label": "Final CTA",
       "kind": "dark",
-      "body": "<h2 class=\"display\">The world becomes a little better when we choose to care.</h2>\n<p>Be part of a community that believes in showing up, extending kindness and making a difference one step at a time.</p>\n<div class=\"hero-actions\"><a class=\"btn btn--primary\" href=\"/get-involved/\">Join our journey</a><a class=\"btn btn--secondary\" href=\"/support-us/\">Support 254 Active Love</a></div>\n<p class=\"hero-slogan\">One visit. One smile. One child at a time.</p>",
+      "body": "<h2 class=\"display\">Find a way to take part.</h2><p>Contribute time, skills, useful supplies or financial support. Start by exploring the opportunities and contact the organisation about what is currently needed.</p><div class=\"hero-actions\"><a class=\"btn btn--primary\" href=\"/get-involved/\">Ways to get involved</a><a class=\"btn btn--secondary\" href=\"/support-us/\">Support our work</a></div>",
       "order": 9
     }
   },
@@ -523,7 +523,7 @@
       "label": "From the archive",
       "kind": "tint",
       "order": 8,
-      "body": "<p class=\"kicker\">From the archive</p>\n<h2 class=\"display\">Real moments, shared with permission.</h2>\n<p class=\"archive-intro\">These images and the short film come from our archive and are shared with permission.</p>\n<div class=\"media-grid\"><figure class=\"media-card\"><img src=\"/media/archive/web/active-aug.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card\"><img src=\"/media/archive/web/members.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card\"><img src=\"/media/archive/web/serving.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card\"><img src=\"/media/archive/web/254.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure></div>\n<div class=\"video-frame\"><video controls preload=\"none\" poster=\"/media/archive/web/active-love-poster.jpg\"><source src=\"/media/archive/original/active-love.mp4\" type=\"video/mp4\">Your browser does not support embedded video.</video></div>\n<p class=\"caption\">Shared from our archive.</p>"
+      "body": "<p class=\"kicker\">Safeguarding and publication</p><h2 class=\"display\">Stories and photographs are reviewed before they are shared.</h2><p>Photographs, video and personal stories are published only after the required permissions and safeguarding checks have been completed. Unreviewed archive material is not displayed here.</p><p>Read our <a href=\"/privacy/\">privacy and child safeguarding commitments</a>.</p>"
     }
   },
   {
@@ -545,7 +545,7 @@
       "label": "More from the archive",
       "kind": "html",
       "order": 8,
-      "body": "<p class=\"kicker\">Archive</p>\n<h2 class=\"display\">More from the journey.</h2>\n<p class=\"archive-intro\">A wider selection of moments from our archive.</p>\n<div class=\"media-grid media-grid--compact\"><figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/254logo.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/active.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/Bethsaida.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/clapping.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/dancing.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/donate.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/furaha.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/furaha2.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/furaha3.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/house.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n\n\n\n\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/presentation.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/ruaka.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card media-card--compact\"><img src=\"/media/archive/web/sweets.jpg\" alt=\"254 Active Love archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n\n</div>\n<p class=\"caption\">From our archive.</p>"
+      "body": "<p class=\"kicker\">Safeguarding and publication</p><h2 class=\"display\">Stories and photographs are reviewed before they are shared.</h2><p>Photographs, video and personal stories are published only after the required permissions and safeguarding checks have been completed. Unreviewed archive material is not displayed here.</p><p>Read our <a href=\"/privacy/\">privacy and child safeguarding commitments</a>.</p>"
     }
   },
   {
@@ -556,7 +556,7 @@
       "label": "In practice",
       "kind": "tint",
       "order": 3,
-      "body": "<p class=\"kicker\">In practice</p>\n<h2 class=\"display\">Practical support, shown not just stated.</h2>\n<p class=\"archive-intro\">A look at the practical support at the heart of our work.</p>\n<div class=\"media-grid\"><figure class=\"media-card\"><img src=\"/media/archive/web/serving.jpg\" alt=\"254 Active Love community support archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card\"><img src=\"/media/archive/web/sweets.jpg\" alt=\"254 Active Love community support archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card\"><img src=\"/media/archive/web/donate.jpg\" alt=\"254 Active Love community support archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure>\n<figure class=\"media-card\"><img src=\"/media/archive/web/house.jpg\" alt=\"254 Active Love community support archive image\" loading=\"lazy\"><figcaption>From our archive.</figcaption></figure></div>"
+      "body": "<p class=\"kicker\">In practice</p><h2 class=\"display\">A record of work, not just promises.</h2><p>Approved Field Notes and activity records provide the public account of visits, community involvement and practical support.</p><p><a href=\"/field-notes/\">Read Field Notes</a> for updates that have been cleared for publication.</p>"
     }
   },
   {
@@ -668,14 +668,14 @@
     "pk": 200,
     "fields": {
       "title": "254",
-      "file_url": "/media/archive/web/254.jpg",
-      "storage_path": "media/archive/original/254.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/254.jpg",
+      "storage_path": "private_archive/media_archive/original/254.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -685,14 +685,14 @@
     "pk": 201,
     "fields": {
       "title": "254Logo",
-      "file_url": "/media/archive/web/254logo.jpg",
-      "storage_path": "media/archive/original/254logo.PNG",
+      "file_url": "https://archive-not-approved.invalid/web/254logo.jpg",
+      "storage_path": "private_archive/media_archive/original/254logo.PNG",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": false,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -702,14 +702,14 @@
     "pk": 202,
     "fields": {
       "title": "Active",
-      "file_url": "/media/archive/web/active.jpg",
-      "storage_path": "media/archive/original/active.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/active.jpg",
+      "storage_path": "private_archive/media_archive/original/active.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -719,14 +719,14 @@
     "pk": 203,
     "fields": {
       "title": "Active Aug",
-      "file_url": "/media/archive/web/active-aug.jpg",
-      "storage_path": "media/archive/original/active-aug.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/active-aug.jpg",
+      "storage_path": "private_archive/media_archive/original/active-aug.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -736,14 +736,14 @@
     "pk": 204,
     "fields": {
       "title": "Active Love",
-      "file_url": "/media/archive/original/active-love.mp4",
-      "storage_path": "media/archive/original/active-love.mp4",
+      "file_url": "https://archive-not-approved.invalid/original/active-love.mp4",
+      "storage_path": "private_archive/media_archive/original/active-love.mp4",
       "alt_text": "254 Active Love archive media",
       "content_type": "video/mp4",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": false,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -753,13 +753,13 @@
     "pk": 205,
     "fields": {
       "title": "Background1",
-      "file_url": "/media/archive/web/background1.jpg",
-      "storage_path": "media/archive/original/background1.jpg",
+      "file_url": "https://archive-not-approved.invalid/web/background1.jpg",
+      "storage_path": "private_archive/media_archive/original/background1.jpg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": false,
-      "status": "archived",
+      "status": "draft",
       "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
@@ -770,14 +770,14 @@
     "pk": 206,
     "fields": {
       "title": "Benjamin",
-      "file_url": "/media/archive/web/benjamin.jpg",
-      "storage_path": "media/archive/original/benjamin.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/benjamin.jpg",
+      "storage_path": "private_archive/media_archive/original/benjamin.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -787,14 +787,14 @@
     "pk": 207,
     "fields": {
       "title": "Bethsaida",
-      "file_url": "/media/archive/web/Bethsaida.jpg",
-      "storage_path": "media/archive/original/Bethsaida.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/Bethsaida.jpg",
+      "storage_path": "private_archive/media_archive/original/Bethsaida.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -804,14 +804,14 @@
     "pk": 208,
     "fields": {
       "title": "Clapping",
-      "file_url": "/media/archive/web/clapping.jpg",
-      "storage_path": "media/archive/original/clapping.jpg",
+      "file_url": "https://archive-not-approved.invalid/web/clapping.jpg",
+      "storage_path": "private_archive/media_archive/original/clapping.jpg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -821,14 +821,14 @@
     "pk": 209,
     "fields": {
       "title": "Dancing",
-      "file_url": "/media/archive/web/dancing.jpg",
-      "storage_path": "media/archive/original/dancing.jpg",
+      "file_url": "https://archive-not-approved.invalid/web/dancing.jpg",
+      "storage_path": "private_archive/media_archive/original/dancing.jpg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -838,14 +838,14 @@
     "pk": 210,
     "fields": {
       "title": "Donate",
-      "file_url": "/media/archive/web/donate.jpg",
-      "storage_path": "media/archive/original/donate.jpg",
+      "file_url": "https://archive-not-approved.invalid/web/donate.jpg",
+      "storage_path": "private_archive/media_archive/original/donate.jpg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": false,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -855,13 +855,13 @@
     "pk": 211,
     "fields": {
       "title": "Draft",
-      "file_url": "/media/archive/web/draft.jpg",
-      "storage_path": "media/archive/original/draft.jpg",
+      "file_url": "https://archive-not-approved.invalid/web/draft.jpg",
+      "storage_path": "private_archive/media_archive/original/draft.jpg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "archived",
+      "status": "draft",
       "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
@@ -872,14 +872,14 @@
     "pk": 212,
     "fields": {
       "title": "Furaha",
-      "file_url": "/media/archive/web/furaha.jpg",
-      "storage_path": "media/archive/original/furaha.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/furaha.jpg",
+      "storage_path": "private_archive/media_archive/original/furaha.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": false,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -889,14 +889,14 @@
     "pk": 213,
     "fields": {
       "title": "Furaha2",
-      "file_url": "/media/archive/web/furaha2.jpg",
-      "storage_path": "media/archive/original/furaha2.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/furaha2.jpg",
+      "storage_path": "private_archive/media_archive/original/furaha2.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -906,14 +906,14 @@
     "pk": 214,
     "fields": {
       "title": "Furaha3",
-      "file_url": "/media/archive/web/furaha3.jpg",
-      "storage_path": "media/archive/original/furaha3.jpg",
+      "file_url": "https://archive-not-approved.invalid/web/furaha3.jpg",
+      "storage_path": "private_archive/media_archive/original/furaha3.jpg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -923,14 +923,14 @@
     "pk": 215,
     "fields": {
       "title": "Getry",
-      "file_url": "/media/archive/web/getry.jpg",
-      "storage_path": "media/archive/original/getry.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/getry.jpg",
+      "storage_path": "private_archive/media_archive/original/getry.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -940,14 +940,14 @@
     "pk": 216,
     "fields": {
       "title": "House",
-      "file_url": "/media/archive/web/house.jpg",
-      "storage_path": "media/archive/original/house.jpg",
+      "file_url": "https://archive-not-approved.invalid/web/house.jpg",
+      "storage_path": "private_archive/media_archive/original/house.jpg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": false,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -957,14 +957,14 @@
     "pk": 217,
     "fields": {
       "title": "Ian",
-      "file_url": "/media/archive/web/ian.jpg",
-      "storage_path": "media/archive/original/ian.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/ian.jpg",
+      "storage_path": "private_archive/media_archive/original/ian.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -974,14 +974,14 @@
     "pk": 218,
     "fields": {
       "title": "Janet",
-      "file_url": "/media/archive/web/janet.jpg",
-      "storage_path": "media/archive/original/janet.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/janet.jpg",
+      "storage_path": "private_archive/media_archive/original/janet.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -991,13 +991,13 @@
     "pk": 219,
     "fields": {
       "title": "Last",
-      "file_url": "/media/archive/web/last.jpg",
-      "storage_path": "media/archive/original/last.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/last.jpg",
+      "storage_path": "private_archive/media_archive/original/last.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "archived",
+      "status": "draft",
       "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
@@ -1008,13 +1008,13 @@
     "pk": 220,
     "fields": {
       "title": "Love",
-      "file_url": "/media/archive/web/love.jpg",
-      "storage_path": "media/archive/original/love.jpg",
+      "file_url": "https://archive-not-approved.invalid/web/love.jpg",
+      "storage_path": "private_archive/media_archive/original/love.jpg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "archived",
+      "status": "draft",
       "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
@@ -1025,13 +1025,13 @@
     "pk": 221,
     "fields": {
       "title": "Love2",
-      "file_url": "/media/archive/web/love2.jpg",
-      "storage_path": "media/archive/original/love2.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/love2.jpg",
+      "storage_path": "private_archive/media_archive/original/love2.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "archived",
+      "status": "draft",
       "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
@@ -1042,14 +1042,14 @@
     "pk": 222,
     "fields": {
       "title": "Members",
-      "file_url": "/media/archive/web/members.jpg",
-      "storage_path": "media/archive/original/members.jpg",
+      "file_url": "https://archive-not-approved.invalid/web/members.jpg",
+      "storage_path": "private_archive/media_archive/original/members.jpg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -1059,14 +1059,14 @@
     "pk": 223,
     "fields": {
       "title": "Mwikali",
-      "file_url": "/media/archive/web/mwikali.jpg",
-      "storage_path": "media/archive/original/mwikali.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/mwikali.jpg",
+      "storage_path": "private_archive/media_archive/original/mwikali.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -1076,13 +1076,13 @@
     "pk": 224,
     "fields": {
       "title": "Nature",
-      "file_url": "/media/archive/web/nature.jpg",
-      "storage_path": "media/archive/original/nature.jpg",
+      "file_url": "https://archive-not-approved.invalid/web/nature.jpg",
+      "storage_path": "private_archive/media_archive/original/nature.jpg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": false,
-      "status": "archived",
+      "status": "draft",
       "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
@@ -1093,14 +1093,14 @@
     "pk": 225,
     "fields": {
       "title": "Presentation",
-      "file_url": "/media/archive/web/presentation.jpg",
-      "storage_path": "media/archive/original/presentation.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/presentation.jpg",
+      "storage_path": "private_archive/media_archive/original/presentation.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -1110,14 +1110,14 @@
     "pk": 226,
     "fields": {
       "title": "Ruaka",
-      "file_url": "/media/archive/web/ruaka.jpg",
-      "storage_path": "media/archive/original/ruaka.jpg",
+      "file_url": "https://archive-not-approved.invalid/web/ruaka.jpg",
+      "storage_path": "private_archive/media_archive/original/ruaka.jpg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -1127,14 +1127,14 @@
     "pk": 227,
     "fields": {
       "title": "Serving",
-      "file_url": "/media/archive/web/serving.jpg",
-      "storage_path": "media/archive/original/serving.jpg",
+      "file_url": "https://archive-not-approved.invalid/web/serving.jpg",
+      "storage_path": "private_archive/media_archive/original/serving.jpg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -1144,14 +1144,14 @@
     "pk": 228,
     "fields": {
       "title": "Steph",
-      "file_url": "/media/archive/web/steph.jpg",
-      "storage_path": "media/archive/original/steph.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/steph.jpg",
+      "storage_path": "private_archive/media_archive/original/steph.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -1161,14 +1161,14 @@
     "pk": 229,
     "fields": {
       "title": "Stephan",
-      "file_url": "/media/archive/web/stephan.jpg",
-      "storage_path": "media/archive/original/stephan.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/stephan.jpg",
+      "storage_path": "private_archive/media_archive/original/stephan.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -1178,14 +1178,14 @@
     "pk": 230,
     "fields": {
       "title": "Stephanie",
-      "file_url": "/media/archive/web/stephanie.jpg",
-      "storage_path": "media/archive/original/stephanie.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/stephanie.jpg",
+      "storage_path": "private_archive/media_archive/original/stephanie.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -1195,14 +1195,14 @@
     "pk": 231,
     "fields": {
       "title": "Sweets",
-      "file_url": "/media/archive/web/sweets.jpg",
-      "storage_path": "media/archive/original/sweets.jpg",
+      "file_url": "https://archive-not-approved.invalid/web/sweets.jpg",
+      "storage_path": "private_archive/media_archive/original/sweets.jpg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -1212,13 +1212,13 @@
     "pk": 232,
     "fields": {
       "title": "True Love",
-      "file_url": "/media/archive/web/true_love.jpg",
-      "storage_path": "media/archive/original/true_love.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/true_love.jpg",
+      "storage_path": "private_archive/media_archive/original/true_love.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": false,
-      "status": "archived",
+      "status": "draft",
       "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
@@ -1229,14 +1229,14 @@
     "pk": 233,
     "fields": {
       "title": "Vitalis",
-      "file_url": "/media/archive/web/vitalis.jpg",
-      "storage_path": "media/archive/original/vitalis.jpeg",
+      "file_url": "https://archive-not-approved.invalid/web/vitalis.jpg",
+      "storage_path": "private_archive/media_archive/original/vitalis.jpeg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "published",
-      "safeguarding_approved": true,
+      "status": "draft",
+      "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
     }
@@ -1246,13 +1246,13 @@
     "pk": 234,
     "fields": {
       "title": "Wings",
-      "file_url": "/media/archive/web/wings.jpg",
-      "storage_path": "media/archive/original/wings.jpg",
+      "file_url": "https://archive-not-approved.invalid/web/wings.jpg",
+      "storage_path": "private_archive/media_archive/original/wings.jpg",
       "alt_text": "254 Active Love archive media",
       "content_type": "image/jpeg",
-      "notes": "From our archive; shared with permission.",
+      "notes": "Preserved in the private archive. Verify consent, child privacy and safeguarding before any future use.",
       "contains_children_faces": true,
-      "status": "archived",
+      "status": "draft",
       "safeguarding_approved": false,
       "created_at": "2026-01-01T00:00:00Z",
       "updated_at": "2026-01-01T00:00:00Z"
@@ -1262,72 +1262,72 @@
     "model": "site_api.theme",
     "pk": 300,
     "fields": {
-      "name": "254 Active Love",
-      "slug": "active-love-purple",
-      "description": "The established purple and bright-green palette.",
+      "name": "Deep Forest & Gold",
+      "slug": "deep-forest-gold",
+      "description": "A deeper evergreen palette with a restrained maize-gold accent.",
       "is_active": false,
       "updated_at": "2026-01-01T00:00:00Z",
-      "primary": "#AC40B0",
-      "primary_ink": "#9A2E9E",
-      "primary_dark": "#862787",
-      "surface_deep": "#6E1F70",
-      "night": "#23132A",
-      "soft": "#F6E4F7",
-      "accent": "#6ADB1F",
-      "accent_soft": "#E7F7D9",
-      "paper": "#FBF7EE",
-      "paper_alt": "#EAD5EC",
-      "ink": "#23132A",
-      "muted": "#655B68",
-      "line": "#23132A"
+      "primary": "#12382D",
+      "primary_ink": "#0D3025",
+      "primary_dark": "#09271F",
+      "surface_deep": "#0B211A",
+      "night": "#071A14",
+      "soft": "#E6EFE9",
+      "accent": "#D6AB3A",
+      "accent_soft": "#FFF3CF",
+      "paper": "#FFFFFF",
+      "paper_alt": "#EAF1EC",
+      "ink": "#0B211A",
+      "muted": "#53665B",
+      "line": "#35594A"
     }
   },
   {
     "model": "site_api.theme",
     "pk": 301,
     "fields": {
-      "name": "Green in Action",
-      "slug": "green-in-action",
-      "description": "A deep-green palette with the same bright-green accent.",
+      "name": "Forest & Coral",
+      "slug": "forest-coral",
+      "description": "An evergreen palette with a clear coral accent for selected actions and editorial emphasis.",
       "is_active": false,
       "updated_at": "2026-01-01T00:00:00Z",
-      "primary": "#186D50",
-      "primary_ink": "#14563F",
-      "primary_dark": "#0F4632",
-      "surface_deep": "#103F31",
-      "night": "#122A22",
-      "soft": "#E7F7D9",
-      "accent": "#6ADB1F",
-      "accent_soft": "#F2FBEA",
-      "paper": "#FBFAF2",
-      "paper_alt": "#DDEFD8",
-      "ink": "#18271F",
-      "muted": "#54685C",
-      "line": "#18271F"
+      "primary": "#174638",
+      "primary_ink": "#12382D",
+      "primary_dark": "#0D3025",
+      "surface_deep": "#102F25",
+      "night": "#0B211A",
+      "soft": "#EAF1EC",
+      "accent": "#D75B43",
+      "accent_soft": "#FCECE7",
+      "paper": "#FFFFFF",
+      "paper_alt": "#E5EEE7",
+      "ink": "#172B23",
+      "muted": "#53665B",
+      "line": "#35594A"
     }
   },
   {
     "model": "site_api.theme",
     "pk": 302,
     "fields": {
-      "name": "Warm Earth",
-      "slug": "warm-earth",
-      "description": "A warm clay palette with a gold accent.",
+      "name": "Forest & Mineral",
+      "slug": "forest-mineral",
+      "description": "A crisp evergreen palette with a muted mineral-blue accent, without gradients or decorative effects.",
       "is_active": false,
       "updated_at": "2026-01-01T00:00:00Z",
-      "primary": "#9A3E2C",
-      "primary_ink": "#7E3122",
-      "primary_dark": "#662517",
-      "surface_deep": "#4A241A",
-      "night": "#2A1712",
-      "soft": "#FBEAE2",
-      "accent": "#D8A21C",
-      "accent_soft": "#FDF3D7",
-      "paper": "#FDF8F1",
-      "paper_alt": "#F2E3D6",
-      "ink": "#2A1712",
-      "muted": "#6B584F",
-      "line": "#2A1712"
+      "primary": "#174638",
+      "primary_ink": "#12382D",
+      "primary_dark": "#0D3025",
+      "surface_deep": "#102F25",
+      "night": "#0B211A",
+      "soft": "#EAF1EC",
+      "accent": "#4C8991",
+      "accent_soft": "#E8F2F3",
+      "paper": "#FFFFFF",
+      "paper_alt": "#E5EEE7",
+      "ink": "#172B23",
+      "muted": "#53665B",
+      "line": "#35594A"
     }
   },
   {
@@ -1347,24 +1347,24 @@
     "model": "site_api.theme",
     "pk": 303,
     "fields": {
-      "name": "254 Active Love Green",
+      "name": "254 Active Love",
       "slug": "active-love-green",
-      "description": "Deep green, sage, gold and warm white.",
+      "description": "The refreshed identity: evergreen, maize gold and clear white, drawn from the supplied organisation mark.",
       "is_active": true,
       "updated_at": "2026-01-01T00:00:00Z",
-      "primary": "#4A6B55",
-      "primary_ink": "#213F36",
-      "primary_dark": "#213F36",
-      "surface_deep": "#213F36",
-      "night": "#213F36",
-      "soft": "#FCFCFC",
-      "accent": "#C1A058",
-      "accent_soft": "#F7F0E2",
-      "paper": "#FCFCFC",
-      "paper_alt": "#E8EFE4",
-      "ink": "#213F36",
-      "muted": "#4A6B55",
-      "line": "#859E6A"
+      "primary": "#174638",
+      "primary_ink": "#12382D",
+      "primary_dark": "#0D3025",
+      "surface_deep": "#102F25",
+      "night": "#0B211A",
+      "soft": "#EAF1EC",
+      "accent": "#E0B544",
+      "accent_soft": "#FFF3CA",
+      "paper": "#FFFFFF",
+      "paper_alt": "#E5EEE7",
+      "ink": "#172B23",
+      "muted": "#53665B",
+      "line": "#35594A"
     }
   },
   {

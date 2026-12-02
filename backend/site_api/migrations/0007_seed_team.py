@@ -17,6 +17,20 @@ def load_team(apps, schema_editor):
         fields = dict(record["fields"])
         TeamMember.objects.update_or_create(pk=record["pk"], defaults=fields)
 
+    # Seeding with explicit primary keys does not advance PostgreSQL's serial
+    # sequence. Keep the sequence ahead of the seeded rows so later Studio
+    # creates do not collide with ids 1-8.
+    table = TeamMember._meta.db_table
+    with schema_editor.connection.cursor() as cursor:
+        cursor.execute(
+            "SELECT setval("
+            "pg_get_serial_sequence(%s, %s), "
+            f"COALESCE((SELECT MAX(id) FROM {table}), 1), "
+            f"(SELECT COUNT(*) > 0 FROM {table})"
+            ")",
+            [table, "id"],
+        )
+
     PageSection.objects.filter(pk=32).update(body="")
 
 

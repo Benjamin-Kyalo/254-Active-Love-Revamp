@@ -1,8 +1,9 @@
+/* Generated using AppDeploy UI skill */
 /*
  * Studio workspace styles.
  * Every class is prefixed with studio- / al-studio so the public site is untouched.
  * Studio colours come from the active theme's CSS variables, with an optional dark override;
- * the dashboard alone adds a scoped accent palette from the supplied design reference.
+ * the dashboard uses the same restrained organisational palette as the public site.
  */
 
 .studio-shell,
@@ -153,7 +154,7 @@ html[data-theme='dark'] .studio-boot {
 .studio-header {
   position: sticky; top: 0; z-index: 15;
   background: color-mix(in srgb, var(--studio-panel) 94%, transparent);
-  backdrop-filter: blur(10px); border-bottom: 1px solid var(--studio-line);
+  backdrop-filter: none; border-bottom: 1px solid var(--studio-line);
 }
 .studio-header__inner {
   display: flex; align-items: center; gap: 1rem;
@@ -463,15 +464,15 @@ html[data-theme='dark'] .studio-dashboard {
 .studio-dashboard .studio-card__header h2 .ui-icon { color: var(--dash-magenta); }
 .studio-dashboard .studio-section__title .ui-icon { color: var(--dash-teal); }
 .studio-dashboard .studio-notice {
-  background: linear-gradient(135deg, rgba(130, 2, 99, 0.09), rgba(66, 182, 149, 0.08));
-  border-color: rgba(130, 2, 99, 0.22);
+  background: #eaf1ec;
+  border-color: rgba(23, 70, 56, 0.2);
 }
 .studio-dashboard .studio-notice__icon { background: var(--dash-magenta); }
 .studio-dashboard .studio-notice--soft .studio-notice__icon { background: var(--dash-teal); }
 .studio-dashboard .studio-empty__icon {
   display: inline-grid; place-items: center; width: 32px; height: 32px;
-  margin-bottom: 0.5rem; border-radius: 50%;
-  background: rgba(130, 2, 99, 0.1); color: var(--dash-magenta);
+  margin-bottom: 0.5rem; border-radius: 3px;
+  background: #eaf1ec; color: #174638;
 }
 .studio-dashboard .studio-empty__icon .ui-icon { width: 1rem; height: 1rem; }
 
@@ -480,8 +481,8 @@ html[data-theme='dark'] .studio-dashboard {
   --dash-card-accent: var(--dash-magenta);
   display: flex; flex-direction: column; gap: 0.35rem; min-width: 0;
   padding: 1.15rem 1.2rem; border: 1px solid var(--studio-line);
-  border-left: 4px solid var(--dash-card-accent); border-radius: var(--studio-radius);
-  background: linear-gradient(135deg, var(--studio-panel), var(--dash-surface));
+  border-left: 1px solid var(--studio-line); border-radius: 4px;
+  background: #ffffff;
   box-shadow: var(--studio-shadow); color: var(--studio-ink); text-decoration: none;
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
@@ -511,7 +512,7 @@ html[data-theme='dark'] .studio-dashboard {
   --dash-card-accent: var(--dash-magenta);
   display: flex; flex-direction: column; gap: 0.25rem; min-width: 0;
   padding: 0.95rem 1.05rem; border: 1px solid var(--studio-line); border-left: 4px solid var(--dash-card-accent);
-  border-radius: 12px; background: linear-gradient(135deg, var(--studio-panel), var(--dash-surface));
+  border-radius: 4px; background: #ffffff;
   color: var(--studio-ink); text-decoration: none;
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
@@ -719,10 +720,6 @@ html[data-theme='dark'] .studio-dashboard {
   position: relative; display: grid; align-items: center; overflow: hidden;
   padding: clamp(2rem, 5vw, 5rem); background: var(--studio-primary-dark); color: var(--studio-on-primary);
 }
-.studio-login__brand::after {
-  content: ''; position: absolute; width: 420px; height: 420px; right: -180px; top: -180px;
-  border-radius: 50%; border: 70px solid color-mix(in srgb, var(--studio-accent) 20%, transparent);
-}
 .studio-login__brand-inner { position: relative; z-index: 1; max-width: 520px; }
 .studio-login__logo {
   display: block; width: auto; max-width: 210px; max-height: 72px; object-fit: contain;
@@ -834,3 +831,153 @@ html[data-theme='dark'] .studio-dashboard {
   .studio-sidebar, .studio-spinner { transition: none; animation-duration: 0.01ms; animation-iteration-count: 1; }
   .studio-btn:hover, .studio-metric:hover, .studio-action:hover { transform: none; }
 }
+
+
+/* 254 Active Love Studio identity refresh: editorial, quiet and operational. */
+.studio-shell,
+.studio-login,
+.studio-boot {
+  --studio-bg: #f2f6f2;
+  --studio-panel: #ffffff;
+  --studio-panel-2: #eaf1ec;
+  --studio-ink: #172b23;
+  --studio-muted: #53665b;
+  --studio-line: rgba(23, 43, 35, 0.16);
+  --studio-primary: #174638;
+  --studio-primary-dark: #102f25;
+  --studio-accent: #e0b544;
+  --studio-accent-soft: #fff3ca;
+  --studio-success: #276849;
+  --studio-success-soft: #e6f2e9;
+  --studio-radius: 4px;
+  --studio-shadow: 0 3px 14px rgba(16, 47, 37, 0.045);
+  font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+}
+
+.studio-sidebar {
+  background: #ffffff;
+  border-right-color: var(--studio-line);
+}
+.studio-sidebar__brand { min-height: 78px; }
+.studio-sidebar__mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 3px;
+  background: #174638;
+  color: #e0b544;
+}
+.studio-nav { padding: 1.1rem 0.7rem; }
+.studio-nav__link {
+  border-radius: 3px;
+  padding: 0.7rem 0.8rem;
+  border-left: 3px solid transparent;
+  margin-bottom: 0.12rem;
+}
+.studio-nav__link--active {
+  background: #eaf1ec;
+  color: #102f25;
+  border-left-color: #e0b544;
+}
+.studio-nav__link:hover { background: #f2f6f2; }
+.studio-header {
+  background: #ffffff;
+  backdrop-filter: none;
+  border-bottom: 1px solid var(--studio-line);
+  box-shadow: none;
+}
+.studio-global-search,
+.studio-filter select,
+.studio-bulkbar select,
+.studio-field input,
+.studio-field select,
+.studio-field textarea {
+  border-radius: 3px;
+}
+.studio-page-header__eyebrow { color: #d75b43; }
+.studio-page-header h1,
+.studio-section__title,
+.studio-card__header h2 { color: #172b23; }
+.studio-card,
+.studio-login__card,
+.studio-preview__card {
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(16, 47, 37, 0.035);
+}
+.studio-btn { border-radius: 3px; }
+.studio-chip { border-radius: 3px; }
+
+.studio-dashboard {
+  --dash-deep: #172b23;
+  --dash-deep-soft: #53665b;
+  --dash-magenta: #174638;
+  --dash-pink: #d75b43;
+  --dash-teal: #2f7158;
+  --dash-orange: #e0b544;
+  --dash-surface: #f2f6f2;
+  --dash-heading: #172b23;
+  --dash-shadow: 0 2px 10px rgba(16, 47, 37, 0.035);
+}
+.studio-dashboard .studio-card { box-shadow: none; }
+.studio-dashboard .studio-notice {
+  background: #eaf1ec;
+  border-color: rgba(23, 70, 56, 0.2);
+}
+.studio-dashboard .studio-notice__icon,
+.studio-dashboard .studio-notice--soft .studio-notice__icon {
+  background: #174638;
+  border-radius: 3px;
+}
+.studio-dashboard .studio-empty__icon {
+  border-radius: 3px;
+  background: #eaf1ec;
+  color: #174638;
+}
+.studio-metric {
+  border-left: 1px solid var(--studio-line);
+  border-radius: 4px;
+  background: #ffffff;
+  box-shadow: none;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+.studio-metric:nth-child(n) { --dash-card-accent: #174638; }
+.studio-metric:hover,
+.studio-metric:focus-visible {
+  transform: none;
+  border-color: #174638;
+  box-shadow: none;
+  background: #f8faf8;
+}
+.studio-metric__value {
+  font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+}
+.studio-action {
+  border-left: 1px solid var(--studio-line);
+  border-radius: 4px;
+  background: #ffffff;
+  box-shadow: none;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+.studio-action:nth-child(n) { --dash-card-accent: #174638; }
+.studio-action:hover,
+.studio-action:focus-visible {
+  transform: none;
+  border-color: #174638;
+  box-shadow: none;
+  background: #f8faf8;
+}
+.studio-dashboard .studio-list__item:hover { background: #f2f6f2; }
+.studio-dashboard .studio-btn--secondary { border-color: var(--studio-line); color: #174638; }
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-metric, .studio-action { transition: none; }
+  .studio-metric:hover, .studio-action:hover { transform: none; }
+}
+
+
+/* Media review previews stay inside the Studio record flow. */
+.studio-media-preview .studio-card__body { display: grid; gap: 0.75rem; }
+.studio-media-preview img,
+.studio-media-preview video { display: block; max-width: min(100%, 760px); max-height: 520px; object-fit: contain; background: #102f25; }
+.studio-media-preview p { margin: 0; color: var(--studio-muted, #53665b); font-size: 0.875rem; }

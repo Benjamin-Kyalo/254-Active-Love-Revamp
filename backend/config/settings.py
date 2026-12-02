@@ -133,3 +133,7 @@ SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
 SUPABASE_ANON_KEY = os.getenv("SUPABASE_ANON_KEY", "")
 SUPABASE_SERVICE_ROLE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")
 SUPABASE_STORAGE_BUCKET = os.getenv("SUPABASE_STORAGE_BUCKET", "")
+SUPABASE_REVIEW_BUCKET = os.getenv("SUPABASE_REVIEW_BUCKET", "254-active-love-review")
+
+# Studio uploads are intentionally bounded; keep large media outside the CMS upload flow.
+STUDIO_UPLOAD_MAX_BYTES = int(os.getenv("STUDIO_UPLOAD_MAX_BYTES", str(20 * 1024 * 1024)))

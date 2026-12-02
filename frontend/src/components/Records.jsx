@@ -22,7 +22,7 @@ export function RecordCard({ to, title, meta, summary, children, badge }) {
       {to && <span className="record-card__link">Read more <Icon name="arrowRight" /></span>}
     </>
   )
-  return to ? <Link to={to} className="record-card">{content}</Link> : <article className="record-card">{content}</article>
+  return to ? <Link to={to} className="record-card" data-tilt>{content}</Link> : <article className="record-card">{content}</article>
 }
 
 export function RelatedList({ title, items = [], renderItem }) {

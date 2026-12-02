@@ -119,7 +119,14 @@ class TeamMemberListAPIView(generics.ListAPIView):
 
 class SiteSettingListAPIView(generics.ListAPIView):
     serializer_class = serializers.SiteSettingSerializer
-    queryset = models.SiteSetting.objects.all()
+    # Public API allow-list: newly added operational settings stay private by default.
+    PUBLIC_SETTING_KEYS = (
+        "organisation_name", "slogan", "tagline", "safeguarding_note",
+        "giving_status", "public_phone", "public_whatsapp", "site_url",
+    )
+
+    def get_queryset(self):
+        return models.SiteSetting.objects.filter(key__in=self.PUBLIC_SETTING_KEYS)
 
 
 class ActiveThemeAPIView(generics.RetrieveAPIView):
@@ -293,7 +300,7 @@ def sitemap(request):
         "/transparency/",
     ]
     paths += [f"/{page.slug}/" for page in models.Page.objects.public().exclude(slug__in=[p.strip("/") for p in paths])]
-    paths += [f"/field-notes/{note.slug}/" for note in models.FieldNote.objects.public().values_list("slug", flat=True)]
+    paths += [f"/field-notes/{slug}/" for slug in models.FieldNote.objects.public().values_list("slug", flat=True)]
     entries = []
     for path in dict.fromkeys(paths):
         lastmod = timezone.now().date().isoformat()

@@ -78,6 +78,12 @@ const icons = {
       <path d="m12 5 7 7-7 7" />
     </>
   ),
+  arrowUp: (
+    <>
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </>
+  ),
   external: (
     <>
       <path d="M14 4h6v6" />

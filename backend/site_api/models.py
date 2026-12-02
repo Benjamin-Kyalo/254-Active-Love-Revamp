@@ -75,7 +75,7 @@ class TeamMember(PublicModel):
     name = models.CharField(max_length=160)
     role = models.CharField(max_length=160, blank=True)
     description = models.TextField(blank=True)
-    photo = models.ImageField(upload_to="team/", blank=True)
+    photo = models.URLField(max_length=1000, blank=True, help_text="Use the public URL of an approved image from Media Assets.")
     photo_alt = models.CharField(max_length=240, blank=True)
     order = models.PositiveIntegerField(default=0)
     is_active = models.BooleanField(default=True, db_index=True)
@@ -130,21 +130,21 @@ class Theme(models.Model):
     slug = models.SlugField(max_length=120, unique=True)
     description = models.TextField(blank=True)
     is_active = models.BooleanField(default=False, db_index=True)
-    primary = models.CharField(max_length=7, default="#AC40B0", validators=[HEX_COLOR])
-    primary_ink = models.CharField(max_length=7, default="#9A2E9E", validators=[HEX_COLOR])
-    primary_dark = models.CharField(max_length=7, default="#862787", validators=[HEX_COLOR])
-    surface_deep = models.CharField(max_length=7, default="#6E1F70", validators=[HEX_COLOR])
-    night = models.CharField(max_length=7, default="#23132A", validators=[HEX_COLOR])
-    soft = models.CharField(max_length=7, default="#F6E4F7", validators=[HEX_COLOR])
-    accent = models.CharField(max_length=7, default="#6ADB1F", validators=[HEX_COLOR])
-    accent_soft = models.CharField(max_length=7, default="#E7F7D9", validators=[HEX_COLOR])
-    paper = models.CharField(max_length=7, default="#FBF7EE", validators=[HEX_COLOR])
-    paper_alt = models.CharField(max_length=7, default="#EAD5EC", validators=[HEX_COLOR])
-    ink = models.CharField(max_length=7, default="#23132A", validators=[HEX_COLOR])
-    muted = models.CharField(max_length=7, default="#655B68", validators=[HEX_COLOR])
+    primary = models.CharField(max_length=7, default="#174638", validators=[HEX_COLOR])
+    primary_ink = models.CharField(max_length=7, default="#12382D", validators=[HEX_COLOR])
+    primary_dark = models.CharField(max_length=7, default="#0D3025", validators=[HEX_COLOR])
+    surface_deep = models.CharField(max_length=7, default="#102F25", validators=[HEX_COLOR])
+    night = models.CharField(max_length=7, default="#0B211A", validators=[HEX_COLOR])
+    soft = models.CharField(max_length=7, default="#EAF1EC", validators=[HEX_COLOR])
+    accent = models.CharField(max_length=7, default="#E0B544", validators=[HEX_COLOR])
+    accent_soft = models.CharField(max_length=7, default="#FFF3CA", validators=[HEX_COLOR])
+    paper = models.CharField(max_length=7, default="#FFFFFF", validators=[HEX_COLOR])
+    paper_alt = models.CharField(max_length=7, default="#E5EEE7", validators=[HEX_COLOR])
+    ink = models.CharField(max_length=7, default="#0B211A", validators=[HEX_COLOR])
+    muted = models.CharField(max_length=7, default="#53665B", validators=[HEX_COLOR])
     line = models.CharField(
         max_length=7,
-        default="#23132A",
+        default="#0B211A",
         validators=[HEX_COLOR],
         help_text="Border colour; the frontend applies it at 16% opacity.",
     )

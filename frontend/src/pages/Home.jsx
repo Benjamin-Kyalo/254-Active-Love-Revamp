@@ -4,7 +4,7 @@ import { getJSON } from '../api'
 import Icon from '../components/Icon'
 import PageRenderer from '../components/PageRenderer'
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState'
-import { RecordCard, formatDate } from '../components/Records'
+import { formatDate } from '../components/Records'
 import { useDocumentMeta } from '../meta'
 
 export default function Home() {
@@ -46,16 +46,14 @@ export default function Home() {
           {loading ? <LoadingState /> : error ? <ErrorState message={error} /> : notes.length === 0 ? (
             <EmptyState title="No Field Notes yet" message="Stories will appear here once they are ready." />
           ) : (
-            <div className="card-grid">
+            <div className="story-list">
               {notes.map((note) => (
-                <RecordCard
-                  key={note.id}
-                  to={`/field-notes/${note.slug}`}
-                  title={note.title}
-                  meta={formatDate(note.published_at)}
-                  summary={note.summary}
-                  badge={note.category}
-                />
+                <Link className="story-row" key={note.id} to={`/field-notes/${note.slug}`}>
+                  <span className="story-row__meta">{[note.category, formatDate(note.published_at)].filter(Boolean).join(' / ')}</span>
+                  <span className="story-row__title">{note.title}</span>
+                  <span className="story-row__arrow" aria-hidden="true">↗</span>
+                  {note.summary && <span className="story-row__summary">{note.summary}</span>}
+                </Link>
               ))}
             </div>
           )}

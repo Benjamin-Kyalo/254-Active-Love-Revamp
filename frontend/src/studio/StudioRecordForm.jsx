@@ -59,8 +59,24 @@ export default function StudioRecordForm() {
   const apiPath = resourceApiPath(resource ?? resourceKey)
 
   const fields = useMemo(() => (Array.isArray(resource?.fields) ? resource.fields : []), [resource])
-  const formFields = useMemo(() => fields.filter((field) => field && !field.read_only), [fields])
-  const readOnlyFields = useMemo(() => fields.filter((field) => field && field.read_only), [fields])
+  const allowedMethods = resource?.allowedMethods ?? ['GET', 'POST', 'PUT', 'PATCH', 'DELETE']
+  const canCreate = allowedMethods.includes('POST')
+  const canEdit = allowedMethods.includes('PUT') || allowedMethods.includes('PATCH')
+  const roles = manifest?.roles ?? []
+  const safeguardingReviewer = roles.includes('Safeguarding Reviewer') && !roles.includes('Studio Administrator')
+  const formFields = useMemo(() => {
+    if (!canEdit && recordId) return []
+    if (!canCreate && !recordId) return []
+    return fields.filter((field) => field && !field.read_only && (
+      safeguardingReviewer ? field.name === 'safeguarding_approved' : field.name !== 'safeguarding_approved'
+    ))
+  }, [fields, canEdit, canCreate, recordId, safeguardingReviewer])
+  const readOnlyFields = useMemo(() => {
+    if (recordId && (!canEdit || safeguardingReviewer)) {
+      return fields.filter((field) => field && (safeguardingReviewer ? field.name !== 'safeguarding_approved' : true))
+    }
+    return fields.filter((field) => field && field.read_only)
+  }, [fields, canEdit, recordId, safeguardingReviewer])
 
   const [values, setValues] = useState({})
   const [record, setRecord] = useState(null)
@@ -183,6 +199,8 @@ export default function StudioRecordForm() {
   if (!resource) return <StudioError message={`“${resourceKey}” is not available in the studio manifest.`} />
 
   const safeguardingFields = formFields.filter(isSafeguardingField)
+  const readOnlyMode = Boolean(recordId && !canEdit)
+  const deniedCreate = Boolean(!recordId && !canCreate)
   const readOnlyNames = new Set(readOnlyFields.map((field) => field.name))
   const readOnlyValues = [
     ...readOnlyFields.map((field) => ({ label: field.label ?? humanLabel(field.name), value: displayValue(record?.[field.name], field) })),
@@ -209,11 +227,29 @@ export default function StudioRecordForm() {
         }
       />
 
-      {loading ? (
+      {deniedCreate ? (
+        <StudioError message="Your studio role does not allow creating records in this section." />
+      ) : loading ? (
         <StudioLoading label="Loading record…" />
       ) : (
         <form className="studio-form" onSubmit={handleSubmit} noValidate>
           {formError && <div className="studio-alert studio-alert--error" role="alert">{formError}</div>}
+
+          {resource.key === 'media-assets' && record?.preview_url && (
+            <section className="studio-card studio-media-preview" aria-label="Private media preview">
+              <div className="studio-card__header"><h2><Icon name="image" /> Private media preview</h2></div>
+              <div className="studio-card__body">
+                {String(record.content_type || '').startsWith('image/') ? (
+                  <img src={record.preview_url} alt={record.alt_text || record.title || 'Media awaiting safeguarding review'} />
+                ) : String(record.content_type || '').startsWith('video/') ? (
+                  <video src={record.preview_url} controls preload="metadata">Your browser cannot play this video.</video>
+                ) : (
+                  <a href={record.preview_url} target="_blank" rel="noreferrer">Open private document preview</a>
+                )}
+                <p>This preview link is temporary and available only through the authenticated Studio record.</p>
+              </div>
+            </section>
+          )}
 
           {safeguardingFields.length > 0 && (
             <div className="studio-notice studio-notice--soft">
@@ -276,19 +312,23 @@ export default function StudioRecordForm() {
             </section>
           )}
 
-          <div className="studio-form-actions">
-            <button className="studio-btn studio-btn--primary" type="submit" disabled={saving}>
-              <Icon name="save" /> {saving ? 'Saving…' : recordId ? 'Save changes' : 'Create record'}
-            </button>
-            <button className="studio-btn studio-btn--secondary" type="button" onClick={() => setPreviewOpen(true)}>
-              <Icon name="page" /> Preview before publishing
-            </button>
-            <Link className="studio-btn studio-btn--ghost" to={resourcePath(resource)}><Icon name="close" /> Cancel</Link>
-          </div>
+          {!readOnlyMode && formFields.length > 0 && (
+            <div className="studio-form-actions">
+              <button className="studio-btn studio-btn--primary" type="submit" disabled={saving}>
+                <Icon name="save" /> {saving ? 'Saving…' : recordId ? 'Save changes' : 'Create record'}
+              </button>
+              {!safeguardingReviewer && (
+                <button className="studio-btn studio-btn--secondary" type="button" onClick={() => setPreviewOpen(true)}>
+                  <Icon name="page" /> Preview before publishing
+                </button>
+              )}
+              <Link className="studio-btn studio-btn--ghost" to={resourcePath(resource)}><Icon name="close" /> Cancel</Link>
+            </div>
+          )}
         </form>
       )}
 
-      {previewOpen && (
+      {previewOpen && !safeguardingReviewer && (
         <StudioPreview
           resource={resource}
           record={{ ...(record ?? {}), ...values }}

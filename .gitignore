@@ -1,5 +1,7 @@
 .venv/
 .env
+.env.*
+!.env.example
 __pycache__/
 *.py[cod]
 *.log
@@ -10,3 +12,10 @@ node_modules/
 frontend/dist/
 .pytest_cache/
 .DS_Store
+
+coverage/
+*.sqlite3
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+Thumbs.db

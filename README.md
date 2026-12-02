@@ -28,7 +28,7 @@ A React + Vite frontend backed by Django REST Framework and a native PostgreSQL 
 | **Django config** | `backend/config/` | Settings, environment loading and URL routing |
 | **Database/CMS** | `backend/site_api/` | Models, context processor and tests |
 | **Database** | Native PostgreSQL `254_revamp` | Source of truth for pages, themes, brand settings, content records and submissions |
-| **Assets** | `backend/media/` | Locally stored approved archive media, logo variants and favicon; gitignored |
+| **Assets** | `backend/media/` and `private_archive/media_archive/` | Brand assets are available to the site; historical archive images and videos are kept outside the public media directory pending individual review |
 | **Brand tooling** | `backend/scripts/prepare_brand_assets.py` | Converts the supplied black-background logo into transparent header/footer marks and a favicon |
 | **External storage** | Supabase Storage | Optional approved public files when credentials are configured |
 | **SEO** | `backend/api/views.py` | `sitemap.xml` and `robots.txt` |
@@ -47,21 +47,21 @@ Public website routes and the public content gate are unchanged. Team Members ar
 
 | Role | Colour |
 | --- | --- |
-| Deep green | `#213F36` |
-| Mid green | `#4A6B55` |
-| Sage | `#859E6A` |
-| Gold | `#C1A058` |
-| Warm white | `#FCFCFC` |
-| Warm and green tints | `#F7F0E2`, `#E8EFE4` |
+| Evergreen | `#174638` |
+| Deep forest | `#12382D` |
+| Forest shadow | `#0D3025` |
+| Maize gold | `#E0B544` |
+| Restrained coral accent | `#D75B43` |
+| White and pale green surfaces | `#FFFFFF`, `#F2F6F2` |
 
-The palette is defined by the active **254 Active Love Green** theme, with matching defaults in `frontend/src/styles.css` used by both the website and studio. The favicon and browser theme colour use the same values.
+The active **254 Active Love** palette uses evergreen, deep forest and maize gold, with restrained coral for selected emphasis. The same design tokens support the public website and Studio. The favicon and browser theme colour use the brand values.
 
 ## Typography
 
 | Role | Font | Weights |
 | --- | --- | --- |
-| Headings, hero and statements | Fraunces | 500, 600, 700 |
-| Body, navigation and buttons | DM Sans | 400, 500, 600, 700 |
+| Headings, hero and statements | Barlow Condensed | 500, 600, 700, 800 |
+| Body, navigation and buttons | Source Sans 3 | 400, 500, 600, 700 |
 | Kickers, categories, dates and captions | IBM Plex Mono | 400, 500 |
 
 Fonts load from Google Fonts via the import at the top of `frontend/src/styles.css`. The font stack is defined as `--font-heading`, `--font-body` and `--font-label`; local fallbacks are provided if the network is unavailable.
@@ -70,14 +70,14 @@ Fonts load from Google Fonts via the import at the top of `frontend/src/styles.c
 
 - **Studio → Visual themes**: add or edit colour palettes. Only one theme is active at a time; use **Activate selected** to switch the whole site.
 - The active theme is served at `/api/themes/active/` and applied to the CSS variables on page load, so the website, studio, buttons, cards and Field Notes stay in sync.
-- The active palette is **254 Active Love Green** (deep green, sage, gold and warm white). **254 Active Love**, **Green in Action** and **Warm Earth** remain available as alternatives.
+- The active palette is **254 Active Love** (evergreen, deep forest, maize gold and white). **Deep Forest & Gold**, **Forest & Coral** and **Forest & Mineral** are available as alternatives.
 - The studio uses one **Overview** dashboard at `/studio`; the sidebar is the single navigation. The studio header links to the website URL managed in **Site settings → Website URL**.
-- The dashboard uses a dedicated accent palette taken from the supplied design reference: plum `#291720`, magenta `#820263`, teal `#42B695`, orange `#D28645`, pink `#D80669` and soft panel `#F5F5F5`. The public website keeps the green/gold brand palette; the reference colours are scoped to `.studio-dashboard`.
+- The Studio uses the same evergreen, gold, white and restrained coral identity. Its layouts prioritise practical record management, role-aware actions and readable data rather than decorative dashboard cards.
 - Navigation, filters, badges, states and section labels now show small inline SVG icons on the public site and in the studio, with no icon package or CDN.
 - Active theme, brand assets and the site URL are managed in the studio and applied to both the website and studio.
 - Django Admin is removed; `/admin/` returns 404. Use the studio at <http://127.0.0.1:5173/studio> instead.
 - **Studio → Brand assets**: replace the logo, upload a separate favicon, edit the alt text and choose whether the wordmark appears beside the logo.
-- The attached organisation logo is active now. It was cleaned from its original black square into transparent marks: `backend/media/brand/logo.png` (brand-ink text for light surfaces and the studio), `backend/media/brand/logo-footer.png` (white text for the dark footer) and `backend/media/brand/favicon.png` (rounded brand tile). The untouched uploads are kept as `logo-original-black.png` and `favicon-original-black.png`.
+- The supplied organisation logo is active. It was prepared as brand marks for light and dark surfaces: `backend/media/brand/logo.png` (brand-ink text for light surfaces and the studio), `backend/media/brand/logo-footer.png` (white text for the dark footer) and `backend/media/brand/favicon.png` (rounded brand tile). The untouched uploads are kept as `logo-original-black.png` and `favicon-original-black.png`.
 - Re-run `..\.venv\Scripts\python.exe scripts\prepare_brand_assets.py` from the `backend` folder to regenerate those files.
 - The active brand is served at `/api/brand/active/` and updates the header, footer and browser icon in both the website and studio.
 
@@ -93,14 +93,14 @@ Fonts load from Google Fonts via the import at the top of `frontend/src/styles.c
 | Styling | CSS3 / HTML5 |
 | Database | PostgreSQL 18, database `254_revamp`, on `127.0.0.1:5432` with local role `active_love` |
 | Database driver | psycopg 3 (`psycopg[binary]`) |
-| File storage | Local `backend/media/` folder; Supabase Storage remains an optional later adoption |
+| File storage | Private Supabase review bucket for uploaded files; public bucket only after safeguarding approval and deliberate publication |
 | Tests | Django test runner, pytest, Vitest |
 | Image handling | `Pillow` for studio logo/favicon uploads |
 | Admin/CMS | Custom React studio at `/studio` with a dashboard, workspace sidebar, global search, read-only audit logs, record/page previews, live metrics and review queue, backed by Django auth/sessions and `/api/studio/` endpoints |
 
 No new technologies were added; the studio uses the existing React/Vite, Django and Django REST Framework stack. Interface icons are a small local set of inline SVG components, so no icon package or external icon service was introduced. The dashboard colour reference uses CSS custom properties only.
 
-Local PostgreSQL remains the source of truth for pages, Field Notes, activities, contributions, reports, forms, submissions, Team Members and editable UI strings. Team records are seeded from `backend/site_api/fixtures/team_seed.json`; no hard-coded team HTML remains. Organisation name, slogan and tagline come from SiteSettings, and public/studio labels come from `GET /api/ui-strings/`. Supabase is used only for approved public files; its object paths and public URLs are recorded in the local database.
+Local PostgreSQL remains the source of truth for pages, Field Notes, activities, contributions, reports, forms, submissions, Team Members and editable UI strings. Team records are seeded from `backend/site_api/fixtures/team_seed.json`; imported team portraits remain inactive and unpublished until consent and safeguarding are re-confirmed. Organisation name, slogan and tagline come from SiteSettings, and public/studio labels come from `GET /api/ui-strings/`. Uploaded media begins in a private Supabase review bucket. Only reviewed assets deliberately published are copied to the public bucket; the database tracks the object path and eventual public URL.
 
 ## 1. Configure the environment
 
@@ -121,17 +121,33 @@ $env:PGPASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.In
 & "C:\Program Files\PostgreSQL\18\bin\psql.exe" -h 127.0.0.1 -p 5432 -U postgres -w -c 'CREATE DATABASE "254_revamp";'
 ```
 
-On a fresh machine, create the application role with your own password and grant access:
+On this local machine `postgres` is the permanent owner of the database and all of its tables, and Django connects as `postgres`. Set that in `backend/.env`:
 
-```sql
-CREATE ROLE active_love LOGIN PASSWORD 'replace-with-your-local-password';
-GRANT CONNECT ON DATABASE "254_revamp" TO active_love;
-GRANT CREATE, USAGE ON SCHEMA public TO active_love;
-GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO active_love;
-GRANT ALL PRIVILEGES ON ALL SEQUENCES IN SCHEMA public TO active_love;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL PRIVILEGES ON TABLES TO active_love;
-ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL PRIVILEGES ON SEQUENCES TO active_love;
+```dotenv
+DB_USER=postgres
+DB_PASSWORD=<your-local-postgres-password>
 ```
+
+Because the app user is also the owner, migrations, fixtures and the running site all work without extra grants.
+
+If a previous repair left `254_revamp` owned by `active_love`, put ownership back on `postgres` once:
+
+```powershell
+cd backend
+$secure = Read-Host "Postgres password" -AsSecureString
+$env:PGPASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringAuto([Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure))
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -h 127.0.0.1 -p 5432 -U postgres -w -d postgres -c 'ALTER DATABASE "254_revamp" OWNER TO postgres;'
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -h 127.0.0.1 -p 5432 -U postgres -w -d 254_revamp -c 'ALTER SCHEMA public OWNER TO postgres;'
+Remove-Item Env:\PGPASSWORD
+```
+
+For a production-style setup you can instead create a restricted login role and keep `postgres` as owner. `backend/scripts/fix_local_db_access.sql` grants that role read/write access without changing ownership:
+
+```powershell
+& "C:\Program Files\PostgreSQL\18\bin\psql.exe" -h 127.0.0.1 -p 5432 -U postgres -w -d postgres -f "scripts\fix_local_db_access.sql"
+```
+
+With that split, schema migrations must be run as `postgres` (the owner) and the site runs as the restricted role.
 
 ## 2. Install and run
 
@@ -166,6 +182,10 @@ npm run dev
 # http://127.0.0.1:5173/studio is the CMS; /api proxies to Django on port 8000
 ```
 
+## Supporter experience
+
+Public engagement does not require registration: visitors can browse, submit volunteer interest, make donation/support enquiries, contact the organisation and subscribe to updates. Optional supporter accounts are a later opt-in stage, separate from staff accounts. No live payment gateway or supporter login has been activated without verified organisation and provider details.
+
 ## Studio account
 
 The studio uses Django auth/sessions. Create your local staff account with `manage.py createsuperuser`; credentials are not stored in this repository or documentation. You can change the password later from the studio's password-change screen.
@@ -193,9 +213,11 @@ Automated checks cover published/safeguarded content filtering (including Team M
 ## Content and safeguarding rules
 
 - No invented dates, founders, board members, registration numbers, homes, donors, sponsors, statistics or payment details.
-- Archive photographs and film are published with the organisation's approval and required permissions. Child faces may appear only where that permission has been confirmed.
-- Uploads require an explicit administrator confirmation that the file is approved and that permissions have been verified; the form records whether children's faces are visible.
-- Records stay hidden from the public API until both `status = published` and `safeguarding_approved = true`.
+- Archive photographs and film remain in `private_archive/media_archive` and are not served by Django's public media directory. Every archive item must be individually reviewed for consent, child privacy and safeguarding before future use.
+- Uploads are stored in the private Supabase review bucket and remain drafts. The uploader confirms permission to store and submit the file for review; this is not publication approval. Revoking approval, editing, unpublishing or deleting a managed published Media Asset removes its public storage copy before the database change is accepted.
+- Images showing identifiable children's faces are not accepted in the public-media workflow. Public image fields and images embedded in page content must reference a published, safeguarding-approved Media Asset. Team portraits use approved Media Asset URLs rather than direct local uploads. Media storage fields cannot be edited through the record form.
+- A safeguarding reviewer can approve an eligible asset. An authorised publisher can then publish it; only at that point is it copied from the private review bucket to the public bucket.
+- Public records remain available only when both `status = published` and `safeguarding_approved = true`. New content is created as a draft; safeguarding approval and publication are separate steps. Content edits revoke approval and return live records to draft. Changes to page sections also return their parent page to draft for fresh review.
 - The four existing Field Notes are published and safeguarding-approved; no publication dates were invented, so `published_at` remains empty.
 - Studio actions create audit entries with the user, timestamp, action, resource, record and field changes. The read-only trail is available at `/studio/logs` and `GET /api/studio/logs/`.
 - The published phone and WhatsApp details come from the organisation's previous website. Payment details remain placeholders until the organisation supplies verified information.
@@ -203,14 +225,39 @@ Automated checks cover published/safeguarded content filtering (including Team M
 
 ## Supabase Storage setup
 
-Supabase is optional during local testing. To enable it:
+Supabase is optional during local testing. To enable secure media review:
 
-1. Create a Supabase project and a public bucket named in `SUPABASE_STORAGE_BUCKET`.
-2. Add `SUPABASE_URL`, `SUPABASE_ANON_KEY` and `SUPABASE_SERVICE_ROLE_KEY` to `backend/.env`. These remain placeholders until real credentials are supplied.
-3. Restart Django.
-4. In the studio, open **Upload** at `/studio/upload`.
+1. Create a Supabase project.
+2. Create a **public** bucket named by `SUPABASE_STORAGE_BUCKET` (default example: `254-active-love`). This bucket is for assets that have passed safeguarding review and have been deliberately published.
+3. Create a **private** bucket named by `SUPABASE_REVIEW_BUCKET` (default example: `254-active-love-review`). Do not make this bucket public.
+4. Add `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET` and `SUPABASE_REVIEW_BUCKET` to `backend/.env`.
+5. Restart Django. Studio uploads are placed in the private bucket and are available to authorised reviewers through short-lived signed preview URLs.
+6. A media asset is copied to the public bucket only when safeguarding approval and publication have both been completed.
 
-The service role key is used server-side only and is never included in frontend code. See `ARCHITECTURE.md` for the migration path from local-only testing to hosted Supabase.
+The service-role key is server-side only and must never be included in frontend code or shared project archives. Supabase public bucket downloads are accessible to anyone who has the URL; private buckets require authenticated access or time-limited signed URLs. Do not store unreviewed files in the public bucket. See `ARCHITECTURE.md` for the local-to-hosted path.
+
+### Studio roles
+
+After creating the first administrator account, create the standard Studio groups:
+
+```powershell
+cd backend
+python manage.py setup_studio_roles
+python manage.py set_studio_role --username editor_username --role "Content Editor"
+python manage.py set_studio_role --username finance_username --role "Finance & Reporting"
+python manage.py set_studio_role --username reviewer_username --role "Safeguarding Reviewer"
+python manage.py set_studio_role --username viewer_username --role "Read-only Viewer"
+```
+
+Assign the appropriate role to each staff account. Once the standard groups exist, unassigned staff accounts are denied Studio access by default. Superusers and the Studio Administrator role retain full access. Review actual staff responsibilities before assigning roles.
+
+## Local-first support model
+
+The public website and its forms remain available without supporter registration. The agreed supporter model is hybrid: public donation, volunteer, partner and contact journeys remain open; optional donor/volunteer accounts may be introduced as a later stage after contribution verification, volunteer workflows, privacy and support capacity have been validated. Do not require an account to donate, volunteer or contact the organisation.
+
+## Credential safety
+
+The supplied original ZIP contained a `.env` file. Treat any credentials in that archive as exposed and rotate them before use. Keep the real `backend/.env` local and untracked; share only `.env.example`.
 
 ## Useful URLs
 

@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import Icon from './Icon'
+import { NewsletterForm } from './Forms'
+import InteractionEffects from './InteractionEffects'
 import { getBranding, getSiteSetting } from '../siteBranding'
 
 const primaryNav = [
-  { label: 'HOME', to: '/', icon: 'home' },
-  { label: 'OUR STORY', to: '/our-story', icon: 'story' },
-  { label: 'HOW WE HELP', to: '/how-we-help', icon: 'help' },
-  { label: 'FIELD NOTES', to: '/field-notes', icon: 'notes' },
-  { label: 'GET INVOLVED', to: '/get-involved', icon: 'involvement' },
-  { label: 'CONTACT', to: '/contact', icon: 'contact' },
+  { label: 'Our story', to: '/our-story' },
+  { label: 'Our work', to: '/how-we-help' },
+  { label: 'Get involved', to: '/get-involved' },
+  { label: 'Field Notes', to: '/field-notes' },
+  { label: 'Community', to: '/community-hub' },
+  { label: 'Our impact', to: '/our-impact' },
 ]
 
 export default function Layout({ children }) {
@@ -56,7 +58,7 @@ export default function Layout({ children }) {
       <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
         <div className="container site-header__inner">
-          <Link to="/" className={`brand ${brand?.logo_url ? 'brand--logo' : ''}`}>
+          <Link to="/" className={`brand ${brand?.logo_url ? 'brand--logo' : ''}`} aria-label={`${organisationName} home`}>
             {brand?.logo_url ? (
               <img className="brand__logo" src={brand.logo_url} alt={brand.alt_text || organisationName} />
             ) : (
@@ -79,6 +81,7 @@ export default function Layout({ children }) {
           </button>
           <nav ref={navRef} id="primary-navigation" className={`primary-nav ${menuOpen ? 'is-open' : ''}`} aria-label="Primary navigation">
             <ul>
+              <li><NavLink to="/" end className={({ isActive }) => (isActive ? 'nav-link is-active' : 'nav-link')}>Home</NavLink></li>
               {primaryNav.map((item) => (
                 <li key={item.to}>
                   <NavLink
@@ -86,7 +89,6 @@ export default function Layout({ children }) {
                     end={item.to === '/'}
                     className={({ isActive }) => (isActive ? 'nav-link is-active' : 'nav-link')}
                   >
-                    <Icon name={item.icon} />
                     <span>{item.label}</span>
                   </NavLink>
                 </li>
@@ -98,7 +100,7 @@ export default function Layout({ children }) {
               aria-current={supportActive ? 'page' : undefined}
             >
               <Icon name="heart" />
-              <span>SUPPORT OUR WORK</span>
+              <span>Support our work</span>
             </Link>
           </nav>
         </div>
@@ -108,7 +110,7 @@ export default function Layout({ children }) {
 
       <footer className="site-footer">
         <div className="container footer-grid">
-          <div>
+          <div className="footer-intro">
             {brand?.logo_url && (
               <img
                 className="footer-logo"
@@ -121,27 +123,36 @@ export default function Layout({ children }) {
             <h2>{tagline}</h2>
           </div>
           <div>
-            <h3><Icon name="grid" /> Explore</h3>
+            <h3>Explore</h3>
             <ul className="footer-links">
-              <li><Link to="/our-impact"><Icon name="heart" /> Our Impact</Link></li>
-              <li><Link to="/community-hub"><Icon name="involvement" /> Community Hub</Link></li>
-              <li><Link to="/transparency"><Icon name="document" /> Transparency Centre</Link></li>
-              <li><Link to="/support-us"><Icon name="help" /> Support Us</Link></li>
+              <li><Link to="/our-impact">Our Impact</Link></li>
+              <li><Link to="/field-notes">Field Notes</Link></li>
+              <li><Link to="/get-involved">Get Involved</Link></li>
+              <li><Link to="/community-hub">Community Hub</Link></li>
+              <li><Link to="/transparency">Transparency Centre</Link></li>
+              <li><Link to="/support-us">Support Us</Link></li>
             </ul>
           </div>
           <div>
-            <h3><Icon name="shield" /> Accountability</h3>
+            <h3>Accountability</h3>
             <ul className="footer-links">
-              <li><Link to="/privacy"><Icon name="shield" /> Privacy &amp; Safeguarding</Link></li>
-              <li><Link to="/contact"><Icon name="contact" /> Contact</Link></li>
-              <li><a href="/sitemap.xml"><Icon name="link" /> Sitemap</a></li>
+              <li><Link to="/privacy">Privacy &amp; Safeguarding</Link></li>
+              <li><Link to="/contact">Contact</Link></li>
+              <li><a href="/sitemap.xml">Sitemap</a></li>
             </ul>
+          </div>
+          <div className="footer-updates">
+            <h3>Stay connected</h3>
+            <p>Occasional updates about activities, opportunities and the work being done.</p>
+            <NewsletterForm />
           </div>
         </div>
         <div className="container footer-bottom">
           <p>© {new Date().getFullYear()} {organisationName}.</p>
         </div>
       </footer>
+
+      <InteractionEffects />
     </>
   )
 }
