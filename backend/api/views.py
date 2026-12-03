@@ -132,8 +132,18 @@ class SiteSettingListAPIView(generics.ListAPIView):
 class ActiveThemeAPIView(generics.RetrieveAPIView):
     serializer_class = serializers.ThemeSerializer
 
-    def get_object(self):
-        return get_object_or_404(models.Theme.objects.filter(is_active=True))
+    def get(self, request, *args, **kwargs):
+        # A theme can be applied to the studio, the website, or both. Asking
+        # for a scope that the active theme does not target returns an empty
+        # payload, so the caller keeps the built-in default appearance without
+        # treating a normal fallback as a failed request.
+        scope = str(request.query_params.get("scope") or "public").strip().lower()
+        if scope not in {"public", "admin"}:
+            scope = "public"
+        theme = models.Theme.objects.filter(is_active=True).first()
+        if theme is None or not theme.applies_to(scope):
+            return Response({})
+        return Response(self.get_serializer(theme).data)
 
 
 class ActiveBrandAPIView(generics.RetrieveAPIView):

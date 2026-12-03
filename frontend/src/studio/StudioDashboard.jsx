@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useOutletContext } from 'react-router-dom'
 import { getJSON } from '../api'
 import Icon from '../components/Icon'
 import StudioChip from './StudioChip'
@@ -76,6 +76,7 @@ function QuickAction({ action }) {
 }
 
 export default function StudioDashboard() {
+  const { manifest } = useOutletContext() ?? {}
   const [dashboard, setDashboard] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -107,6 +108,34 @@ export default function StudioDashboard() {
   const activity = dashboardList(dashboard?.recent_activity)
   const pending = dashboard?.pending_review
   const hasPending = pending !== null && pending !== undefined && pending !== ''
+  const resourceFor = (key) => manifest?.resources?.find((resource) => resource.key === key)
+  const can = (key, method = 'GET') => Boolean(resourceFor(key)?.allowedMethods?.includes(method))
+  const shortcuts = [
+    can('media-assets', 'POST') && {
+      label: 'Upload media',
+      description: 'Add files from this computer',
+      to: '/studio/upload',
+      icon: 'upload',
+    },
+    can('media-assets') && {
+      label: 'Media library',
+      description: 'Approve and publish assets',
+      to: '/studio/resources/media-assets',
+      icon: 'image',
+    },
+    can('themes', 'POST') && {
+      label: 'Appearance',
+      description: 'Preview and apply themes',
+      to: '/studio/appearance',
+      icon: 'palette',
+    },
+    can('settings') && {
+      label: 'Site settings',
+      description: 'Contact details and links',
+      to: '/studio/resources/settings',
+      icon: 'settings',
+    },
+  ].filter(Boolean)
 
   return (
     <div className="studio-page studio-dashboard">
@@ -116,6 +145,21 @@ export default function StudioDashboard() {
         description="A live view of the content and requests across your site."
         icon="dashboard"
       />
+
+      {shortcuts.length > 0 && (
+        <nav className="studio-shortcuts" aria-label="Workspace shortcuts">
+          {shortcuts.map((shortcut) => (
+            <Link className="studio-shortcut" to={shortcut.to} key={shortcut.to}>
+              <span className="studio-shortcut__icon"><Icon name={shortcut.icon} /></span>
+              <span>
+                <strong>{shortcut.label}</strong>
+                <small>{shortcut.description}</small>
+              </span>
+              <Icon name="arrowRight" />
+            </Link>
+          ))}
+        </nav>
+      )}
 
       {hasPending && (
         <div className="studio-notice">

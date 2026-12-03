@@ -1,6 +1,10 @@
 import { getJSON } from './api'
 
-let cached = { theme: null, brand: null, settings: {} }
+let cached = { theme: null, adminTheme: null, brand: null, settings: {} }
+let appliedRootKeys = new Set()
+
+const THEME_VALUE_PATTERN = /^#[0-9a-f]{6}$/i
+const THEME_VARIABLE_PATTERN = /^--[a-z0-9-]+$/i
 
 export function getBranding() {
   return cached
@@ -15,21 +19,34 @@ export function getSiteSetting(key, fallback = '') {
 }
 
 export function withAlpha(hex, alpha) {
-  const value = hex.replace('#', '')
+  const value = String(hex || '').replace('#', '')
+  if (!/^[0-9a-f]{6}$/i.test(value)) return hex
   const r = parseInt(value.slice(0, 2), 16)
   const g = parseInt(value.slice(2, 4), 16)
   const b = parseInt(value.slice(4, 6), 16)
   return `rgba(${r}, ${g}, ${b}, ${alpha})`
 }
 
-export function applyTheme(theme) {
-  if (!theme?.variables) return
+export function themeStyle(theme) {
+  if (!theme?.variables) return {}
+  const style = {}
   Object.entries(theme.variables).forEach(([name, value]) => {
-    if (/^--[a-z0-9-]+$/i.test(name) && /^#[0-9a-f]{6}$/i.test(value)) {
-      const applied = name === '--line' ? withAlpha(value, 0.16) : value
-      document.documentElement.style.setProperty(name, applied)
-    }
+    if (!THEME_VARIABLE_PATTERN.test(name) || !THEME_VALUE_PATTERN.test(String(value))) return
+    style[name] = name === '--line' ? withAlpha(value, 0.16) : value
   })
+  return style
+}
+
+export function applyTheme(theme) {
+  if (typeof document === 'undefined') return
+  const next = themeStyle(theme)
+  appliedRootKeys.forEach((name) => {
+    if (!(name in next)) document.documentElement.style.removeProperty(name)
+  })
+  Object.entries(next).forEach(([name, value]) => {
+    document.documentElement.style.setProperty(name, value)
+  })
+  appliedRootKeys = new Set(Object.keys(next))
 }
 
 export function applyFavicon(brand) {
@@ -45,8 +62,9 @@ export function applyFavicon(brand) {
 }
 
 export async function loadSiteBranding() {
-  const [themeResult, brandResult, settingsResult] = await Promise.allSettled([
-    getJSON('themes/active/'),
+  const [publicThemeResult, adminThemeResult, brandResult, settingsResult] = await Promise.allSettled([
+    getJSON('themes/active/?scope=public'),
+    getJSON('themes/active/?scope=admin'),
     getJSON('brand/active/'),
     getJSON('settings/'),
   ])
@@ -54,7 +72,8 @@ export async function loadSiteBranding() {
     ? Object.fromEntries(settingsResult.value.map((item) => [item.key, item.value]))
     : {}
   cached = {
-    theme: themeResult.status === 'fulfilled' ? themeResult.value : null,
+    theme: publicThemeResult.status === 'fulfilled' ? publicThemeResult.value : null,
+    adminTheme: adminThemeResult.status === 'fulfilled' ? adminThemeResult.value : null,
     brand: brandResult.status === 'fulfilled' ? brandResult.value : null,
     settings,
   }

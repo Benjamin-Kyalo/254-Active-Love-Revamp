@@ -1188,3 +1188,137 @@ class ThemeAndBrandTests(APITestCase):
             self.assertEqual(response.status_code, status.HTTP_200_OK)
             self.assertIn("/media/brand/", response.data["hero_image_url"])
             self.assertIn("hero.png", response.data["hero_image_url"])
+
+
+class StudioAppearanceTests(APITestCase):
+    def setUp(self):
+        self.user = get_user_model().objects.create_superuser(
+            username="appearance-admin", email="appearance@2026.test", password="appearance-password-254"
+        )
+        self.client.force_login(self.user)
+
+    def test_appearance_payload_reports_only_the_scoped_active_theme(self):
+        theme = Theme.objects.create(
+            name="Public palette",
+            slug="public-palette",
+            scope=Theme.Scope.PUBLIC,
+            is_active=True,
+            primary="#123456",
+        )
+
+        response = self.client.get("/api/studio/appearance/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertTrue(response.data["canManage"])
+        self.assertEqual(response.data["activeTheme"]["id"], theme.pk)
+        self.assertEqual(response.data["activePublic"]["slug"], "public-palette")
+        self.assertIsNone(response.data["activeAdmin"])
+        self.assertEqual(
+            {choice["value"] for choice in response.data["scopeChoices"]},
+            {"both", "admin", "public"},
+        )
+
+        public = self.client.get("/api/themes/active/", {"scope": "public"})
+        admin = self.client.get("/api/themes/active/", {"scope": "admin"})
+        self.assertEqual(public.status_code, status.HTTP_200_OK)
+        self.assertEqual(public.data["slug"], "public-palette")
+        self.assertEqual(admin.status_code, status.HTTP_200_OK)
+        self.assertEqual(admin.data, {})
+
+    def test_applying_a_theme_updates_scope_and_deactivates_the_previous_theme(self):
+        previous = Theme.objects.create(
+            name="Previous palette",
+            slug="previous-palette",
+            scope=Theme.Scope.BOTH,
+            is_active=True,
+        )
+        replacement = Theme.objects.create(
+            name="Admin palette",
+            slug="admin-palette",
+            scope=Theme.Scope.PUBLIC,
+        )
+
+        response = self.client.post(
+            "/api/studio/appearance/",
+            {"action": "apply", "theme": replacement.pk, "scope": "admin"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK, response.data)
+
+        previous.refresh_from_db()
+        replacement.refresh_from_db()
+        self.assertFalse(previous.is_active)
+        self.assertTrue(replacement.is_active)
+        self.assertEqual(replacement.scope, Theme.Scope.ADMIN)
+        self.assertEqual(response.data["activeAdmin"]["slug"], "admin-palette")
+        self.assertIsNone(response.data["activePublic"])
+        admin_response = self.client.get("/api/themes/active/", {"scope": "admin"})
+        public_response = self.client.get("/api/themes/active/", {"scope": "public"})
+        self.assertEqual(admin_response.status_code, status.HTTP_200_OK)
+        self.assertEqual(public_response.status_code, status.HTTP_200_OK)
+        self.assertEqual(public_response.data, {})
+
+    def test_reset_restores_the_builtin_appearance(self):
+        theme = Theme.objects.create(
+            name="Active palette",
+            slug="active-palette",
+            scope=Theme.Scope.BOTH,
+            is_active=True,
+        )
+
+        response = self.client.post(
+            "/api/studio/appearance/",
+            {"action": "reset"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        theme.refresh_from_db()
+        self.assertFalse(theme.is_active)
+        self.assertIsNone(response.data["activeTheme"])
+        self.assertIsNone(response.data["activePublic"])
+        self.assertIsNone(response.data["activeAdmin"])
+        fallback = self.client.get("/api/themes/active/")
+        self.assertEqual(fallback.status_code, status.HTTP_200_OK)
+        self.assertEqual(fallback.data, {})
+
+    def test_import_creates_an_inactive_theme_and_preserves_defaults(self):
+        payload = {
+            "name": "Imported field palette",
+            "scope": "public",
+            "description": "Warm, readable colours.",
+            "colors": {"primary": "#112233", "accent": "#FFCC00"},
+        }
+        upload = SimpleUploadedFile(
+            "imported-theme.json",
+            json.dumps(payload).encode("utf-8"),
+            content_type="application/json",
+        )
+
+        response = self.client.post(
+            "/api/studio/appearance/import/",
+            {"file": upload},
+            format="multipart",
+        )
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED, response.data)
+
+        imported = response.data["importedTheme"]
+        self.assertEqual(imported["name"], "Imported field palette")
+        self.assertEqual(imported["scope"], "public")
+        self.assertFalse(imported["isActive"])
+        self.assertEqual(imported["colors"]["primary"], "#112233")
+        self.assertEqual(imported["colors"]["accent"], "#FFCC00")
+        self.assertEqual(imported["colors"]["paper"], "#FFFFFF")
+        self.assertTrue(Theme.objects.filter(slug="imported-field-palette", is_active=False).exists())
+
+    def test_only_an_administrator_can_change_the_appearance(self):
+        viewer = get_user_model().objects.create_user(
+            username="appearance-viewer", email="viewer@2026.test", password="viewer-password-254"
+        )
+        self.client.force_login(viewer)
+        theme = Theme.objects.create(name="Locked palette", slug="locked-palette")
+
+        response = self.client.post(
+            "/api/studio/appearance/",
+            {"action": "apply", "theme": theme.pk, "scope": "both"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)

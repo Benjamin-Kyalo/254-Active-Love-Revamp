@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { hasStudioAccess, useSession } from '../auth'
 import Icon from '../components/Icon'
-import { getBranding, refreshBranding } from '../siteBranding'
+import { getBranding, refreshBranding, themeStyle } from '../siteBranding'
 import StudioField from './StudioField'
 import { siteUrl } from './studioHelpers'
 
@@ -18,9 +18,11 @@ export default function StudioLogin() {
 
   const from = location.state?.from?.pathname || '/studio'
   const brand = branding?.brand
-  const theme = branding?.theme
+  const theme = branding?.adminTheme
+  const loginThemeStyle = themeStyle(theme)
 
   useEffect(() => {
+    document.title = 'Studio sign in · 254 Active Love'
     let active = true
     refreshBranding()
       .then((next) => { if (active) setBranding(next) })
@@ -76,7 +78,7 @@ export default function StudioLogin() {
   const message = formError || (error?.status === 401 ? 'Incorrect username or password.' : error?.message)
 
   return (
-    <div className="studio-login al-studio">
+    <div className="studio-login al-studio" style={loginThemeStyle}>
       <section className="studio-login__brand" aria-label="About the studio">
         <div className="studio-login__brand-inner">
           {brand?.logo_url ? (

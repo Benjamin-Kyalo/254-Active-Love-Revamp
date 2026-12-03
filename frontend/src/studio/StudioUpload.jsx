@@ -1,19 +1,20 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { postForm } from '../api'
+import { postFormWithProgress } from '../api'
 import Icon from '../components/Icon'
 import { StudioPageHeader } from './StudioState'
 
-const EMPTY = {
-  title: '',
-  alt_text: '',
-  notes: '',
-  safeguarding_confirmed: false,
+const MAX_BYTES = 20 * 1024 * 1024
+const ACCEPTED_FILES = '.jpg,.jpeg,.png,.webp,.pdf,.mp4'
+const ACCEPTED_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp', 'pdf', 'mp4'])
+const IMAGE_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp'])
+
+function extensionOf(file) {
+  const name = String(file?.name || '')
+  return name.includes('.') ? name.split('.').pop().toLowerCase() : ''
 }
 
-const ACCEPTED_FILES = '.jpg,.jpeg,.png,.webp,.pdf,.mp4'
-
-function titleFromFile(file) {
+export function titleFromFile(file) {
   if (!file?.name) return ''
   const base = file.name
     .replace(/\.[^.]+$/, '')
@@ -23,90 +24,228 @@ function titleFromFile(file) {
   return base ? `${base.charAt(0).toUpperCase()}${base.slice(1)}` : ''
 }
 
-export default function StudioUpload() {
-  const [values, setValues] = useState(EMPTY)
-  const [file, setFile] = useState(null)
-  const [saving, setSaving] = useState(false)
-  const [error, setError] = useState('')
-  const [result, setResult] = useState(null)
-  const fileRef = useRef(null)
-  const autoTitleRef = useRef('')
+export function validateUploadFile(file) {
+  if (!file) return 'Choose a file to upload.'
+  if (!ACCEPTED_EXTENSIONS.has(extensionOf(file))) {
+    return 'Use a JPG, PNG, WebP, PDF or MP4 file.'
+  }
+  if (file.size > MAX_BYTES) {
+    return 'This file is larger than the 20 MB studio upload limit.'
+  }
+  if (!file.size) return 'This file is empty. Choose another file.'
+  return ''
+}
 
-  const update = (name, value) => {
-    setError('')
-    setResult(null)
-    setValues((current) => ({ ...current, [name]: value }))
+export function formatFileSize(bytes) {
+  const size = Number(bytes) || 0
+  if (size < 1024) return `${size} B`
+  if (size < 1024 * 1024) return `${Math.max(1, Math.round(size / 1024))} KB`
+  return `${(size / (1024 * 1024)).toFixed(size < 10 * 1024 * 1024 ? 1 : 0)} MB`
+}
+
+function fileKind(file) {
+  const extension = extensionOf(file)
+  if (IMAGE_EXTENSIONS.has(extension)) return 'image'
+  if (extension === 'mp4') return 'video'
+  if (extension === 'pdf') return 'document'
+  return 'file'
+}
+
+function fileIcon(kind) {
+  if (kind === 'image') return 'image'
+  if (kind === 'video') return 'video'
+  if (kind === 'document') return 'document'
+  return 'upload'
+}
+
+function makeId() {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID()
+  return `upload-${Date.now()}-${Math.random().toString(16).slice(2)}`
+}
+
+function statusLabel(item) {
+  if (item.status === 'uploading') return `${item.progress || 0}%`
+  if (item.status === 'done') return 'Uploaded'
+  if (item.status === 'error') return 'Retry needed'
+  if (item.status === 'invalid') return 'Not accepted'
+  return 'Ready'
+}
+
+export default function StudioUpload() {
+  const [items, setItems] = useState([])
+  const [notes, setNotes] = useState('')
+  const [safeguarding, setSafeguarding] = useState(false)
+  const [dragging, setDragging] = useState(false)
+  const [uploading, setUploading] = useState(false)
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+  const inputRef = useRef(null)
+  const objectUrls = useRef(new Set())
+
+  useEffect(() => () => {
+    objectUrls.current.forEach((url) => URL.revokeObjectURL(url))
+    objectUrls.current.clear()
+  }, [])
+
+  const updateItem = (id, patch) => {
+    setItems((current) => current.map((item) => (item.id === id ? { ...item, ...patch } : item)))
   }
 
-  const chooseFile = (nextFile) => {
+  const revokePreview = (item) => {
+    if (!item?.previewUrl) return
+    URL.revokeObjectURL(item.previewUrl)
+    objectUrls.current.delete(item.previewUrl)
+  }
+
+  const addFiles = (fileList) => {
+    const files = Array.from(fileList || [])
+    if (!files.length || uploading) return
     setError('')
-    setResult(null)
-    setFile(nextFile)
-    setValues((current) => {
-      const currentTitle = current.title.trim()
-      const shouldAutoTitle = !currentTitle || currentTitle === autoTitleRef.current
-      if (!shouldAutoTitle) return current
-      const nextTitle = titleFromFile(nextFile)
-      autoTitleRef.current = nextTitle
-      return { ...current, title: nextTitle }
+    setNotice('')
+    const additions = files.map((file) => {
+      const validation = validateUploadFile(file)
+      const kind = fileKind(file)
+      const previewUrl = kind === 'image' ? URL.createObjectURL(file) : ''
+      if (previewUrl) objectUrls.current.add(previewUrl)
+      return {
+        id: makeId(),
+        file,
+        kind,
+        previewUrl,
+        title: titleFromFile(file),
+        alt_text: '',
+        status: validation ? 'invalid' : 'queued',
+        error: validation,
+        progress: 0,
+        result: null,
+      }
     })
+    setItems((current) => [...current, ...additions])
+  }
+
+  const removeItem = (item) => {
+    if (uploading) return
+    revokePreview(item)
+    setItems((current) => current.filter((candidate) => candidate.id !== item.id))
+  }
+
+  const clearQueue = () => {
+    if (uploading) return
+    items.forEach(revokePreview)
+    setItems([])
+    setError('')
+    setNotice('')
+    if (inputRef.current) inputRef.current.value = ''
+  }
+
+  const clearCompleted = () => {
+    if (uploading) return
+    items.filter((item) => item.status === 'done').forEach(revokePreview)
+    setItems((current) => current.filter((item) => item.status !== 'done'))
+  }
+
+  const retryItem = (item) => {
+    if (uploading) return
+    updateItem(item.id, { status: 'queued', error: '', progress: 0 })
+  }
+
+  const handleDrop = (event) => {
+    event.preventDefault()
+    setDragging(false)
+    addFiles(event.dataTransfer?.files)
   }
 
   const handleSubmit = async (event) => {
     event.preventDefault()
     setError('')
-    setResult(null)
+    setNotice('')
 
-    if (!values.title.trim()) {
-      setError('Please add a title for this asset.')
+    if (!items.length) {
+      setError('Drop files into the upload area or choose them from this computer.')
       return
     }
-    if (!file) {
-      setError('Please choose a file to upload.')
+    if (items.some((item) => item.status === 'invalid')) {
+      setError('Remove the files marked “Not accepted” before uploading the rest.')
       return
     }
-    if (!values.safeguarding_confirmed) {
-      setError('Please confirm that you have permission to store this file and submit it for review.')
+    const pending = items.filter((item) => item.status === 'queued' || item.status === 'error')
+    if (!pending.length) {
+      setError('Everything in this queue has already been uploaded.')
+      return
+    }
+    const untitled = pending.find((item) => !item.title.trim())
+    if (untitled) {
+      updateItem(untitled.id, { status: 'invalid', error: 'Add a title before uploading this file.' })
+      setError('Every file needs a title before it can be uploaded.')
+      return
+    }
+    if (!safeguarding) {
+      setError('Confirm that you have permission to store these files and submit them for review.')
       return
     }
 
-    const formData = new FormData()
-    formData.append('title', values.title.trim())
-    formData.append('file', file)
-    formData.append('alt_text', values.alt_text)
-    formData.append('notes', values.notes)
-    formData.append('safeguarding_confirmed', 'true')
-
-    setSaving(true)
-    try {
-      const data = await postForm('studio/upload/', formData)
-      setResult(data ?? { detail: 'Upload complete.' })
-      setValues(EMPTY)
-      setFile(null)
-      autoTitleRef.current = ''
-      if (fileRef.current) fileRef.current.value = ''
-    } catch (requestError) {
-      if (requestError?.status === 503) {
-        setError(requestError.message || 'Media storage is not configured. Please ask an administrator to enable it.')
-      } else {
-        setError(requestError.message || 'We could not upload this file. Please try again.')
+    setUploading(true)
+    let uploaded = 0
+    for (const item of pending) {
+      updateItem(item.id, { status: 'uploading', progress: 0, error: '' })
+      const formData = new FormData()
+      formData.append('title', item.title.trim())
+      formData.append('file', item.file)
+      formData.append('alt_text', item.alt_text.trim() || item.title.trim())
+      formData.append('notes', notes.trim())
+      formData.append('safeguarding_confirmed', 'true')
+      try {
+        const data = await postFormWithProgress(
+          'studio/upload/',
+          formData,
+          (progress) => updateItem(item.id, { progress }),
+          { fallback: 'We could not upload this file. Check your connection and try again.' },
+        )
+        updateItem(item.id, {
+          status: 'done',
+          progress: 100,
+          result: data ?? {},
+          error: '',
+        })
+        uploaded += 1
+      } catch (requestError) {
+        updateItem(item.id, {
+          status: 'error',
+          error: requestError?.message || 'We could not upload this file. Please try again.',
+        })
       }
-    } finally {
-      setSaving(false)
+    }
+    setUploading(false)
+    if (uploaded) {
+      setNotice(
+        `${uploaded} ${uploaded === 1 ? 'file is' : 'files are'} saved as draft media. ` +
+        'Approve and publish each asset when you are ready.',
+      )
+      setSafeguarding(false)
     }
   }
 
+  const queuedCount = items.filter((item) => item.status === 'queued' || item.status === 'error').length
+  const doneCount = items.filter((item) => item.status === 'done').length
+
   return (
-    <div className="studio-page">
+    <div className="studio-page studio-upload-page">
       <StudioPageHeader
         eyebrow="Media library"
         title="Upload media"
-        description="Add an asset to the site with its safeguarding details."
+        description="Drop files from this computer, check the preview, then send them to the studio for review."
         icon="upload"
         actions={
-          <Link className="studio-btn studio-btn--secondary studio-btn--sm" to="/studio/resources/media-assets">
-            <Icon name="grid" /> View media library
-          </Link>
+          <>
+            <Link className="studio-btn studio-btn--secondary studio-btn--sm" to="/studio/resources/media-assets">
+              <Icon name="grid" /> Media library
+            </Link>
+            {items.length > 0 && (
+              <button className="studio-btn studio-btn--ghost studio-btn--sm" type="button" onClick={clearQueue} disabled={uploading}>
+                <Icon name="trash" /> Clear queue
+              </button>
+            )}
+          </>
         }
       />
 
@@ -118,80 +257,195 @@ export default function StudioUpload() {
         </div>
       </div>
 
-      <form className="studio-form" onSubmit={handleSubmit}>
+      <form className="studio-form studio-upload-form" onSubmit={handleSubmit}>
+        <div
+          className={`studio-dropzone${dragging ? ' studio-dropzone--active' : ''}${uploading ? ' is-disabled' : ''}`}
+          role="button"
+          tabIndex={uploading ? -1 : 0}
+          aria-label="Choose files to upload"
+          aria-disabled={uploading}
+          onClick={() => { if (!uploading) inputRef.current?.click() }}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault()
+              if (!uploading) inputRef.current?.click()
+            }
+          }}
+          onDragEnter={(event) => {
+            event.preventDefault()
+            if (!uploading) setDragging(true)
+          }}
+          onDragOver={(event) => {
+            event.preventDefault()
+            if (!uploading) setDragging(true)
+          }}
+          onDragLeave={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setDragging(false)
+          }}
+          onDrop={handleDrop}
+        >
+          <input
+            ref={inputRef}
+            id="studio-upload-files"
+            className="studio-dropzone__input"
+            type="file"
+            accept={ACCEPTED_FILES}
+            multiple
+            disabled={uploading}
+            onChange={(event) => {
+              addFiles(event.target.files)
+              event.target.value = ''
+            }}
+          />
+          <span className="studio-dropzone__icon"><Icon name={dragging ? 'image' : 'upload'} /></span>
+          <span className="studio-dropzone__copy">
+            <strong>{dragging ? 'Drop to add these files' : 'Drag and drop files here'}</strong>
+            <span>or <u>browse this computer</u> · JPG, PNG, WebP, PDF or MP4 · up to 20 MB each</span>
+          </span>
+          <span className="studio-dropzone__hint"><Icon name="plus" /> Add more files</span>
+        </div>
+
+        {items.length > 0 && (
+          <section className="studio-card studio-upload-queue" aria-labelledby="studio-upload-queue-title">
+            <div className="studio-card__header">
+              <h2 id="studio-upload-queue-title"><Icon name="image" /> Upload queue <span>{items.length}</span></h2>
+              {doneCount > 0 && (
+                <button className="studio-btn studio-btn--ghost studio-btn--sm" type="button" onClick={clearCompleted} disabled={uploading}>
+                  <Icon name="check" /> Clear uploaded
+                </button>
+              )}
+            </div>
+            <div className="studio-card__body">
+              <ul className="studio-upload-list">
+                {items.map((item) => (
+                  <li className={`studio-upload-item studio-upload-item--${item.status}`} key={item.id}>
+                    <div className="studio-upload-item__thumb">
+                      {item.previewUrl ? (
+                        <img src={item.previewUrl} alt="" />
+                      ) : (
+                        <span><Icon name={fileIcon(item.kind)} /></span>
+                      )}
+                    </div>
+
+                    <div className="studio-upload-item__body">
+                      <div className="studio-upload-item__top">
+                        <label className="studio-upload-item__title">
+                          <span className="studio-sr-only">Title for {item.file.name}</span>
+                          <input
+                            type="text"
+                            value={item.title}
+                            placeholder="Give this file a title"
+                            disabled={uploading || item.status === 'done'}
+                            onChange={(event) => updateItem(item.id, { title: event.target.value, error: '' })}
+                          />
+                        </label>
+                        <span className={`studio-upload-item__status is-${item.status}`}>
+                          {item.status === 'done' && <Icon name="check" />}
+                          {item.status === 'error' && <Icon name="warning" />}
+                          {statusLabel(item)}
+                        </span>
+                      </div>
+
+                      <div className="studio-upload-item__meta">
+                        <span>{item.file.name}</span>
+                        <span>{formatFileSize(item.file.size)}</span>
+                      </div>
+
+                      {item.kind === 'image' && item.status !== 'done' && (
+                        <label className="studio-upload-item__alt">
+                          <span className="studio-sr-only">Alternative text for {item.file.name}</span>
+                          <input
+                            type="text"
+                            value={item.alt_text}
+                            placeholder="Alt text for screen readers (optional — the title is used if blank)"
+                            disabled={uploading || item.status === 'invalid'}
+                            onChange={(event) => updateItem(item.id, { alt_text: event.target.value })}
+                          />
+                        </label>
+                      )}
+
+                      {item.status === 'uploading' && (
+                        <div
+                          className="studio-upload-progress"
+                          role="progressbar"
+                          aria-valuemin="0"
+                          aria-valuemax="100"
+                          aria-valuenow={item.progress || 0}
+                          aria-label={`Uploading ${item.file.name}`}
+                        >
+                          <span style={{ width: `${item.progress || 0}%` }} />
+                        </div>
+                      )}
+
+                      {item.error && <p className="studio-upload-item__error" role="alert">{item.error}</p>}
+
+                      {item.result && (
+                        <div className="studio-upload-item__result">
+                          <span><Icon name="check" /> Draft created</span>
+                          {item.result.id && (
+                            <Link to={`/studio/resources/media-assets/${item.result.id}`}>
+                              Review &amp; publish <Icon name="arrowRight" />
+                            </Link>
+                          )}
+                          {(item.result.preview_url || item.result.file_url) && (
+                            <a href={item.result.preview_url || item.result.file_url} target="_blank" rel="noreferrer">
+                              Open file <Icon name="external" />
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="studio-upload-item__actions">
+                      {item.status === 'error' && (
+                        <button className="studio-btn studio-btn--ghost studio-btn--sm" type="button" onClick={() => retryItem(item)} disabled={uploading}>
+                          <Icon name="refresh" /> Retry
+                        </button>
+                      )}
+                      <button
+                        className="studio-upload-item__remove"
+                        type="button"
+                        aria-label={`Remove ${item.file.name}`}
+                        onClick={() => removeItem(item)}
+                        disabled={uploading}
+                      >
+                        <Icon name="close" />
+                      </button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
+
         <section className="studio-card" aria-label="Upload details">
-          <div className="studio-card__header"><h2><Icon name="grid" /> Asset details</h2></div>
+          <div className="studio-card__header"><h2><Icon name="notes" /> Optional details</h2></div>
           <div className="studio-card__body">
             <div className="studio-form-grid">
               <div className="studio-field studio-form-grid__item--wide">
-                <label className="studio-field__label" htmlFor="studio-upload-file"><Icon name="upload" /> Choose a file from this computer <span aria-hidden="true">*</span></label>
-                <input
-                  ref={fileRef}
-                  id="studio-upload-file"
-                  name="file"
-                  type="file"
-                  accept={ACCEPTED_FILES}
-                  onChange={(event) => chooseFile(event.target.files?.[0] ?? null)}
-                  required
-                />
-                <small className="studio-field__hint">JPG, PNG, WebP, PDF or MP4. The title is filled in from the file name.</small>
-                {file && (
-                  <small className="studio-field__hint">
-                    Selected: {file.name} ({Math.max(1, Math.round(file.size / 1024))} KB)
-                  </small>
-                )}
-              </div>
-
-              <div className="studio-field">
-                <label className="studio-field__label" htmlFor="studio-upload-title"><Icon name="tag" /> Title <span aria-hidden="true">*</span></label>
-                <input
-                  id="studio-upload-title"
-                  name="title"
-                  value={values.title}
-                  placeholder="Filled from the file name"
-                  onChange={(event) => update('title', event.target.value)}
-                  required
+                <label className="studio-field__label" htmlFor="studio-upload-notes"><Icon name="notes" /> Notes for reviewers</label>
+                <textarea
+                  id="studio-upload-notes"
+                  name="notes"
+                  rows={3}
+                  value={notes}
+                  placeholder="Shared with every file in this queue — for example where the files came from or consent details."
+                  onChange={(event) => setNotes(event.target.value)}
                 />
               </div>
 
-              <details className="studio-upload-extra studio-form-grid__item--wide">
-                <summary><Icon name="notes" /> Add alt text or notes (optional)</summary>
-                <div className="studio-form-grid">
-                  <div className="studio-field studio-form-grid__item--wide">
-                    <label className="studio-field__label" htmlFor="studio-upload-alt"><Icon name="info" /> Alt text</label>
-                    <input
-                      id="studio-upload-alt"
-                      name="alt_text"
-                      value={values.alt_text}
-                      onChange={(event) => update('alt_text', event.target.value)}
-                    />
-                    <small className="studio-field__hint">Describe the image for people using screen readers.</small>
-                  </div>
-
-                  <div className="studio-field studio-form-grid__item--wide">
-                    <label className="studio-field__label" htmlFor="studio-upload-notes"><Icon name="notes" /> Notes</label>
-                    <textarea
-                      id="studio-upload-notes"
-                      name="notes"
-                      rows={3}
-                      value={values.notes}
-                      onChange={(event) => update('notes', event.target.value)}
-                    />
-                  </div>
-                </div>
-              </details>
-
-              <div className="studio-field studio-field--check">
+              <div className="studio-field studio-field--check studio-form-grid__item--wide">
                 <label className="studio-field__check" htmlFor="studio-upload-confirm">
                   <input
                     id="studio-upload-confirm"
                     name="safeguarding_confirmed"
                     type="checkbox"
-                    checked={values.safeguarding_confirmed}
-                    onChange={(event) => update('safeguarding_confirmed', event.target.checked)}
+                    checked={safeguarding}
+                    onChange={(event) => setSafeguarding(event.target.checked)}
                     required
                   />
-                  <span><Icon name="shield" /> I confirm I have permission to store this file and submit it for review. <span aria-hidden="true">*</span></span>
+                  <span><Icon name="shield" /> I confirm I have permission to store every file in this queue and submit it for review. <span aria-hidden="true">*</span></span>
                 </label>
               </div>
             </div>
@@ -199,35 +453,21 @@ export default function StudioUpload() {
         </section>
 
         {error && <div className="studio-alert studio-alert--error" role="alert">{error}</div>}
-        {result && (
+        {notice && (
           <div className="studio-alert studio-alert--success studio-upload-result" role="status">
-            <div>
-              {result.title && <strong>{result.title}</strong>}
-              {result.detail
-                ? ` ${result.detail}`
-                : ' is saved as a draft. Approve and publish it from the media library when you are ready.'}
-            </div>
+            <div>{notice}</div>
             <div className="studio-upload-result__actions">
-              {result.id && (
-                <Link className="studio-btn studio-btn--primary studio-btn--sm" to={`/studio/resources/media-assets/${result.id}`}>
-                  <Icon name="check" /> Review & publish
-                </Link>
-              )}
-              {result.preview_url && (
-                <a className="studio-btn studio-btn--secondary studio-btn--sm" href={result.preview_url} target="_blank" rel="noreferrer">
-                  <Icon name="image" /> Open file
-                </a>
-              )}
-              <Link className="studio-btn studio-btn--ghost studio-btn--sm" to="/studio/resources/media-assets">
-                <Icon name="grid" /> Media library
+              <Link className="studio-btn studio-btn--secondary studio-btn--sm" to="/studio/resources/media-assets">
+                <Icon name="grid" /> Review in media library
               </Link>
             </div>
           </div>
         )}
 
         <div className="studio-form-actions">
-          <button className="studio-btn studio-btn--primary" type="submit" disabled={saving}>
-            <Icon name="upload" /> {saving ? 'Uploading…' : 'Upload asset'}
+          <button className="studio-btn studio-btn--primary" type="submit" disabled={uploading || !items.length}>
+            <Icon name="upload" />
+            {uploading ? 'Uploading…' : `Upload ${queuedCount || 'files'}${queuedCount === 1 ? ' file' : queuedCount ? ' files' : ''}`}
           </button>
           <Link className="studio-btn studio-btn--ghost" to="/studio"><Icon name="close" /> Cancel</Link>
         </div>

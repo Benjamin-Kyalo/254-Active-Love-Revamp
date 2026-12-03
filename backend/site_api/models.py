@@ -126,9 +126,21 @@ HEX_COLOR = RegexValidator(
 class Theme(models.Model):
     """A studio-managed visual palette applied to the frontend CSS variables."""
 
+    class Scope(models.TextChoices):
+        BOTH = "both", "Admin panel and public website"
+        ADMIN = "admin", "Admin panel only"
+        PUBLIC = "public", "Public website only"
+
     name = models.CharField(max_length=100)
     slug = models.SlugField(max_length=120, unique=True)
     description = models.TextField(blank=True)
+    scope = models.CharField(
+        max_length=10,
+        choices=Scope.choices,
+        default=Scope.BOTH,
+        db_index=True,
+        help_text="Choose where this theme is applied when it is active.",
+    )
     is_active = models.BooleanField(default=False, db_index=True)
     primary = models.CharField(max_length=7, default="#174638", validators=[HEX_COLOR])
     primary_ink = models.CharField(max_length=7, default="#12382D", validators=[HEX_COLOR])
@@ -155,6 +167,10 @@ class Theme(models.Model):
 
     def __str__(self):
         return self.name
+
+    def applies_to(self, area):
+        """Return whether this theme should be used in a studio/public area."""
+        return self.scope == self.Scope.BOTH or self.scope == area
 
     @property
     def css_variables(self):

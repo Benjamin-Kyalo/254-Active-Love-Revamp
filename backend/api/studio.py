@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from decimal import Decimal
 from html.parser import HTMLParser
 from pathlib import Path
+import json
 import re
 
 from PIL import Image, UnidentifiedImageError
@@ -20,6 +21,7 @@ from django.core.exceptions import ValidationError as DjangoValidationError
 from django.db import models as django_models
 from django.db.models import Q
 from django.utils.decorators import method_decorator
+from django.utils.text import slugify
 from django.views.decorators.csrf import ensure_csrf_cookie
 
 from rest_framework import exceptions, parsers, permissions, serializers, status, viewsets
@@ -58,6 +60,29 @@ RESOURCE_SINGULAR_LABELS = {
     "settings": "Site Setting",
     "team-members": "Team Member",
     "volunteer-opportunities": "Volunteer Opportunity",
+}
+
+# Curated navigation order keeps the everyday content at the top of each
+# studio group instead of sorting everything alphabetically.
+RESOURCE_ORDER = {
+    "pages": 10,
+    "activities": 20,
+    "field-notes": 30,
+    "media-assets": 40,
+    "team-members": 50,
+    "support-requests": 60,
+    "volunteer-opportunities": 70,
+    "contributions": 80,
+    "reports": 90,
+    "page-sections": 100,
+    "ui-strings": 110,
+    "brand": 10,
+    "themes": 20,
+    "settings": 30,
+    "enquiries": 10,
+    "newsletter-subscribers": 20,
+    "volunteer-interests": 30,
+    "support-offers": 40,
 }
 
 CONTENT_ACTIONS = ("publish", "draft", "archive", "approve_safeguarding")
@@ -117,6 +142,7 @@ FILTER_CANDIDATES = (
     "category",
     "kind",
     "template",
+    "scope",
     "enquiry_type",
     "contribution_type",
     "show_wordmark",
@@ -130,7 +156,7 @@ LIST_FIELDS = {
     "page-sections": ("id", "page", "label", "kind", "order"),
     "settings": ("id", "label", "key", "kind", "value"),
     "ui-strings": ("id", "key", "category", "value", "is_active", "updated_at"),
-    "themes": ("id", "name", "slug", "is_active", "updated_at"),
+    "themes": ("id", "name", "slug", "scope", "is_active", "updated_at"),
     "brand": ("id", "name", "is_active", "show_wordmark", "updated_at"),
     "media-assets": ("id", "title", "content_type", "status", "safeguarding_approved", "created_at"),
     "activities": ("id", "title", "activity_date", "category", "status", "safeguarding_approved"),
@@ -780,6 +806,7 @@ def manifest_resource(resource, user=None):
         "label": resource.label,
         "singularLabel": resource.singular_label,
         "group": resource.group,
+        "order": RESOURCE_ORDER.get(resource.key, 500),
         "endpoint": resource.endpoint,
         "fields": [describe_field(resource.model, name) for name in model_field_names(resource.model)],
         "listFields": list(resource.list_fields),
@@ -1189,6 +1216,233 @@ class SearchView(StaffStudioAPIView):
                 )
 
         return Response({"query": query, "results": results, "total": len(results)})
+
+
+THEME_COLOR_FIELDS = (
+    "primary",
+    "primary_ink",
+    "primary_dark",
+    "surface_deep",
+    "night",
+    "soft",
+    "accent",
+    "accent_soft",
+    "paper",
+    "paper_alt",
+    "ink",
+    "muted",
+    "line",
+)
+
+THEME_PALETTE_FIELDS = (
+    ("primary", "Primary"),
+    ("primary_dark", "Deep"),
+    ("surface_deep", "Surface"),
+    ("night", "Night"),
+    ("soft", "Soft"),
+    ("accent", "Accent"),
+    ("accent_soft", "Accent soft"),
+    ("paper", "Paper"),
+    ("paper_alt", "Paper alt"),
+    ("ink", "Ink"),
+    ("muted", "Muted"),
+    ("line", "Line"),
+)
+
+HEX_COLOUR_PATTERN = re.compile(r"^#[0-9A-Fa-f]{6}$")
+
+
+def theme_payload(theme):
+    if theme is None:
+        return None
+    return {
+        "id": theme.pk,
+        "name": theme.name,
+        "slug": theme.slug,
+        "description": theme.description,
+        "scope": theme.scope,
+        "scopeLabel": theme.get_scope_display(),
+        "isActive": theme.is_active,
+        "variables": theme.css_variables,
+        "colors": {name: getattr(theme, name) for name in THEME_COLOR_FIELDS},
+        "palette": [
+            {"name": name, "label": label, "value": getattr(theme, name)}
+            for name, label in THEME_PALETTE_FIELDS
+        ],
+        "updated_at": theme.updated_at,
+    }
+
+
+def appearance_payload(user):
+    active = site_models.Theme.objects.filter(is_active=True).first()
+    themes = [theme_payload(theme) for theme in site_models.Theme.objects.all()]
+    return {
+        "themes": themes,
+        "activeTheme": theme_payload(active),
+        "activePublic": theme_payload(active) if active and active.applies_to("public") else None,
+        "activeAdmin": theme_payload(active) if active and active.applies_to("admin") else None,
+        "scopeChoices": [
+            {"value": value, "label": str(label)}
+            for value, label in site_models.Theme.Scope.choices
+        ],
+        "paletteFields": [
+            {"name": name, "label": label}
+            for name, label in THEME_PALETTE_FIELDS
+        ],
+        "canManage": is_studio_administrator(user),
+    }
+
+
+class AppearanceView(StaffStudioAPIView):
+    """Preview and apply studio-managed themes with an explicit target scope."""
+
+    def get(self, request):
+        return Response(appearance_payload(request.user))
+
+    def post(self, request):
+        if not is_studio_administrator(request.user):
+            raise exceptions.PermissionDenied("Only a studio administrator can change the appearance.")
+        action = str(request.data.get("action") or "apply").strip()
+        if action == "reset":
+            active = list(site_models.Theme.objects.filter(is_active=True))
+            before = {theme.pk: snapshot_record(theme) for theme in active}
+            site_models.Theme.objects.filter(is_active=True).update(is_active=False)
+            for theme in active:
+                changes = record_changes(before[theme.pk], snapshot_record(theme))
+                log_studio_action(
+                    request,
+                    site_models.StudioLogAction.DEACTIVATE,
+                    resource_key="themes",
+                    record=theme,
+                    changes=changes,
+                    summary="Restored the default studio and website appearance.",
+                )
+            return Response(appearance_payload(request.user))
+
+        if action != "apply":
+            return Response(
+                {"detail": "Choose the apply or reset appearance action."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        try:
+            theme_id = int(request.data.get("theme"))
+        except (TypeError, ValueError):
+            return Response({"detail": "Choose a theme to apply."}, status=status.HTTP_400_BAD_REQUEST)
+
+        scope = str(request.data.get("scope") or site_models.Theme.Scope.BOTH).strip()
+        valid_scopes = {value for value, _label in site_models.Theme.Scope.choices}
+        if scope not in valid_scopes:
+            return Response(
+                {"detail": "Choose where the theme should apply: the admin panel, the public website, or both."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        theme = site_models.Theme.objects.filter(pk=theme_id).first()
+        if theme is None:
+            raise exceptions.NotFound("That theme no longer exists.")
+
+        before = snapshot_record(theme)
+        site_models.Theme.objects.exclude(pk=theme.pk).filter(is_active=True).update(is_active=False)
+        theme.scope = scope
+        theme.is_active = True
+        theme.save(update_fields=["scope", "is_active", "updated_at"])
+        changes = record_changes(before, snapshot_record(theme))
+        log_studio_action(
+            request,
+            site_models.StudioLogAction.ACTIVATE,
+            resource_key="themes",
+            record=theme,
+            changes=changes,
+            summary=f"Applied theme “{theme.name}” to {theme.get_scope_display().lower()}.",
+        )
+        return Response(appearance_payload(request.user))
+
+
+class AppearanceImportView(StaffStudioAPIView):
+    """Import a theme palette from a small JSON file, then apply it when ready."""
+
+    MAX_IMPORT_BYTES = 64 * 1024
+
+    def post(self, request):
+        if not is_studio_administrator(request.user):
+            raise exceptions.PermissionDenied("Only a studio administrator can import themes.")
+        upload = request.FILES.get("file")
+        if upload is None:
+            return Response({"detail": "Choose a theme JSON file to import."}, status=status.HTTP_400_BAD_REQUEST)
+        if upload.size > self.MAX_IMPORT_BYTES:
+            return Response(
+                {"detail": "Theme files must be smaller than 64 KB."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        try:
+            raw = b"".join(upload.chunks()).decode("utf-8-sig")
+            payload = json.loads(raw)
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return Response(
+                {"detail": "That file is not valid JSON. Export or create a theme JSON file and try again."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        if not isinstance(payload, dict):
+            return Response({"detail": "The theme file must contain a JSON object."}, status=status.HTTP_400_BAD_REQUEST)
+
+        raw_colours = payload.get("colors")
+        if raw_colours is None:
+            raw_colours = {name: payload[name] for name in THEME_COLOR_FIELDS if name in payload}
+        if not isinstance(raw_colours, dict):
+            return Response({"detail": "The colors value must be a JSON object."}, status=status.HTTP_400_BAD_REQUEST)
+
+        colours = {}
+        for name in THEME_COLOR_FIELDS:
+            field = site_models.Theme._meta.get_field(name)
+            value = raw_colours.get(name, field.get_default())
+            value = str(value or "").strip()
+            if not HEX_COLOUR_PATTERN.fullmatch(value):
+                return Response(
+                    {"detail": f"The {name.replace('_', ' ')} colour must be a six-digit hex value such as #174638."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            colours[name] = value
+
+        name = str(request.data.get("name") or payload.get("name") or Path(upload.name or "").stem).strip()
+        if not name:
+            return Response({"detail": "Give the imported theme a name."}, status=status.HTTP_400_BAD_REQUEST)
+        name = name[:100]
+
+        requested_slug = str(payload.get("slug") or slugify(name) or "imported-theme").strip()
+        if not re.fullmatch(r"[a-z0-9-]+", requested_slug):
+            requested_slug = slugify(requested_slug) or "imported-theme"
+        base_slug = requested_slug[:100]
+        theme_slug = base_slug
+        suffix = 2
+        while site_models.Theme.objects.filter(slug=theme_slug).exists():
+            theme_slug = f"{base_slug[:94]}-{suffix}"
+            suffix += 1
+
+        scope = str(payload.get("scope") or site_models.Theme.Scope.BOTH).strip()
+        valid_scopes = {value for value, _label in site_models.Theme.Scope.choices}
+        if scope not in valid_scopes:
+            scope = site_models.Theme.Scope.BOTH
+
+        theme = site_models.Theme.objects.create(
+            name=name,
+            slug=theme_slug,
+            description=str(payload.get("description") or "").strip()[:2000],
+            scope=scope,
+            is_active=False,
+            **colours,
+        )
+        log_studio_action(
+            request,
+            site_models.StudioLogAction.CREATE,
+            resource_key="themes",
+            record=theme,
+            summary=f"Imported theme “{theme.name}” from {upload.name or 'a JSON file'}.",
+        )
+        return Response(
+            {**appearance_payload(request.user), "importedTheme": theme_payload(theme)},
+            status=status.HTTP_201_CREATED,
+        )
 
 
 class PreviewView(StaffStudioAPIView):

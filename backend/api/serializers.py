@@ -66,10 +66,14 @@ class SiteSettingSerializer(serializers.ModelSerializer):
 
 class ThemeSerializer(serializers.ModelSerializer):
     variables = serializers.ReadOnlyField(source="css_variables")
+    scope_label = serializers.CharField(source="get_scope_display", read_only=True)
 
     class Meta:
         model = Theme
-        fields = ("id", "name", "slug", "description", "is_active", "variables", "updated_at")
+        fields = (
+            "id", "name", "slug", "description", "scope", "scope_label",
+            "is_active", "variables", "updated_at",
+        )
 
 
 class BrandAssetSerializer(serializers.ModelSerializer):

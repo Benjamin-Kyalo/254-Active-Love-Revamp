@@ -160,6 +160,53 @@ export async function postForm(path, formData) {
   return performRequest('POST', path, { body: formData })
 }
 
+/**
+ * Upload a form with browser upload progress. The regular fetch helpers cannot
+ * report how much of a file has been sent, so the media queue uses XHR while
+ * keeping the same CSRF, credentials and error shape as the rest of the studio.
+ */
+export function postFormWithProgress(path, formData, onProgress, { fallback = SUBMIT_ERROR } = {}) {
+  return new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    xhr.open('POST', apiUrl(path))
+    xhr.withCredentials = true
+    xhr.setRequestHeader('Accept', 'application/json')
+    xhr.setRequestHeader('X-CSRFToken', getCookie('csrftoken'))
+
+    if (xhr.upload && typeof onProgress === 'function') {
+      xhr.upload.onprogress = (event) => {
+        if (!event.lengthComputable || !event.total) return
+        onProgress(Math.min(99, Math.round((event.loaded / event.total) * 100)))
+      }
+    }
+
+    xhr.onerror = () => {
+      reject(new ApiError(fallback, { status: 0, messages: [] }))
+    }
+    xhr.onabort = () => {
+      const error = new ApiError('Upload cancelled.', { status: 0, messages: [] })
+      error.silent = true
+      reject(error)
+    }
+    xhr.onload = () => {
+      let data = {}
+      try {
+        data = xhr.responseText ? JSON.parse(xhr.responseText) : {}
+      } catch {
+        data = {}
+      }
+      if (xhr.status >= 200 && xhr.status < 300) {
+        if (typeof onProgress === 'function') onProgress(100)
+        resolve(data)
+        return
+      }
+      reject(makeApiError(xhr.status, data, fallback))
+    }
+
+    xhr.send(formData)
+  })
+}
+
 export async function putForm(path, formData) {
   return performRequest('PUT', path, { body: formData })
 }

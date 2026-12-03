@@ -10,6 +10,7 @@ import StandardPage from './pages/StandardPage'
 import Transparency from './pages/Transparency'
 import { RequireAuth } from './auth'
 import StudioAccount from './studio/StudioAccount'
+import StudioAppearance from './studio/StudioAppearance'
 import StudioDashboard from './studio/StudioDashboard'
 import StudioLayout from './studio/StudioLayout'
 import StudioLogin from './studio/StudioLogin'
@@ -36,6 +37,7 @@ export default function App() {
           <Route path="preview/:slug" element={<StudioPagePreview />} />
           <Route path="logs" element={<StudioLogs />} />
           <Route path="upload" element={<StudioUpload />} />
+          <Route path="appearance" element={<StudioAppearance />} />
           <Route path="account" element={<StudioAccount />} />
           <Route path="*" element={<NotFound />} />
         </Route>

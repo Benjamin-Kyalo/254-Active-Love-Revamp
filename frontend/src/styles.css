@@ -695,6 +695,17 @@ a:hover { color: var(--coral); }
 .prose details { border-top: 1px solid var(--line); padding: 1rem 0; }
 .prose summary { cursor: pointer; font-weight: 700; }
 .prose em { color: var(--muted); }
+
+/* CMS sections with multi-column content use the full container; headings and
+   body copy keep a comfortable reading width so the columns feel deliberate. */
+.prose:has(:is(.pathways, .values, .media-grid, .team-grid, .card-grid, .story-list, .contact-card, .video-frame)) {
+  max-width: 1180px;
+}
+.prose:has(:is(.pathways, .values, .media-grid, .team-grid, .card-grid, .story-list, .contact-card, .video-frame))
+  > :not(:is(.pathways, .values, .media-grid, .team-grid, .card-grid, .story-list, .contact-card, .video-frame)) {
+  max-width: 76ch;
+}
+
 .pathways {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
