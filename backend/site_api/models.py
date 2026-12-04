@@ -314,6 +314,67 @@ class Report(PublicModel):
         return self.title
 
 
+class HomeVisitQuerySet(PublicQuerySet):
+    def public(self):
+        # A home visit is only readable after the home has agreed to its story
+        # being shared, in addition to the normal publication and safeguarding gate.
+        return super().public().filter(consent_confirmed=True)
+
+
+class HomeVisit(PublicModel):
+    """A children's home visit shared at area level, never with a street address."""
+
+    home_name = models.CharField(max_length=200)
+    slug = models.SlugField(max_length=220, unique=True)
+    area = models.CharField(
+        max_length=120,
+        help_text="Use the town or estate only. Do not store a street address, gate number or coordinates.",
+    )
+    visited_on = models.DateField(null=True, blank=True, db_index=True)
+    summary = models.TextField(blank=True)
+    quote = models.TextField(blank=True, help_text="A short quote from the visit that has been cleared for publication.")
+    quote_attribution = models.CharField(max_length=180, blank=True)
+    story = models.TextField(blank=True, help_text="Trusted HTML about the visit, cleared for publication.")
+    support_focus = models.CharField(
+        max_length=240,
+        blank=True,
+        help_text="Short description of what the visit involved, for example food, learning materials or play.",
+    )
+    support_theme = models.CharField(
+        max_length=40,
+        blank=True,
+        choices=(
+            ("food", "Food"),
+            ("supplies", "Supplies"),
+            ("music", "Music"),
+            ("play", "Play"),
+            ("learning", "Learning"),
+            ("mentoring", "Mentoring"),
+        ),
+        db_index=True,
+    )
+    image_url = models.URLField(blank=True)
+    image_alt = models.CharField(max_length=300, blank=True)
+    is_featured = models.BooleanField(default=False, db_index=True)
+    consent_confirmed = models.BooleanField(
+        default=False,
+        help_text="The home has agreed that this visit may be described publicly at area level.",
+    )
+    consent_notes = models.TextField(blank=True, help_text="Internal note about who gave consent and when.")
+    consent_document_url = models.URLField(blank=True, help_text="Optional link to the consent record stored in approved media or document storage.")
+    order = models.PositiveIntegerField(default=0)
+
+    objects = HomeVisitQuerySet.as_manager()
+
+    class Meta:
+        ordering = ["order", "-visited_on", "home_name"]
+        verbose_name = "Home Visit"
+        verbose_name_plural = "Home Visits"
+
+    def __str__(self):
+        return self.home_name
+
+
 class FieldNote(PublicModel):
     title = models.CharField(max_length=200)
     slug = models.SlugField(max_length=220, unique=True)
@@ -323,6 +384,13 @@ class FieldNote(PublicModel):
     published_at = models.DateField(null=True, blank=True, db_index=True)
     image_url = models.URLField(blank=True)
     image_alt = models.CharField(max_length=300, blank=True)
+    home_visit = models.ForeignKey(
+        HomeVisit,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="field_notes",
+    )
     activities = models.ManyToManyField(Activity, blank=True, related_name="field_notes")
     contributions = models.ManyToManyField(Contribution, blank=True, related_name="field_notes")
     reports = models.ManyToManyField(Report, blank=True, related_name="field_notes")

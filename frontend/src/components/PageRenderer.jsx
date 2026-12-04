@@ -1,4 +1,6 @@
+import { Fragment } from 'react'
 import { LoadingState, ErrorState } from './AsyncState'
+import HomeVisitsShowcase, { ImpactHomesSummary } from './HomeVisitsShowcase'
 import TeamSection from './TeamSection'
 import { getBranding, getSiteSetting } from '../siteBranding'
 
@@ -32,70 +34,74 @@ export default function PageRenderer({ page, loading, error, children }) {
             : section.kind === 'tint' || (section.kind === 'html' && index % 2 === 1)
               ? 'content-section--tint'
               : ''
+        const showVisits = page.slug === 'how-we-help' && label === 'pathways'
         return (
-          <section
-            key={`${section.label}-${index}`}
-            id={label === 'our team' ? 'team' : undefined}
-            className={`content-section ${variant}${isHero ? ' content-section--hero' : ''}`}
-            aria-label={section.label || undefined}
-            data-section-label={label.replace(/[^a-z0-9-]+/g, '-') || undefined}
-            data-reveal="section"
-          >
-            <div className="container">
-              {label === 'our team' ? (
-                <TeamSection />
-              ) : isHero ? (
-                <div className="hero-composition">
+          <Fragment key={`${section.label}-${index}`}>
+            <section
+              id={label === 'our team' ? 'team' : undefined}
+              className={`content-section ${variant}${isHero ? ' content-section--hero' : ''}`}
+              aria-label={section.label || undefined}
+              data-section-label={label.replace(/[^a-z0-9-]+/g, '-') || undefined}
+              data-reveal="section"
+            >
+              <div className="container">
+                {label === 'our team' ? (
+                  <TeamSection />
+                ) : isHero ? (
+                  <div className="hero-composition">
+                    <TrustedHTML html={section.body} />
+                    <aside
+                      className={`hero-stamp${heroImage ? ' hero-stamp--image' : ''}`}
+                      aria-label="254 Active Love, Kenya"
+                    >
+                      {heroImage ? (
+                        <>
+                          <div className="hero-stamp__media">
+                            <img
+                              className="hero-stamp__image hero-stamp__image--backdrop"
+                              src={heroImage}
+                              alt=""
+                              aria-hidden="true"
+                              loading="eager"
+                              onError={(event) => {
+                                if (!brand?.logo_url) return
+                                event.currentTarget.onerror = null
+                                event.currentTarget.src = brand.logo_url
+                              }}
+                            />
+                            <img
+                              className="hero-stamp__image"
+                              src={heroImage}
+                              alt={brand?.alt_text || '254 Active Love'}
+                              loading="eager"
+                              onError={(event) => {
+                                if (!brand?.logo_url) return
+                                event.currentTarget.onerror = null
+                                event.currentTarget.src = brand.logo_url
+                              }}
+                            />
+                            <span className="hero-stamp__scrim" aria-hidden="true" />
+                          </div>
+                          <span className="hero-stamp__label">{heroSlogan}</span>
+                        </>
+                      ) : (
+                        <>
+                          <span className="hero-stamp__number">254</span>
+                          <span className="hero-stamp__label">{heroSlogan}</span>
+                        </>
+                      )}
+                    </aside>
+                  </div>
+                ) : (
                   <TrustedHTML html={section.body} />
-                  <aside
-                    className={`hero-stamp${heroImage ? ' hero-stamp--image' : ''}`}
-                    aria-label="254 Active Love, Kenya"
-                  >
-                    {heroImage ? (
-                      <>
-                        <div className="hero-stamp__media">
-                          <img
-                            className="hero-stamp__image hero-stamp__image--backdrop"
-                            src={heroImage}
-                            alt=""
-                            aria-hidden="true"
-                            loading="eager"
-                            onError={(event) => {
-                              if (!brand?.logo_url) return
-                              event.currentTarget.onerror = null
-                              event.currentTarget.src = brand.logo_url
-                            }}
-                          />
-                          <img
-                            className="hero-stamp__image"
-                            src={heroImage}
-                            alt={brand?.alt_text || '254 Active Love'}
-                            loading="eager"
-                            onError={(event) => {
-                              if (!brand?.logo_url) return
-                              event.currentTarget.onerror = null
-                              event.currentTarget.src = brand.logo_url
-                            }}
-                          />
-                          <span className="hero-stamp__scrim" aria-hidden="true" />
-                        </div>
-                        <span className="hero-stamp__label">{heroSlogan}</span>
-                      </>
-                    ) : (
-                      <>
-                        <span className="hero-stamp__number">254</span>
-                        <span className="hero-stamp__label">{heroSlogan}</span>
-                      </>
-                    )}
-                  </aside>
-                </div>
-              ) : (
-                <TrustedHTML html={section.body} />
-              )}
-            </div>
-          </section>
+                )}
+              </div>
+            </section>
+            {showVisits && <HomeVisitsShowcase />}
+          </Fragment>
         )
       })}
+      {page.slug === 'our-impact' && <ImpactHomesSummary />}
       {children}
     </article>
   )

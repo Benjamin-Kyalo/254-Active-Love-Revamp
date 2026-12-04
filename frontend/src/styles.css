@@ -945,3 +945,104 @@ input, select, textarea, button { font: inherit; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Homes visited showcase */
+.visit-showcase { background: var(--paper); }
+.visit-showcase__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  gap: 2rem;
+  align-items: end;
+  margin-bottom: 2rem;
+}
+.visit-showcase__head .lede { margin: 0; color: var(--muted); }
+.visit-trail { margin: 0 0 2rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; }
+.visit-trail__label, .visit-filters label span {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.visit-trail ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.visit-trail li { position: relative; padding-left: 1rem; font-weight: 600; color: var(--green-deep); }
+.visit-trail li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--coral); }
+.visit-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+.visit-filters select {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid #a9b9ad;
+  border-radius: 3px;
+  background: #fff;
+  color: var(--ink);
+}
+.visit-featured, .visit-card { border: 1px solid var(--line); background: #fff; }
+.visit-featured { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); margin-bottom: 1.5rem; }
+.visit-featured__media, .visit-card__media { background: var(--paper-2); min-height: 280px; }
+.visit-featured__media img, .visit-card__media img, .visit-detail__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.visit-featured__media--placeholder { display: flex; align-items: end; padding: 2rem; min-height: 320px; background: var(--paper-3); }
+.visit-featured__media--placeholder span { font-family: var(--font-heading); font-size: clamp(2rem, 4vw, 3.5rem); line-height: 0.95; color: var(--green-deep); max-width: 10ch; }
+.visit-featured__body, .visit-card__body { padding: 1.5rem; }
+.visit-featured__body h3, .visit-card__body h3 { margin: 0.35rem 0 0.65rem; font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--green-deep); }
+.visit-featured__body h3 a, .visit-card__body h3 a { color: inherit; text-decoration: none; }
+.visit-featured__body h3 a:hover, .visit-card__body h3 a:hover { color: var(--coral); }
+.visit-featured__quote { margin: 1.25rem 0; padding: 1rem 0 1rem 1.25rem; border-left: 3px solid var(--highlight); }
+.visit-featured__quote p { margin: 0; font-size: 1.1rem; color: var(--ink); }
+.visit-featured__quote footer { margin-top: 0.5rem; font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.visit-featured__actions { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.5rem; }
+.visit-card__meta { font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.visit-card__focus { color: var(--green-deep); font-weight: 600; }
+.visit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.visit-card__media { min-height: 180px; }
+.visit-support-cta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  background: var(--paper-2);
+}
+.visit-support-cta h3 { margin: 0.2rem 0 0.75rem; font-size: 2rem; color: var(--green-deep); }
+.visit-support-cta p { margin: 0; color: var(--muted); }
+.visit-support-cta__actions { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; justify-content: flex-end; }
+.visit-showcase__note { margin-top: 1.5rem; color: var(--muted); font-size: 0.95rem; }
+.visit-showcase__note a, .visit-linked-home a { color: var(--green-deep); font-weight: 600; }
+.visit-linked-home { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; padding: 0.9rem 1rem; background: var(--paper-2); border: 1px solid var(--line); }
+.visit-linked-home .ui-icon { color: var(--green-deep); }
+.visit-detail__media { margin: 0 0 2rem; border: 1px solid var(--line); aspect-ratio: 16 / 9; overflow: hidden; }
+.visit-detail__focus { margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.visit-detail__focus h2 { font-size: 1.8rem; margin-bottom: 0.4rem; color: var(--green-deep); }
+
+.impact-visits { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 2rem; align-items: end; }
+.impact-visits__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; }
+.impact-visits__stats div { padding: 1rem 0; border-top: 2px solid var(--line); }
+.impact-visits__stats dt { font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.impact-visits__stats dd { margin: 0.3rem 0 0; font-family: var(--font-heading); font-size: clamp(2rem, 4vw, 3rem); line-height: 1; color: var(--green-deep); }
+.impact-visits__areas { margin-top: 1.5rem; color: var(--muted); font-size: 0.95rem; }
+
+@media (max-width: 960px) {
+  .visit-showcase__head, .visit-featured, .visit-support-cta, .impact-visits { grid-template-columns: 1fr; }
+  .visit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .visit-support-cta__actions { justify-content: flex-start; }
+}
+@media (max-width: 680px) {
+  .visit-filters, .visit-grid, .impact-visits__stats { grid-template-columns: 1fr; }
+  .visit-featured__media { min-height: 220px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .visit-featured, .visit-card, .visit-support-cta a, .visit-support-cta button { transition: none; }
+}
+
+/* Visit gallery */
+.visit-gallery { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.visit-gallery__head h3 { margin: 0.2rem 0 0.5rem; font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--green-deep); }
+.visit-gallery__head p { margin: 0; color: var(--muted); }
+.visit-gallery__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+.visit-gallery__item { margin: 0; border: 1px solid var(--line); background: #fff; }
+.visit-gallery__item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.visit-gallery__item figcaption { padding: 0.75rem 1rem; font-size: 0.9rem; color: var(--muted); }
+@media (max-width: 960px) { .visit-gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .visit-gallery__grid { grid-template-columns: 1fr; } }

@@ -5,6 +5,7 @@ import Contact from './pages/Contact'
 import FieldNoteDetail from './pages/FieldNoteDetail'
 import FieldNotes from './pages/FieldNotes'
 import Home from './pages/Home'
+import HomeVisitDetail from './pages/HomeVisitDetail'
 import NotFound from './pages/NotFound'
 import StandardPage from './pages/StandardPage'
 import Transparency from './pages/Transparency'
@@ -55,6 +56,7 @@ export default function App() {
         <Route path="/our-impact" element={<StandardPage slug="our-impact" fallbackTitle="Our Impact | 254 Active Love" />} />
         <Route path="/field-notes" element={<FieldNotes />} />
         <Route path="/field-notes/:slug" element={<FieldNoteDetail />} />
+        <Route path="/homes-we-visit/:slug" element={<HomeVisitDetail />} />
         <Route path="/get-involved" element={<StandardPage slug="get-involved" fallbackTitle="Get Involved | 254 Active Love" />} />
         <Route path="/support-us" element={<StandardPage slug="support-us" fallbackTitle="Support Us | 254 Active Love" />} />
         <Route path="/privacy" element={<StandardPage slug="privacy" fallbackTitle="Privacy & Safeguarding | 254 Active Love" />} />

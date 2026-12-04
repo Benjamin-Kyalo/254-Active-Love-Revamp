@@ -6,6 +6,7 @@ from site_api.models import (
     Contribution,
     Enquiry,
     FieldNote,
+    HomeVisit,
     NewsletterSubscriber,
     Page,
     PageSection,
@@ -131,6 +132,12 @@ class ReportSummarySerializer(serializers.ModelSerializer):
         fields = ("id", "title", "slug", "file_url", "published_at")
 
 
+class HomeVisitSummarySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = HomeVisit
+        fields = ("id", "home_name", "slug", "area", "visited_on")
+
+
 class FieldNoteSummarySerializer(serializers.ModelSerializer):
     class Meta:
         model = FieldNote
@@ -197,6 +204,7 @@ class ReportSerializer(serializers.ModelSerializer):
 
 
 class FieldNoteSerializer(serializers.ModelSerializer):
+    home_visit = HomeVisitSummarySerializer(read_only=True)
     activities = ActivitySummarySerializer(many=True, read_only=True)
     contributions = ContributionSummarySerializer(many=True, read_only=True)
     reports = ReportSummarySerializer(many=True, read_only=True)
@@ -213,11 +221,44 @@ class FieldNoteSerializer(serializers.ModelSerializer):
             "published_at",
             "image_url",
             "image_alt",
+            "home_visit",
             "activities",
             "contributions",
             "reports",
             "updated_at",
         )
+
+
+class HomeVisitSerializer(serializers.ModelSerializer):
+    field_notes = serializers.SerializerMethodField()
+
+    class Meta:
+        model = HomeVisit
+        fields = (
+            "id",
+            "home_name",
+            "slug",
+            "area",
+            "visited_on",
+            "summary",
+            "quote",
+            "quote_attribution",
+            "story",
+            "support_focus",
+            "support_theme",
+            "image_url",
+            "image_alt",
+            "is_featured",
+            "order",
+            "field_notes",
+            "updated_at",
+        )
+
+    def get_field_notes(self, obj):
+        notes = obj.field_notes.public().only(
+            "id", "title", "slug", "summary", "category", "published_at"
+        )
+        return FieldNoteSummarySerializer(notes, many=True).data
 
 
 class SupportRequestSerializer(serializers.ModelSerializer):

@@ -597,7 +597,8 @@
       "updated_at": "2026-01-01T00:00:00Z",
       "activities": [],
       "contributions": [],
-      "reports": []
+      "reports": [],
+      "home_visit": null
     }
   },
   {
@@ -618,7 +619,8 @@
       "updated_at": "2026-01-01T00:00:00Z",
       "activities": [],
       "contributions": [],
-      "reports": []
+      "reports": [],
+      "home_visit": null
     }
   },
   {
@@ -639,7 +641,8 @@
       "updated_at": "2026-01-01T00:00:00Z",
       "activities": [],
       "contributions": [],
-      "reports": []
+      "reports": [],
+      "home_visit": null
     }
   },
   {
@@ -660,7 +663,8 @@
       "updated_at": "2026-01-01T00:00:00Z",
       "activities": [],
       "contributions": [],
-      "reports": []
+      "reports": [],
+      "home_visit": null
     }
   },
   {
@@ -1375,6 +1379,228 @@
       "label": "Website URL",
       "value": "https://254activelove.co.ke",
       "kind": "text"
+    }
+  },
+  {
+    "model": "site_api.homevisit",
+    "pk": 1,
+    "fields": {
+      "home_name": "Dream Children's Home",
+      "slug": "dream-childrens-home-ngong",
+      "area": "Ngong",
+      "visited_on": null,
+      "summary": "",
+      "story": "",
+      "support_focus": "Music, dancing and a shared meal with the children.",
+      "image_url": "",
+      "image_alt": "",
+      "is_featured": true,
+      "consent_confirmed": false,
+      "order": 1,
+      "status": "draft",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z",
+      "quote": "The love and care shown to the children at Dream Children?s Home was unforgettable. The team brought so much joy through music, dancing, and shared meals. This is what community looks like.",
+      "quote_attribution": "Team Member, Dream Children?s Home Visit, 2026",
+      "support_theme": "music"
+    }
+  },
+  {
+    "model": "site_api.homevisit",
+    "pk": 2,
+    "fields": {
+      "home_name": "Wings of A Dove Children's Home",
+      "slug": "wings-of-a-dove-ruai",
+      "area": "Ruai",
+      "visited_on": null,
+      "summary": "",
+      "story": "",
+      "support_focus": "",
+      "image_url": "",
+      "image_alt": "",
+      "is_featured": false,
+      "consent_confirmed": false,
+      "order": 2,
+      "status": "draft",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z",
+      "quote": "",
+      "quote_attribution": "",
+      "support_theme": ""
+    }
+  },
+  {
+    "model": "site_api.homevisit",
+    "pk": 3,
+    "fields": {
+      "home_name": "Havilla Children's Home",
+      "slug": "havilla-mwiki",
+      "area": "Mwiki",
+      "visited_on": null,
+      "summary": "",
+      "story": "",
+      "support_focus": "",
+      "image_url": "",
+      "image_alt": "",
+      "is_featured": false,
+      "consent_confirmed": false,
+      "order": 3,
+      "status": "draft",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z",
+      "quote": "",
+      "quote_attribution": "",
+      "support_theme": ""
+    }
+  },
+  {
+    "model": "site_api.homevisit",
+    "pk": 4,
+    "fields": {
+      "home_name": "Emmanuel Children's Home",
+      "slug": "emmanuel-kamulu",
+      "area": "Kamulu",
+      "visited_on": null,
+      "summary": "",
+      "story": "",
+      "support_focus": "",
+      "image_url": "",
+      "image_alt": "",
+      "is_featured": false,
+      "consent_confirmed": false,
+      "order": 4,
+      "status": "draft",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z",
+      "quote": "",
+      "quote_attribution": "",
+      "support_theme": ""
+    }
+  },
+  {
+    "model": "site_api.homevisit",
+    "pk": 5,
+    "fields": {
+      "home_name": "Motherly Children's Home",
+      "slug": "motherly-ruai",
+      "area": "Ruai",
+      "visited_on": null,
+      "summary": "",
+      "story": "",
+      "support_focus": "",
+      "image_url": "",
+      "image_alt": "",
+      "is_featured": false,
+      "consent_confirmed": false,
+      "order": 5,
+      "status": "draft",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z",
+      "quote": "",
+      "quote_attribution": "",
+      "support_theme": ""
+    }
+  },
+  {
+    "model": "site_api.homevisit",
+    "pk": 6,
+    "fields": {
+      "home_name": "Shade Children's Home",
+      "slug": "shade-riruta",
+      "area": "Riruta",
+      "visited_on": null,
+      "summary": "",
+      "story": "",
+      "support_focus": "",
+      "image_url": "",
+      "image_alt": "",
+      "is_featured": false,
+      "consent_confirmed": false,
+      "order": 6,
+      "status": "draft",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z",
+      "quote": "",
+      "quote_attribution": "",
+      "support_theme": ""
+    }
+  },
+  {
+    "model": "site_api.homevisit",
+    "pk": 7,
+    "fields": {
+      "home_name": "Bethsaida Children's Home",
+      "slug": "bethsaida-githurai",
+      "area": "Githurai",
+      "visited_on": null,
+      "summary": "",
+      "story": "",
+      "support_focus": "",
+      "image_url": "",
+      "image_alt": "",
+      "is_featured": false,
+      "consent_confirmed": false,
+      "order": 7,
+      "status": "draft",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z",
+      "quote": "",
+      "quote_attribution": "",
+      "support_theme": ""
+    }
+  },
+  {
+    "model": "site_api.homevisit",
+    "pk": 8,
+    "fields": {
+      "home_name": "Furaha Children's Home",
+      "slug": "furaha-kitengela",
+      "area": "Kitengela",
+      "visited_on": null,
+      "summary": "",
+      "story": "",
+      "support_focus": "",
+      "image_url": "",
+      "image_alt": "",
+      "is_featured": false,
+      "consent_confirmed": false,
+      "order": 8,
+      "status": "draft",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z",
+      "quote": "",
+      "quote_attribution": "",
+      "support_theme": ""
+    }
+  },
+  {
+    "model": "site_api.fieldnote",
+    "pk": 105,
+    "fields": {
+      "title": "A visit to Dream Children's Home",
+      "slug": "visit-dream-childrens-home",
+      "summary": "A team member's reflection on a visit to Dream Children's Home in Ngong.",
+      "body": "<p>?The love and care shown to the children at Dream Children?s Home was unforgettable. The team brought so much joy through music, dancing, and shared meals. This is what community looks like.?</p><p>? Team Member, Dream Children?s Home Visit, 2026.</p>",
+      "category": "Homes visited",
+      "published_at": null,
+      "image_url": "",
+      "image_alt": "",
+      "home_visit": 1,
+      "status": "draft",
+      "safeguarding_approved": false,
+      "created_at": "2026-01-01T00:00:00Z",
+      "updated_at": "2026-01-01T00:00:00Z",
+      "activities": [],
+      "contributions": [],
+      "reports": []
     }
   }
 ]

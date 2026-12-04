@@ -163,6 +163,7 @@ class FieldNoteListAPIView(generics.ListAPIView):
         category = params.get("category", "").strip()
         year = params.get("year", "").strip()
         activity = params.get("activity", "").strip()
+        visit = params.get("visit", "").strip().lower()
         if search:
             queryset = queryset.filter(
                 Q(title__icontains=search) | Q(summary__icontains=search) | Q(body__icontains=search)
@@ -173,6 +174,8 @@ class FieldNoteListAPIView(generics.ListAPIView):
             queryset = queryset.filter(published_at__year=int(year))
         if activity.isdigit():
             queryset = queryset.filter(activities__id=int(activity)).distinct()
+        if visit in {"home", "home visit", "home visits", "homes visited"}:
+            queryset = queryset.filter(home_visit__isnull=False)
         return queryset
 
 
@@ -180,6 +183,38 @@ class FieldNoteDetailAPIView(generics.RetrieveAPIView):
     serializer_class = serializers.FieldNoteSerializer
     lookup_field = "slug"
     queryset = models.FieldNote.objects.public().prefetch_related("activities", "contributions", "reports")
+
+
+class HomeVisitListAPIView(generics.ListAPIView):
+    serializer_class = serializers.HomeVisitSerializer
+
+    def get_queryset(self):
+        queryset = models.HomeVisit.objects.public().prefetch_related("field_notes")
+        params = self.request.query_params
+        search = params.get("search", "").strip()
+        area = params.get("area", "").strip()
+        year = params.get("year", "").strip()
+        theme = params.get("theme", "").strip()
+        if search:
+            queryset = queryset.filter(
+                Q(home_name__icontains=search)
+                | Q(area__icontains=search)
+                | Q(summary__icontains=search)
+                | Q(support_focus__icontains=search)
+            )
+        if area:
+            queryset = queryset.filter(area__iexact=area)
+        if year.isdigit():
+            queryset = queryset.filter(visited_on__year=int(year))
+        if theme:
+            queryset = queryset.filter(support_theme__iexact=theme)
+        return queryset
+
+
+class HomeVisitDetailAPIView(generics.RetrieveAPIView):
+    serializer_class = serializers.HomeVisitSerializer
+    lookup_field = "slug"
+    queryset = models.HomeVisit.objects.public().prefetch_related("field_notes")
 
 
 class ActivityListAPIView(generics.ListAPIView):
@@ -311,6 +346,7 @@ def sitemap(request):
     ]
     paths += [f"/{page.slug}/" for page in models.Page.objects.public().exclude(slug__in=[p.strip("/") for p in paths])]
     paths += [f"/field-notes/{slug}/" for slug in models.FieldNote.objects.public().values_list("slug", flat=True)]
+    paths += [f"/homes-we-visit/{slug}/" for slug in models.HomeVisit.objects.public().values_list("slug", flat=True)]
     entries = []
     for path in dict.fromkeys(paths):
         lastmod = timezone.now().date().isoformat()

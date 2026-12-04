@@ -49,6 +49,7 @@ RESOURCE_LABELS = {
     "ui-strings": "UI Strings",
     "team-members": "Team Members",
     "volunteer-opportunities": "Volunteer Opportunities",
+    "home-visits": "Home Visits",
     "enquiries": "Enquiries",
 }
 
@@ -60,6 +61,7 @@ RESOURCE_SINGULAR_LABELS = {
     "settings": "Site Setting",
     "team-members": "Team Member",
     "volunteer-opportunities": "Volunteer Opportunity",
+    "home-visits": "Home Visit",
 }
 
 # Curated navigation order keeps the everyday content at the top of each
@@ -67,7 +69,8 @@ RESOURCE_SINGULAR_LABELS = {
 RESOURCE_ORDER = {
     "pages": 10,
     "activities": 20,
-    "field-notes": 30,
+    "home-visits": 30,
+    "field-notes": 35,
     "media-assets": 40,
     "team-members": 50,
     "support-requests": 60,
@@ -133,6 +136,11 @@ SEARCH_CANDIDATES = (
     "organisation",
     "category",
     "content_type",
+    "home_name",
+    "area",
+    "support_focus",
+    "support_theme",
+    "quote_attribution",
 )
 
 FILTER_CANDIDATES = (
@@ -147,9 +155,17 @@ FILTER_CANDIDATES = (
     "contribution_type",
     "show_wordmark",
     "contains_children_faces",
+    "consent_confirmed",
+    "is_featured",
+    "support_theme",
+    "area",
+    "home_visit",
 )
 
-YEAR_FIELDS = ("published_at", "activity_date", "received_at", "needed_by", "closes_at", "created_at")
+YEAR_FIELDS = (
+    "published_at", "activity_date", "visited_on", "received_at", "needed_by",
+    "closes_at", "created_at",
+)
 
 LIST_FIELDS = {
     "pages": ("id", "title", "slug", "status", "safeguarding_approved", "updated_at"),
@@ -160,6 +176,7 @@ LIST_FIELDS = {
     "brand": ("id", "name", "is_active", "show_wordmark", "updated_at"),
     "media-assets": ("id", "title", "content_type", "status", "safeguarding_approved", "created_at"),
     "activities": ("id", "title", "activity_date", "category", "status", "safeguarding_approved"),
+    "home-visits": ("id", "home_name", "area", "visited_on", "status", "safeguarding_approved", "consent_confirmed"),
     "contributions": ("id", "title", "contributor_name", "received_at", "status"),
     "reports": ("id", "title", "published_at", "status", "safeguarding_approved"),
     "field-notes": ("id", "title", "category", "published_at", "status", "safeguarding_approved"),
@@ -231,6 +248,7 @@ RESOURCES = {
         make_resource("brand", site_models.BrandAsset, "site", ACTIVATION_ACTIONS),
         make_resource("media-assets", site_models.MediaAsset, "content", CONTENT_ACTIONS),
         make_resource("activities", site_models.Activity, "content", CONTENT_ACTIONS),
+        make_resource("home-visits", site_models.HomeVisit, "content", CONTENT_ACTIONS),
         make_resource("contributions", site_models.Contribution, "content", CONTENT_ACTIONS),
         make_resource("reports", site_models.Report, "content", CONTENT_ACTIONS),
         make_resource("field-notes", site_models.FieldNote, "content", CONTENT_ACTIONS),
@@ -417,16 +435,18 @@ STUDIO_ROLE_NAMES = (
 STUDIO_READ_METHODS = {"GET", "HEAD", "OPTIONS"}
 STUDIO_WRITE_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
 CONTENT_RESOURCES = {
-    "pages", "page-sections", "media-assets", "activities", "field-notes",
-    "support-requests", "volunteer-opportunities", "team-members", "ui-strings",
+    "pages", "page-sections", "media-assets", "activities", "home-visits",
+    "field-notes", "support-requests", "volunteer-opportunities", "team-members",
+    "ui-strings",
 }
 SAFEGUARDING_RESOURCES = {
-    "pages", "media-assets", "activities", "field-notes", "reports",
+    "pages", "media-assets", "activities", "home-visits", "field-notes", "reports",
     "support-requests", "volunteer-opportunities", "team-members",
 }
 PUBLIC_IMAGE_REFERENCE_FIELDS = {
     "pages": ("hero_image_url",),
     "activities": ("image_url",),
+    "home-visits": ("image_url",),
     "field-notes": ("image_url",),
     "support-requests": ("image_url",),
     "team-members": ("photo",),
@@ -503,7 +523,8 @@ ROLE_RESOURCE_METHODS = {
     "Read-only Viewer": {
         key: STUDIO_READ_METHODS for key in (
             "pages", "page-sections", "themes", "brand", "media-assets", "activities",
-            "reports", "field-notes", "volunteer-opportunities", "team-members",
+            "home-visits", "reports", "field-notes", "volunteer-opportunities",
+            "team-members",
         )
     },
 }
@@ -754,6 +775,10 @@ def describe_field(model, name):
     field = model._meta.get_field(name)
     auto_timestamp = bool(getattr(field, "auto_now", False) or getattr(field, "auto_now_add", False))
     related_model = getattr(field, "related_model", None)
+    resource_key = RESOURCE_KEYS_BY_MODEL.get(model)
+    widget = "color" if is_hex_colour(field) else None
+    if resource_key and name in PUBLIC_IMAGE_REFERENCE_FIELDS.get(resource_key, ()):
+        widget = "media"
     description = {
         "name": name,
         "label": str(field.verbose_name).replace("_", " ").title(),
@@ -774,7 +799,7 @@ def describe_field(model, name):
         ),
         "choices": field_choices(field),
         "relatedResource": RESOURCE_KEYS_BY_MODEL.get(related_model) if related_model else None,
-        "widget": "color" if is_hex_colour(field) else None,
+        "widget": widget,
         "help_text": str(field.help_text or ""),
     }
     default = json_field_default(field)
@@ -859,6 +884,7 @@ class DashboardView(StaffStudioAPIView):
         review_sources = (
             (note_model, "field-notes"),
             (activity_model, "activities"),
+            (site_models.HomeVisit, "home-visits"),
             (media_model, "media-assets"),
         )
         visible_review_sources = [
@@ -1072,10 +1098,11 @@ class BulkActionView(StaffStudioAPIView):
         if action == "publish" and any(
             (hasattr(obj, "safeguarding_approved") and not obj.safeguarding_approved)
             or (getattr(obj, "contains_children_faces", False))
+            or (key == "home-visits" and not getattr(obj, "consent_confirmed", False))
             for obj in targets
         ):
             return Response(
-                {"detail": "One or more records still require safeguarding approval before publication."},
+                {"detail": "One or more records still require safeguarding approval and consent before publication."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
         if key == "media-assets" and action == "approve_safeguarding" and any(
@@ -1728,6 +1755,10 @@ def build_viewset(resource):
                 if not hasattr(candidate, "safeguarding_approved") or not candidate.safeguarding_approved:
                     raise exceptions.ValidationError({
                         "status": ["This record must receive safeguarding approval in a separate review step before publication."]
+                    })
+                if resource.key == "home-visits" and not candidate.consent_confirmed:
+                    raise exceptions.ValidationError({
+                        "status": ["Confirm that the home has agreed to this visit being shared before publication."]
                     })
                 if request_fields != {"status"}:
                     raise exceptions.ValidationError({

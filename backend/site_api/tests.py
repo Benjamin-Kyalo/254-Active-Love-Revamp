@@ -192,13 +192,78 @@ class SitemapTests(TestCase):
             status="published",
             safeguarding_approved=True,
         )
+        from .models import HomeVisit
+        HomeVisit.objects.create(
+            home_name="Test Home",
+            slug="test-home",
+            area="Nairobi",
+            status="published",
+            safeguarding_approved=True,
+            consent_confirmed=True,
+        )
         sitemap = self.client.get("/sitemap.xml")
         self.assertEqual(sitemap.status_code, 200)
         self.assertIn(b"<urlset", sitemap.content)
         self.assertIn(b"/field-notes/sitemap-note/", sitemap.content)
+        self.assertIn(b"/homes-we-visit/test-home/", sitemap.content)
         robots = self.client.get("/robots.txt")
         self.assertEqual(robots.status_code, 200)
         self.assertIn(b"Sitemap:", robots.content)
+
+
+class HomeVisitApiTests(APITestCase):
+    def setUp(self):
+        from .models import HomeVisit
+        self.public = HomeVisit.objects.create(
+            home_name="Dream Home",
+            slug="dream-home",
+            area="Ngong",
+            visited_on=date(2026, 1, 10),
+            summary="A visit summary.",
+            support_theme="music",
+            status="published",
+            safeguarding_approved=True,
+            consent_confirmed=True,
+        )
+        HomeVisit.objects.create(
+            home_name="Draft Home",
+            slug="draft-home",
+            area="Ruai",
+            status="draft",
+            safeguarding_approved=True,
+            consent_confirmed=True,
+        )
+        HomeVisit.objects.create(
+            home_name="No Consent Home",
+            slug="no-consent-home",
+            area="Mwiki",
+            status="published",
+            safeguarding_approved=True,
+            consent_confirmed=False,
+        )
+
+    def test_public_home_visits_require_publication_safeguarding_and_consent(self):
+        response = self.client.get("/api/home-visits/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(response.data), 1)
+        self.assertEqual(response.data[0]["slug"], "dream-home")
+        self.assertNotIn("consent_confirmed", response.data[0])
+
+    def test_home_visit_filters(self):
+        response = self.client.get("/api/home-visits/", {"area": "Ngong"})
+        self.assertEqual(len(response.data), 1)
+        response = self.client.get("/api/home-visits/", {"theme": "music"})
+        self.assertEqual(len(response.data), 1)
+        response = self.client.get("/api/home-visits/", {"year": "2026"})
+        self.assertEqual(len(response.data), 1)
+        response = self.client.get("/api/home-visits/", {"area": "Ruai"})
+        self.assertEqual(len(response.data), 0)
+
+    def test_home_visit_detail_is_public_only_when_cleared(self):
+        ok = self.client.get("/api/home-visits/dream-home/")
+        self.assertEqual(ok.status_code, status.HTTP_200_OK)
+        missing = self.client.get("/api/home-visits/no-consent-home/")
+        self.assertEqual(missing.status_code, status.HTTP_404_NOT_FOUND)
 
 
 class StudioApiTests(APITestCase):
@@ -390,7 +455,7 @@ class StudioApiTests(APITestCase):
             set(resources),
             {
                 "pages", "page-sections", "settings", "ui-strings", "themes", "brand", "media-assets",
-                "activities", "contributions", "reports", "field-notes", "support-requests",
+                "activities", "home-visits", "contributions", "reports", "field-notes", "support-requests",
                 "volunteer-opportunities", "team-members", "enquiries", "newsletter-subscribers",
                 "volunteer-interests", "support-offers",
             },

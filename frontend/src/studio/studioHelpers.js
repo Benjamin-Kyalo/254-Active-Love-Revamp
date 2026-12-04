@@ -240,6 +240,7 @@ const resourceIcons = {
   brand: 'heart',
   'media-assets': 'grid',
   activities: 'calendar',
+  'home-visits': 'home',
   contributions: 'heart',
   reports: 'document',
   'field-notes': 'notes',

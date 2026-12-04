@@ -1,3 +1,6 @@
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { getJSON } from '../api'
 import Icon from '../components/Icon'
 import { humanLabel, studioFieldIcon, toInputValue } from './studioHelpers'
 
@@ -9,6 +12,40 @@ const INPUT_TYPES = {
   number: 'number',
   date: 'date',
   datetime: 'datetime-local',
+}
+
+function approvedImageSrc(item) {
+  if (!item) return ''
+  if (!String(item.content_type || '').startsWith('image/')) return ''
+  if (String(item.status || '').toLowerCase() !== 'published') return ''
+  if (!item.safeguarding_approved) return ''
+  return item.file_url || ''
+}
+
+function useApprovedMedia(open) {
+  const [items, setItems] = useState([])
+  const [state, setState] = useState('idle')
+
+  useEffect(() => {
+    if (!open || state !== 'idle') return undefined
+    let active = true
+    setState('loading')
+    getJSON('studio/media-assets/')
+      .then((data) => {
+        if (!active) return
+        const list = Array.isArray(data) ? data : data?.results ?? []
+        setItems(list.filter((item) => approvedImageSrc(item)))
+        setState('ready')
+      })
+      .catch(() => {
+        if (!active) return
+        setItems([])
+        setState('error')
+      })
+    return () => { active = false }
+  }, [open, state])
+
+  return { items, state }
 }
 
 export default function StudioField({
@@ -38,6 +75,8 @@ export default function StudioField({
   }
   if (field?.autoComplete) common.autoComplete = field.autoComplete
   const errorText = Array.isArray(error) ? error[0] : error
+  const [mediaOpen, setMediaOpen] = useState(false)
+  const { items: mediaItems, state: mediaState } = useApprovedMedia(mediaOpen)
 
   let control
 
@@ -111,6 +150,73 @@ export default function StudioField({
           value={value ?? ''}
           onChange={(event) => onChange(name, event.target.value)}
         />
+      </div>
+    )
+  } else if (field?.widget === 'media') {
+    control = (
+      <div className="studio-field__media">
+        <div className="studio-field__media-row">
+          <input
+            {...common}
+            type="url"
+            placeholder="/media/… or https://…"
+            value={value ?? ''}
+            onChange={(event) => onChange(name, event.target.value)}
+          />
+          <button
+            className="studio-btn studio-btn--secondary studio-btn--sm"
+            type="button"
+            onClick={() => setMediaOpen((open) => !open)}
+            disabled={disabled}
+            aria-expanded={mediaOpen}
+          >
+            <Icon name="image" /> {mediaOpen ? 'Hide library' : 'Choose image'}
+          </button>
+        </div>
+        {mediaOpen && (
+          <div className="studio-media-picker">
+            {mediaState === 'loading' && <p>Loading published images…</p>}
+            {mediaState === 'error' && (
+              <p>
+                The media library could not be loaded.{' '}
+                <Link to="/studio/resources/media-assets">Open the media library</Link>.
+              </p>
+            )}
+            {mediaState === 'ready' && mediaItems.length === 0 && (
+              <p>
+                No approved images yet. <Link to="/studio/upload">Upload an image</Link>, then
+                approve and publish it before attaching it here.
+              </p>
+            )}
+            {mediaItems.length > 0 && (
+              <ul className="studio-media-picker__grid">
+                {mediaItems.map((item) => {
+                  const src = approvedImageSrc(item)
+                  return (
+                    <li key={item.id}>
+                      <button
+                        className={`studio-media-picker__item${value === src ? ' is-selected' : ''}`}
+                        type="button"
+                        onClick={() => {
+                          onChange(name, src)
+                          setMediaOpen(false)
+                        }}
+                      >
+                        <img src={src} alt="" loading="lazy" />
+                        <span>{item.title || item.alt_text || 'Image'}</span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            )}
+            <p className="studio-media-picker__hint">
+              <Link to="/studio/upload">Upload a new image</Link>
+              {' · '}
+              <Link to="/studio/resources/media-assets">Manage media</Link>
+            </p>
+          </div>
+        )}
       </div>
     )
   } else {

@@ -3,14 +3,20 @@ import { getJSON, queryString } from '../api'
 import FilterBar from '../components/FilterBar'
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState'
 import Icon from '../components/Icon'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { formatDate } from '../components/Records'
 import { useDocumentMeta } from '../meta'
 
 export default function FieldNotes() {
+  const [searchParams] = useSearchParams()
   const [allNotes, setAllNotes] = useState([])
   const [notes, setNotes] = useState([])
-  const [filters, setFilters] = useState({ search: '', category: '', year: '' })
+  const [filters, setFilters] = useState({
+    search: '',
+    category: '',
+    year: '',
+    visit: searchParams.get('visit') || '',
+  })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
@@ -32,7 +38,7 @@ export default function FieldNotes() {
         .finally(() => { if (active) setLoading(false) })
     }, 200)
     return () => { active = false; window.clearTimeout(timeout) }
-  }, [filters.search, filters.category, filters.year])
+  }, [filters.search, filters.category, filters.year, filters.visit])
 
   const categories = [...new Set(allNotes.map((note) => note.category).filter(Boolean))].sort()
   const years = [...new Set(allNotes.map((note) => String(note.published_at || '').slice(0, 4)).filter((year) => year && year !== 'null'))].sort().reverse()
@@ -54,6 +60,7 @@ export default function FieldNotes() {
             onSearch={(search) => setFilters((current) => ({ ...current, search }))}
             selects={[
               { label: 'Category', name: 'category', value: filters.category, options: categories, onChange: (category) => setFilters((current) => ({ ...current, category })) },
+              { label: 'Visit', name: 'visit', value: filters.visit, options: ['Homes visited'], onChange: (visit) => setFilters((current) => ({ ...current, visit })) },
               { label: 'Year', name: 'year', value: filters.year, options: years, onChange: (year) => setFilters((current) => ({ ...current, year })) },
             ]}
             placeholder="Search Field Notes…"

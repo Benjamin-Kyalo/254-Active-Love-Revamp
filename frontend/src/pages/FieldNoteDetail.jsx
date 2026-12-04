@@ -65,6 +65,13 @@ export default function FieldNoteDetail() {
       </header>
       <section className="content-section">
         <div className="container container--narrow">
+          {note.home_visit && (
+            <p className="visit-linked-home">
+              <Icon name="home" /> Visit to{' '}
+              <Link to={`/homes-we-visit/${note.home_visit.slug}`}>{note.home_visit.home_name}</Link>
+              {note.home_visit.area ? `, ${note.home_visit.area}` : ''}
+            </p>
+          )}
           {note.body && <div className="prose" dangerouslySetInnerHTML={{ __html: note.body }} />}
           <RelatedList
             title="Linked activities"
