@@ -58,7 +58,7 @@ export function choiceLabel(choices, value) {
 
 export function objectLabel(value) {
   if (!value || typeof value !== 'object') return ''
-  return String(value.title ?? value.name ?? value.label ?? value.username ?? value.email ?? value.slug ?? value.id ?? '')
+  return String(value.title ?? value.name ?? value.home_name ?? value.label ?? value.username ?? value.email ?? value.slug ?? value.id ?? '')
 }
 
 export function displayValue(value, field) {
@@ -77,19 +77,38 @@ export function displayValue(value, field) {
 export function recordTitle(record) {
   if (record === null || record === undefined) return 'Untitled record'
   if (typeof record !== 'object') return String(record)
-  const title = record.title ?? record.name ?? record.label ?? record.subject ?? record.username ?? record.email ?? record.heading ?? record.slug
+  const title = record.title ?? record.name ?? record.home_name ?? record.label ?? record.subject ?? record.username ?? record.email ?? record.heading ?? record.slug
   if (title !== null && title !== undefined && String(title).trim() !== '') return String(title)
   if (record.id !== null && record.id !== undefined) return `Record #${record.id}`
   return 'Untitled record'
 }
 
 export function chipTone(value) {
-  const text = String(value ?? '').toLowerCase()
+  const text = String(value ?? '').trim().toLowerCase().replace(/[_-]+/g, ' ')
   if (!text) return 'neutral'
-  if (/spam|reject|error|fail|block|flag/.test(text)) return 'danger'
-  if (/true|yes|published|publish|approved|approve|active|complete|resolved|confirmed|verified/.test(text)) return 'positive'
-  if (/draft|pending|review|safeguard|false|no|inactive|new|open|unapproved/.test(text)) return 'warning'
+  if (/spam|rejected|error|failed|blocked|flagged/.test(text)) return 'danger'
+  if (/archived/.test(text)) return 'archived'
+  if (/draft/.test(text)) return 'draft'
+  if (/in progress|processing|scheduled|queued/.test(text)) return 'progress'
+  if (/pending|review|awaiting|unapproved|not approved|new|open/.test(text)) return 'pending'
+  if (/unpublished|inactive|disabled|hidden/.test(text)) return 'muted'
+  if (/published|approved|active|complete|resolved|confirmed|verified|true|yes|live/.test(text)) return 'positive'
+  if (/false|no/.test(text)) return 'muted'
   return 'neutral'
+}
+
+export function statusIcon(value) {
+  const tone = chipTone(value)
+  return {
+    positive: 'check',
+    draft: 'edit',
+    pending: 'clock',
+    progress: 'refresh',
+    archived: 'grid',
+    muted: 'lock',
+    danger: 'warning',
+    neutral: 'info',
+  }[tone] ?? 'info'
 }
 
 export function toneClass(tone) {
@@ -220,7 +239,7 @@ export function previewStatus(record) {
     ? 'Draft'
     : humanLabel(record.status)
   const approved = record?.safeguarding_approved === true
-  return { status, approved, tone: approved && String(record?.status).toLowerCase() === 'published' ? 'positive' : 'warning' }
+  return { status, approved, tone: approved ? chipTone(record?.status ?? 'draft') : 'warning' }
 }
 
 export function previewMeta(record, fields = []) {
@@ -272,6 +291,7 @@ const actionIcons = {
   draft: 'edit',
   archive: 'grid',
   approve_safeguarding: 'shield',
+  override: 'shield',
   activate: 'check',
   deactivate: 'close',
   in_progress: 'clock',

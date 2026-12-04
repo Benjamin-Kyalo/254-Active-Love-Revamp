@@ -3,6 +3,8 @@ import { Link, useNavigate, useOutletContext, useParams } from 'react-router-dom
 import { getJSON, patchForm, patchJSON, postForm, postJSON } from '../api'
 import Icon from '../components/Icon'
 import StudioField from './StudioField'
+import StudioChip from './StudioChip'
+import StudioOverride from './StudioOverride'
 import StudioPreview from './StudioPreview'
 import { StudioEmpty, StudioError, StudioLoading, StudioPageHeader } from './StudioState'
 import {
@@ -13,6 +15,7 @@ import {
   normaliseChoices,
   normaliseList,
   objectLabel,
+  previewStatus,
   recordPath,
   recordTitle,
   resourcePath,
@@ -54,6 +57,63 @@ function fieldErrors(error) {
   return errors
 }
 
+const FORM_GROUP_RULES = [
+  { key: 'content', label: 'Story and copy', icon: 'notes', pattern: /(title|name|heading|subtitle|summary|excerpt|story|body|content|quote|attribution|description|bio|message|text)/ },
+  { key: 'visit', label: 'Visit details', icon: 'calendar', pattern: /(area|location|date|year|theme|focus|order|position|role|category|tag|type|slug)/ },
+  { key: 'media', label: 'Photos and files', icon: 'image', pattern: /(image|photo|logo|avatar|thumbnail|hero|banner|file|media|video|caption|alt_text)/ },
+  { key: 'publishing', label: 'Publication and checks', icon: 'shield', pattern: /(status|publish|safeguard|consent|active|featured)/ },
+]
+const FORM_GROUP_FALLBACK = { key: 'more', label: 'More details', icon: 'list', pattern: /$^/ }
+const FORM_GROUP_ORDER = [...FORM_GROUP_RULES, FORM_GROUP_FALLBACK].map((group) => group.key)
+
+function formGroupForField(field) {
+  const name = String(field?.name || '').toLowerCase()
+  return FORM_GROUP_RULES.find((group) => group.pattern.test(name)) ?? FORM_GROUP_FALLBACK
+}
+
+function groupFormFields(fields) {
+  const groups = new Map()
+  fields.forEach((field) => {
+    const rule = formGroupForField(field)
+    if (!groups.has(rule.key)) groups.set(rule.key, { ...rule, fields: [] })
+    groups.get(rule.key).fields.push(field)
+  })
+  return [...groups.values()].sort(
+    (first, second) => FORM_GROUP_ORDER.indexOf(first.key) - FORM_GROUP_ORDER.indexOf(second.key),
+  )
+}
+
+function FormSection({ id, group, defaultOpen, hasError, children }) {
+  const [open, setOpen] = useState(defaultOpen)
+
+  useEffect(() => {
+    if (hasError) setOpen(true)
+  }, [hasError])
+
+  return (
+    <section className={`studio-form-section${open ? ' is-open' : ''}${hasError ? ' has-error' : ''}`}>
+      <h3 className="studio-form-section__heading">
+        <button
+          className="studio-form-section__toggle"
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen((current) => !current)}
+        >
+          <span className="studio-form-section__mark" aria-hidden="true"><Icon name={group.icon} /></span>
+          <span className="studio-form-section__label">{group.label}</span>
+          <span className="studio-form-section__count">{group.fields.length}</span>
+          {hasError && <span className="studio-form-section__flag">Check fields</span>}
+          <Icon name="chevronDown" className={`studio-form-section__chevron${open ? '' : ' is-collapsed'}`} />
+        </button>
+      </h3>
+      <div className="studio-form-section__body" id={id} hidden={!open}>
+        {children}
+      </div>
+    </section>
+  )
+}
+
 export default function StudioRecordForm() {
   const { resource: resourceKey, id: recordId } = useParams()
   const { manifest, loading: manifestLoading, error: manifestError, refresh: refreshManifest } = useOutletContext()
@@ -68,6 +128,7 @@ export default function StudioRecordForm() {
   const canCreate = allowedMethods.includes('POST')
   const canEdit = allowedMethods.includes('PUT') || allowedMethods.includes('PATCH')
   const roles = manifest?.roles ?? []
+  const canOverride = Boolean(manifest?.canOverride)
   const safeguardingReviewer = roles.includes('Safeguarding Reviewer') && !roles.includes('Studio Administrator')
   const formFields = useMemo(() => {
     if (!canEdit && recordId) return []
@@ -102,6 +163,8 @@ export default function StudioRecordForm() {
   const [previewOpen, setPreviewOpen] = useState(false)
   const [visibilityBusy, setVisibilityBusy] = useState(false)
   const [visibilityNotice, setVisibilityNotice] = useState('')
+  const [overrideRequest, setOverrideRequest] = useState(null)
+  const [overrideBusy, setOverrideBusy] = useState(false)
   const canApproveSafeguarding = Array.isArray(resource?.actions)
     && resource.actions.includes('approve_safeguarding')
 
@@ -214,6 +277,10 @@ export default function StudioRecordForm() {
       }
       navigate(resourcePath(resource))
     } catch (requestError) {
+      if (requestError?.data?.override) {
+        setOverrideRequest(requestError.data.override)
+        return
+      }
       setErrors(fieldErrors(requestError))
       setFormError(requestError.message || 'We could not save this record. Please try again.')
     } finally {
@@ -232,7 +299,7 @@ export default function StudioRecordForm() {
       if (makeLive) {
         // Approval and publication stay separate audited steps, but the Studio
         // chains them so publishing a file is one clear action.
-        if (!record.safeguarding_approved) {
+        if (!record.safeguarding_approved && !(canOverride && record.contains_children_faces)) {
           if (!canApproveSafeguarding) {
             throw new Error('This file is waiting for safeguarding approval. A reviewer or administrator can approve it here first.')
           }
@@ -252,6 +319,10 @@ export default function StudioRecordForm() {
         ? 'Published. The file can now be used in page content and team profiles.'
         : 'Unpublished. The file is safely back in the Studio as a draft.')
     } catch (requestError) {
+      if (requestError?.data?.override) {
+        setOverrideRequest(requestError.data.override)
+        return
+      }
       setFormError(requestError.message || 'We could not change media publication. Please try again.')
     } finally {
       setVisibilityBusy(false)
@@ -285,9 +356,69 @@ export default function StudioRecordForm() {
         ? 'Live on the website. Their card now appears in the leadership section.'
         : 'Hidden from the website. Their record is safe in the Studio as a draft.')
     } catch (requestError) {
+      if (requestError?.data?.override) {
+        setOverrideRequest(requestError.data.override)
+        return
+      }
       setFormError(requestError.message || 'We could not change website visibility. Please try again.')
     } finally {
       setVisibilityBusy(false)
+    }
+  }
+
+  const handlePublishWithOverride = async () => {
+    if (!recordId || !record) return
+    const endpoint = `${apiPath}${encodeURIComponent(recordId)}/`
+    setVisibilityBusy(true)
+    setVisibilityNotice('')
+    setFormError('')
+    setErrors({})
+    try {
+      await patchJSON(endpoint, { status: 'published' })
+      const fresh = await getJSON(endpoint)
+      setRecord(fresh ?? {})
+      setVisibilityNotice('Published. This record is now live on the public website.')
+    } catch (requestError) {
+      if (requestError?.data?.override) {
+        setOverrideRequest(requestError.data.override)
+        return
+      }
+      setFormError(requestError.message || 'We could not publish this record. Please try again.')
+    } finally {
+      setVisibilityBusy(false)
+    }
+  }
+
+  const handleOverride = async (reason) => {
+    if (!overrideRequest || !recordId) return
+    const endpoint = `${apiPath}${encodeURIComponent(recordId)}/`
+    setOverrideBusy(true)
+    setVisibilityNotice('')
+    setFormError('')
+    try {
+      await postJSON('studio/override/', {
+        resource: overrideRequest.resource,
+        ids: overrideRequest.ids,
+        action: overrideRequest.action,
+        reason,
+      })
+      const fresh = await getJSON(endpoint)
+      setRecord(fresh ?? {})
+      setValues((current) => ({
+        ...current,
+        ...Object.fromEntries(formFields.map((field) => [field.name, valueFromRecord(field, fresh ?? {})])),
+      }))
+      setOverrideRequest(null)
+      setVisibilityNotice(
+        overrideRequest.action === 'publish'
+          ? 'Override recorded. This record is now published and the reason is saved in the activity log.'
+          : 'Override recorded. Safeguarding approval is saved and the reason is in the activity log.',
+      )
+    } catch (requestError) {
+      setFormError(requestError.message || 'We could not record this override. Please try again.')
+      setOverrideRequest(null)
+    } finally {
+      setOverrideBusy(false)
     }
   }
 
@@ -313,6 +444,7 @@ export default function StudioRecordForm() {
   )
   const showMediaVisibility = isMediaAsset && Boolean(recordId) && !safeguardingReviewer
   const mediaIsLive = Boolean(record && record.status === 'published' && record.safeguarding_approved)
+  const fieldGroups = groupFormFields(formFields)
 
   return (
     <div className="studio-page">
@@ -329,6 +461,38 @@ export default function StudioRecordForm() {
           </Link>
         }
       />
+
+      {recordId && record && fields.some((field) => field.name === 'status') && (
+        <div className={`studio-record-status studio-record-status--${previewStatus(record).tone}`}>
+          <span className="studio-record-status__dot" aria-hidden="true" />
+          <div>
+            <strong>{previewStatus(record).status}</strong>
+            <p>
+              {String(record.status || '').toLowerCase() === 'published'
+                ? record.safeguarding_approved
+                  ? 'This record is live on the public website.'
+                  : 'This record is marked published but is still waiting for safeguarding approval.'
+                : 'This record is not visible on the public website until it is published.'}
+            </p>
+          </div>
+          <StudioChip
+            label={record.safeguarding_approved ? 'Safeguarding approved' : 'Safeguarding review'}
+            tone={record.safeguarding_approved ? 'positive' : 'pending'}
+            icon="shield"
+          />
+          {canOverride && String(record.status || '').toLowerCase() !== 'published' && (
+            <button
+              className="studio-btn studio-btn--secondary studio-btn--sm studio-record-status__override"
+              type="button"
+              onClick={handlePublishWithOverride}
+              disabled={visibilityBusy}
+              title="Publishes the last saved version of this record."
+            >
+              <Icon name="shield" /> {visibilityBusy ? 'Checking…' : 'Override and publish'}
+            </button>
+          )}
+        </div>
+      )}
 
       {deniedCreate ? (
         <StudioError message="Your studio role does not allow creating records in this section." />
@@ -482,28 +646,41 @@ export default function StudioRecordForm() {
             </div>
             <div className="studio-card__body">
               {formFields.length ? (
-                <div className="studio-form-grid">
-                  {formFields.map((field) => {
-                    const choices = field.type === 'relation'
-                      ? relationOptions[field.name] ?? []
-                      : normaliseChoices(field.choices)
-                    return (
-                      <div
-                        className={`studio-form-grid__item${['textarea', 'file'].includes(field.type) ? ' studio-form-grid__item--wide' : ''}`}
-                        key={field.name}
-                      >
-                        <StudioField
-                          field={field}
-                          value={values[field.name]}
-                          onChange={handleChange}
-                          error={errors[field.name]}
-                          choices={choices}
-                          loadingOptions={relationLoading[field.name]}
-                          idPrefix={`studio-record-${resource.key}`}
-                        />
+                <div className="studio-form-sections">
+                  {fieldGroups.map((group, index) => (
+                    <FormSection
+                      key={group.key}
+                      id={`studio-form-group-${resource.key}-${group.key}`}
+                      group={group}
+                      defaultOpen={index === 0}
+                      hasError={group.fields.some((field) => Boolean(errors[field.name]))}
+                    >
+                      <div className="studio-form-grid">
+                        {group.fields.map((field) => {
+                          const choices = field.type === 'relation'
+                            ? relationOptions[field.name] ?? []
+                            : normaliseChoices(field.choices)
+                          return (
+                            <div
+                              className={`studio-form-grid__item${['textarea', 'file'].includes(field.type) ? ' studio-form-grid__item--wide' : ''}`}
+                              key={field.name}
+                            >
+                              <StudioField
+                                field={field}
+                                value={values[field.name]}
+                                onChange={handleChange}
+                                error={errors[field.name]}
+                                choices={choices}
+                                loadingOptions={relationLoading[field.name]}
+                                allowUpload={canOverride && field.widget === 'media'}
+                                idPrefix={`studio-record-${resource.key}`}
+                              />
+                            </div>
+                          )
+                        })}
                       </div>
-                    )
-                  })}
+                    </FormSection>
+                  ))}
                 </div>
               ) : (
                 <StudioEmpty title="No editable fields" message="This resource does not expose any editable fields." />
@@ -551,6 +728,14 @@ export default function StudioRecordForm() {
           onClose={() => setPreviewOpen(false)}
         />
       )}
+
+      <StudioOverride
+        request={overrideRequest}
+        resourceLabel={(resource?.singularLabel || resource?.label || 'record').toLowerCase()}
+        busy={overrideBusy}
+        onCancel={() => { if (!overrideBusy) setOverrideRequest(null) }}
+        onConfirm={handleOverride}
+      />
     </div>
   )
 }

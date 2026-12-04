@@ -11,6 +11,7 @@ urlpatterns = [
     path("studio/dashboard/", studio.DashboardView.as_view(), name="studio-dashboard"),
     path("studio/logs/", studio.LogsView.as_view(), name="studio-logs"),
     path("studio/bulk/", studio.BulkActionView.as_view(), name="studio-bulk"),
+    path("studio/override/", studio.AdminOverrideView.as_view(), name="studio-override"),
     path("studio/search/", studio.SearchView.as_view(), name="studio-search"),
     path("studio/appearance/", studio.AppearanceView.as_view(), name="studio-appearance"),
     path("studio/appearance/import/", studio.AppearanceImportView.as_view(), name="studio-appearance-import"),

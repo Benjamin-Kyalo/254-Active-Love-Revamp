@@ -72,6 +72,8 @@ Fonts load from Google Fonts via the import at the top of `frontend/src/styles.c
 - The active theme is served at `/api/themes/active/` and applied to the CSS variables on page load, so the website, studio, buttons, cards and Field Notes stay in sync.
 - The active palette is **254 Active Love** (evergreen, deep forest, maize gold and white). **Deep Forest & Gold**, **Forest & Coral** and **Forest & Mineral** are available as alternatives.
 - The studio uses one **Overview** dashboard at `/studio`; the sidebar is the single navigation. The studio header links to the website URL managed in **Site settings → Website URL**.
+- **Studio → Home visits** (`/studio/visits`) groups visit stories by area, supports search and collapsible areas, and gives administrators a single place to add, edit, publish or delete a visit and upload or replace its photo. Photo uploads create a media record, request safeguarding approval and publish the file before attaching it to the visit.
+- Sidebar sections and long record forms use collapsible groups, with open/closed state remembered for navigation. Published, draft, review, archived and rejected records keep distinct colours and status icons.
 - The Studio uses the same evergreen, gold, white and restrained coral identity. Its layouts prioritise practical record management, role-aware actions and readable data rather than decorative dashboard cards.
 - Navigation, filters, badges, states and section labels now show small inline SVG icons on the public site and in the studio, with no icon package or CDN.
 - Active theme, brand assets and the site URL are managed in the studio and applied to both the website and studio.
@@ -80,6 +82,7 @@ Fonts load from Google Fonts via the import at the top of `frontend/src/styles.c
 - The supplied organisation logo is active. It was prepared as brand marks for light and dark surfaces: `backend/media/brand/logo.png` (brand-ink text for light surfaces and the studio), `backend/media/brand/logo-footer.png` (white text for the dark footer) and `backend/media/brand/favicon.png` (rounded brand tile). The untouched uploads are kept as `logo-original-black.png` and `favicon-original-black.png`.
 - Re-run `..\.venv\Scripts\python.exe scripts\prepare_brand_assets.py` from the `backend` folder to regenerate those files.
 - The active brand is served at `/api/brand/active/` and updates the header, footer and browser icon in both the website and studio.
+- Administrators can override a blocked publication or media approval from the same record or list view. The override requires a written reason and explicit confirmation, and is recorded in the Studio activity log. Normal role restrictions remain in force for everyone else.
 
 ## Stack
 
@@ -208,7 +211,7 @@ npm test
 npm run build
 ```
 
-Automated checks cover published/safeguarded content filtering (including Team Members), active-only UI string delivery, Field Note search and filters, consent validation, honeypot spam protection, studio dashboard/manifest, studio CRUD and audit logs, per-resource search, global studio search, staff-only page preview, record previews, bulk actions, session login/logout and password change, sitemap/robots, the safe Supabase-not-configured state and frontend helpers. Studio API tests replace the former Django Admin template tests.
+Automated checks cover published/safeguarded content filtering (including Team Members and Home Visits), consent validation, active-only UI string delivery, Field Note search and filters, honeypot spam protection, studio dashboard/manifest, studio CRUD and audit logs, per-resource search, global studio search, staff-only page preview, record previews, bulk actions, administrator overrides, session login/logout and password change, sitemap/robots, the safe Supabase-not-configured state and frontend helpers. Studio API tests replace the former Django Admin template tests.
 
 ## Content and safeguarding rules
 
@@ -263,14 +266,18 @@ The supplied original ZIP contained a `.env` file. Treat any credentials in that
 
 - Public site: `/`
 - Field Notes: `/field-notes/`
+- Homes we have visited: `/how-we-help#homes-we-have-visited`
+- Visit detail page: `/homes-we-visit/<slug>/`
 - Community Hub: `/community-hub/`
 - Transparency Centre: `/transparency/`
 - Contact: `/contact/`
 - Privacy & Safeguarding: `/privacy/`
 - Studio CMS: <http://127.0.0.1:5173/studio>
+- Studio home visits: <http://127.0.0.1:5173/studio/visits>
 - Studio upload: <http://127.0.0.1:5173/studio/upload>
 - Studio audit logs: <http://127.0.0.1:5173/studio/logs>
-- Studio APIs: `/api/studio/` (session login/logout, manifest, dashboard, audit logs, CRUD, bulk actions, global search, page preview, upload and password change)
+- Studio APIs: `/api/studio/` (session login/logout, manifest, dashboard, audit logs, CRUD, bulk actions, administrator overrides, global search, page preview, upload and password change)
+- Home Visits API: `/api/home-visits/` (published, safeguarding-approved and consent-confirmed records only)
 - Team Members: `/api/team/` (published, safeguarding-approved, active records only)
 - Page preview: `/studio/preview/our-story` (staff-only; shows unpublished changes)
 - Django Admin: removed; `/admin/` returns 404

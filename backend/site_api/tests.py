@@ -21,6 +21,7 @@ def make_test_png():
 from .models import (
     Activity,
     FieldNote,
+    HomeVisit,
     MediaAsset,
     Page,
     PageSection,
@@ -976,7 +977,8 @@ class StudioApiTests(APITestCase):
         self.assertEqual(edited.data["status"], "draft")
 
         publish_without_new_review = self.client.patch(detail_url, {"status": "published"}, format="json")
-        self.assertEqual(publish_without_new_review.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(publish_without_new_review.status_code, status.HTTP_409_CONFLICT)
+        self.assertIn("override", publish_without_new_review.data)
 
     def test_page_section_changes_return_parent_page_to_unapproved_draft(self):
         page = Page.objects.create(
@@ -1082,7 +1084,10 @@ class StudioApiTests(APITestCase):
             {"safeguarding_approved": True},
             format="json",
         )
-        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertEqual(response.status_code, status.HTTP_409_CONFLICT)
+        self.assertEqual(response.data["override"]["action"], "approve_safeguarding")
+        self.assertTrue(response.data["override"]["reasonRequired"])
+        self.assertFalse(response.data["override"]["records"][0]["restrictions"] == [])
         asset.refresh_from_db()
         self.assertFalse(asset.safeguarding_approved)
 
@@ -1107,6 +1112,131 @@ class StudioApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK, response.data)
         self.assertEqual(response.data["preview_url"], signed_url)
         sign.assert_called_once_with("2026/12/review.png")
+
+    def test_administrator_override_requires_a_reason_and_is_logged(self):
+        asset = MediaAsset.objects.create(
+            title="Child protection review",
+            file_url="https://pending-review.invalid/2026/12/protection.png",
+            storage_path="2026/12/protection.png",
+            content_type="image/png",
+            contains_children_faces=True,
+        )
+        self.login_staff()
+        blocked = self.client.patch(
+            f"/api/studio/media-assets/{asset.id}/",
+            {"safeguarding_approved": True},
+            format="json",
+        )
+        self.assertEqual(blocked.status_code, status.HTTP_409_CONFLICT)
+
+        short = self.client.post(
+            "/api/studio/override/",
+            {"resource": "media-assets", "ids": [asset.id], "action": "approve_safeguarding", "reason": "ok"},
+            format="json",
+        )
+        self.assertEqual(short.status_code, status.HTTP_400_BAD_REQUEST)
+        asset.refresh_from_db()
+        self.assertFalse(asset.safeguarding_approved)
+
+        reason = "Guardian consent confirmed in writing and faces reviewed with the home."
+        allowed = self.client.post(
+            "/api/studio/override/",
+            {"resource": "media-assets", "ids": [asset.id], "action": "approve_safeguarding", "reason": reason},
+            format="json",
+        )
+        self.assertEqual(allowed.status_code, status.HTTP_200_OK, allowed.data)
+        asset.refresh_from_db()
+        self.assertTrue(asset.safeguarding_approved)
+        self.assertTrue(asset.contains_children_faces)
+        log = StudioLog.objects.filter(action="override").order_by("-id").first()
+        self.assertIsNotNone(log)
+        self.assertIn("Administrator override", log.summary)
+        self.assertIn(reason, log.summary)
+
+    def test_administrator_can_override_publication_of_a_restricted_record(self):
+        note = FieldNote.objects.create(
+            title="Restricted story", slug="restricted-story", status="draft", safeguarding_approved=False,
+        )
+        self.login_staff()
+        blocked = self.client.post(
+            "/api/studio/bulk/",
+            {"resource": "field-notes", "ids": [note.id], "action": "publish"},
+            format="json",
+        )
+        self.assertEqual(blocked.status_code, status.HTTP_409_CONFLICT)
+        self.assertIn("override", blocked.data)
+        note.refresh_from_db()
+        self.assertEqual(note.status, "draft")
+
+        reason = "Safeguarding lead reviewed the story and approved publication by email."
+        overridden = self.client.post(
+            "/api/studio/override/",
+            {"resource": "field-notes", "ids": [note.id], "action": "publish", "reason": reason},
+            format="json",
+        )
+        self.assertEqual(overridden.status_code, status.HTTP_200_OK, overridden.data)
+        note.refresh_from_db()
+        self.assertEqual(note.status, "published")
+        self.assertTrue(note.safeguarding_approved)
+        log = StudioLog.objects.filter(action="override").order_by("-id").first()
+        self.assertIn(reason, log.summary)
+
+    def test_home_visit_override_records_consent_and_publication(self):
+        visit = HomeVisit.objects.create(
+            home_name="Override Home",
+            slug="override-home",
+            area="Ngong",
+            summary="A visit under review.",
+            status="draft",
+            safeguarding_approved=False,
+            consent_confirmed=False,
+        )
+        self.login_staff()
+        blocked = self.client.post(
+            "/api/studio/bulk/",
+            {"resource": "home-visits", "ids": [visit.id], "action": "publish"},
+            format="json",
+        )
+        self.assertEqual(blocked.status_code, status.HTTP_409_CONFLICT)
+        self.assertTrue(any("Consent" in item for item in blocked.data["override"]["restrictions"]))
+
+        allowed = self.client.post(
+            "/api/studio/override/",
+            {"resource": "home-visits", "ids": [visit.id], "action": "publish", "reason": "Written consent is filed with the home."},
+            format="json",
+        )
+        self.assertEqual(allowed.status_code, status.HTTP_200_OK, allowed.data)
+        visit.refresh_from_db()
+        self.assertEqual(visit.status, "published")
+        self.assertTrue(visit.safeguarding_approved)
+        self.assertTrue(visit.consent_confirmed)
+
+    def test_non_administrator_cannot_override_publication_safeguards(self):
+        from django.contrib.auth.models import Group
+
+        editor = get_user_model().objects.create_user(
+            username="content_editor", email="editor@example.com",
+            password="editor-password-254", is_staff=True,
+        )
+        editor.groups.add(Group.objects.create(name="Content Editor"))
+        note = FieldNote.objects.create(
+            title="Editor restricted", slug="editor-restricted", status="draft", safeguarding_approved=False,
+        )
+        self.client.force_login(editor)
+        blocked = self.client.patch(
+            f"/api/studio/field-notes/{note.id}/", {"status": "published"}, format="json",
+        )
+        self.assertEqual(blocked.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertNotIn("override", blocked.data)
+
+        forbidden = self.client.post(
+            "/api/studio/override/",
+            {"resource": "field-notes", "ids": [note.id], "action": "publish", "reason": "Trying an unauthorised override."},
+            format="json",
+        )
+        self.assertEqual(forbidden.status_code, status.HTTP_403_FORBIDDEN)
+        note.refresh_from_db()
+        self.assertEqual(note.status, "draft")
 
     @override_settings(SUPABASE_URL="https://supabase.example", SUPABASE_SERVICE_ROLE_KEY="service-key", SUPABASE_STORAGE_BUCKET="254-active-love", SUPABASE_REVIEW_BUCKET="254-active-love-review")
     def test_upload_rejects_files_flagged_with_childrens_faces(self):

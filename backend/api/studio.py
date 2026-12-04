@@ -540,6 +540,83 @@ def is_studio_administrator(user):
     return bool(user and user.is_authenticated and (user.is_superuser or "Studio Administrator" in studio_roles_for(user)))
 
 
+OVERRIDE_ACTIONS = frozenset({"publish", "approve_safeguarding"})
+OVERRIDE_REASON_MIN_LENGTH = 10
+
+
+def public_action_restrictions(obj, resource_key, action):
+    """Describe the safeguards that would normally block a public action."""
+    restrictions = []
+    if action == "publish":
+        if hasattr(obj, "safeguarding_approved") and not obj.safeguarding_approved:
+            restrictions.append("Safeguarding approval is not recorded.")
+        if getattr(obj, "contains_children_faces", False):
+            restrictions.append("The media is flagged as containing identifiable children's faces.")
+        if resource_key == "home-visits" and not getattr(obj, "consent_confirmed", False):
+            restrictions.append("Consent from the home is not confirmed.")
+    elif action == "approve_safeguarding" and resource_key == "media-assets":
+        if getattr(obj, "contains_children_faces", False):
+            restrictions.append("The media is flagged as containing identifiable children's faces.")
+    return restrictions
+
+
+def build_override_offer(request, resource_key, targets, action):
+    """Return a preview of an administrator override, or None for other roles."""
+    if not is_studio_administrator(request.user):
+        return None
+    records = []
+    restrictions = set()
+    for obj in targets:
+        items = public_action_restrictions(obj, resource_key, action)
+        if not items:
+            continue
+        restrictions.update(items)
+        records.append({"id": str(obj.pk), "label": str(obj), "restrictions": items})
+    if not records:
+        return None
+    return {
+        "allowed": True,
+        "resource": resource_key,
+        "action": action,
+        "ids": [record["id"] for record in records],
+        "restrictions": sorted(restrictions),
+        "records": records,
+        "reasonRequired": True,
+    }
+
+
+def override_failure_response(request, resource_key, targets, action):
+    offer = build_override_offer(request, resource_key, targets, action)
+    restrictions = sorted({
+        item
+        for obj in targets
+        for item in public_action_restrictions(obj, resource_key, action)
+    })
+    detail = "This action is blocked because " + " ".join(restrictions) if restrictions else "This action is blocked by a publication safeguard."
+    if offer is None:
+        return None
+    return Response(
+        {"detail": detail, "override": offer},
+        status=status.HTTP_409_CONFLICT,
+    )
+
+
+def override_details(request):
+    """Validate an administrator override reason and return it."""
+    if not is_studio_administrator(request.user):
+        raise exceptions.PermissionDenied(
+            "Only a studio administrator can override publication safeguards."
+        )
+    reason = str(request.data.get("reason") or request.data.get("override_reason") or "").strip()
+    if len(reason) < OVERRIDE_REASON_MIN_LENGTH:
+        raise exceptions.ValidationError({
+            "reason": [
+                f"Give a short reason (at least {OVERRIDE_REASON_MIN_LENGTH} characters) so the override is clear in the audit log."
+            ]
+        })
+    return reason
+
+
 def role_can_access_resource(user, resource_key, method):
     if is_studio_administrator(user):
         return True
@@ -848,6 +925,7 @@ class ManifestView(StaffStudioAPIView):
             {
                 "groups": [dict(group) for group in GROUPS],
                 "roles": sorted(studio_roles_for(request.user)),
+                "canOverride": is_studio_administrator(request.user),
                 "resources": [
                     manifest_resource(resource, request.user)
                     for resource in RESOURCES.values()
@@ -1095,23 +1173,23 @@ class BulkActionView(StaffStudioAPIView):
                 return Response({"detail": "ids must contain only integer record IDs."}, status=status.HTTP_400_BAD_REQUEST)
 
         targets = list(resource.model.objects.filter(pk__in=pks))
-        if action == "publish" and any(
-            (hasattr(obj, "safeguarding_approved") and not obj.safeguarding_approved)
-            or (getattr(obj, "contains_children_faces", False))
-            or (key == "home-visits" and not getattr(obj, "consent_confirmed", False))
-            for obj in targets
-        ):
-            return Response(
-                {"detail": "One or more records still require safeguarding approval and consent before publication."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-        if key == "media-assets" and action == "approve_safeguarding" and any(
-            getattr(obj, "contains_children_faces", False) for obj in targets
-        ):
-            return Response(
-                {"detail": "Media flagged as containing identifiable children's faces cannot be approved for public use."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+        if action in OVERRIDE_ACTIONS:
+            restricted = [
+                obj for obj in targets
+                if public_action_restrictions(obj, key, action)
+            ]
+            if restricted:
+                blocked = override_failure_response(request, key, targets, action)
+                if blocked is not None:
+                    return blocked
+                restrictions = sorted({
+                    item for obj in restricted
+                    for item in public_action_restrictions(obj, key, action)
+                })
+                return Response(
+                    {"detail": "This action is blocked because " + " ".join(restrictions)},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
         if action in ACTIVATION_ACTIONS:
             is_active = action == "activate"
             before = {obj.pk: snapshot_record(obj) for obj in targets}
@@ -1197,6 +1275,125 @@ class BulkActionView(StaffStudioAPIView):
                     obj.__class__.objects.filter(pk=obj.pk).update(**object_updates)
                 updated = len(targets)
         return Response({"updated": updated})
+
+
+class AdminOverrideView(StaffStudioAPIView):
+    """Apply an explicit, audited administrator override for a public action."""
+
+    def post(self, request):
+        reason = override_details(request)
+        key = str(request.data.get("resource") or "").strip()
+        resource = RESOURCES.get(key)
+        if resource is None:
+            return Response(
+                {"detail": f"Unknown resource: {key or '(empty)'}."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        action = str(request.data.get("action") or "").strip()
+        if action not in OVERRIDE_ACTIONS:
+            return Response(
+                {"detail": "Only publication and safeguarding approval can be overridden."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        raw_ids = request.data.get("ids")
+        if not isinstance(raw_ids, (list, tuple)) or not raw_ids:
+            return Response(
+                {"detail": "ids must be a non-empty list of record IDs."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        pks = []
+        for value in raw_ids:
+            try:
+                pks.append(int(value))
+            except (TypeError, ValueError):
+                return Response(
+                    {"detail": "ids must contain only integer record IDs."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+        targets = list(resource.model.objects.filter(pk__in=pks))
+        if len(targets) != len(set(pks)):
+            return Response(
+                {"detail": "One or more records could not be found."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        model_fields = {field.name for field in resource.model._meta.fields}
+
+        def override_updates(obj):
+            updates = {}
+            if action == "publish":
+                if "status" in model_fields:
+                    updates["status"] = site_models.Status.PUBLISHED
+                if "safeguarding_approved" in model_fields:
+                    updates["safeguarding_approved"] = True
+                if key == "home-visits":
+                    updates["consent_confirmed"] = True
+                if key == "team-members":
+                    updates["is_active"] = True
+            elif "safeguarding_approved" in model_fields:
+                updates["safeguarding_approved"] = True
+                if key == "media-assets" and obj.status == site_models.Status.PUBLISHED:
+                    updates["status"] = site_models.Status.DRAFT
+            return updates
+
+        if key == "media-assets":
+            prepared = []
+            try:
+                for obj in targets:
+                    updates = override_updates(obj)
+                    next_status = updates.get("status", obj.status)
+                    next_approved = updates.get("safeguarding_approved", obj.safeguarding_approved)
+                    next_url = obj.file_url
+                    if next_status == site_models.Status.PUBLISHED and next_approved:
+                        if ".invalid/" in (obj.file_url or ""):
+                            next_url = storage.promote_file(obj.storage_path)
+                    elif obj.status == site_models.Status.PUBLISHED and storage.is_managed_public_file(
+                        obj.file_url, obj.storage_path
+                    ):
+                        storage.delete_public_file(obj.storage_path)
+                        next_url = storage.pending_url(obj.storage_path)
+                    prepared.append((obj, updates, next_url))
+            except (storage.StorageNotConfigured, storage.StorageOperationError) as exc:
+                return Response({"detail": str(exc)}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+            for obj, updates, next_url in prepared:
+                before = snapshot_record(obj)
+                for field, value in updates.items():
+                    setattr(obj, field, value)
+                if next_url != obj.file_url:
+                    obj.file_url = next_url
+                obj.save()
+                changes = record_changes(before, snapshot_record(obj))
+                log_studio_action(
+                    request,
+                    site_models.StudioLogAction.OVERRIDE,
+                    resource_key=key,
+                    record=obj,
+                    changes=changes,
+                    summary=(
+                        f"Administrator override — {action_label(action)} "
+                        f"{resource.singular_label}: {obj}. Reason: {reason}"
+                    ),
+                )
+        else:
+            for obj in targets:
+                before = snapshot_record(obj)
+                updates = override_updates(obj)
+                for field, value in updates.items():
+                    setattr(obj, field, value)
+                obj.save()
+                changes = record_changes(before, snapshot_record(obj))
+                log_studio_action(
+                    request,
+                    site_models.StudioLogAction.OVERRIDE,
+                    resource_key=key,
+                    record=obj,
+                    changes=changes,
+                    summary=(
+                        f"Administrator override — {action_label(action)} "
+                        f"{resource.singular_label}: {obj}. Reason: {reason}"
+                    ),
+                )
+        return Response({"updated": len(targets), "overridden": True})
 
 
 class SearchView(StaffStudioAPIView):
@@ -1752,20 +1949,27 @@ def build_viewset(resource):
                     "safeguarding_approved": ["Safeguarding approval must be recorded separately from content edits or publication."]
                 })
             if request.data.get("status") == site_models.Status.PUBLISHED:
-                if not hasattr(candidate, "safeguarding_approved") or not candidate.safeguarding_approved:
-                    raise exceptions.ValidationError({
-                        "status": ["This record must receive safeguarding approval in a separate review step before publication."]
-                    })
-                if resource.key == "home-visits" and not candidate.consent_confirmed:
-                    raise exceptions.ValidationError({
-                        "status": ["Confirm that the home has agreed to this visit being shared before publication."]
-                    })
                 if request_fields != {"status"}:
                     raise exceptions.ValidationError({
                         "status": ["Publish an already-reviewed record separately. Content edits and publication cannot be combined."]
                     })
+                restrictions = public_action_restrictions(candidate, resource.key, "publish")
+                if restrictions:
+                    blocked = override_failure_response(
+                        request, resource.key, [candidate], "publish"
+                    )
+                    if blocked is not None:
+                        return blocked
+                    raise exceptions.ValidationError({
+                        "status": ["This record cannot be published yet. " + " ".join(restrictions)]
+                    })
             if resource.key == "media-assets" and truthy(request.data.get("safeguarding_approved")):
                 if candidate.contains_children_faces:
+                    blocked = override_failure_response(
+                        request, resource.key, [candidate], "approve_safeguarding"
+                    )
+                    if blocked is not None:
+                        return blocked
                     raise exceptions.PermissionDenied("Media flagged as containing identifiable children's faces cannot be approved for public use.")
             if "safeguarding_approved" in request_fields and not (is_privileged or "Safeguarding Reviewer" in roles):
                 raise exceptions.PermissionDenied("Only a safeguarding reviewer or administrator can change safeguarding approval.")

@@ -111,6 +111,12 @@ export default function StudioDashboard() {
   const resourceFor = (key) => manifest?.resources?.find((resource) => resource.key === key)
   const can = (key, method = 'GET') => Boolean(resourceFor(key)?.allowedMethods?.includes(method))
   const shortcuts = [
+    can('home-visits') && {
+      label: 'Home visits',
+      description: 'Add visit stories and photos',
+      to: '/studio/visits',
+      icon: 'home',
+    },
     can('media-assets', 'POST') && {
       label: 'Upload media',
       description: 'Add files from this computer',

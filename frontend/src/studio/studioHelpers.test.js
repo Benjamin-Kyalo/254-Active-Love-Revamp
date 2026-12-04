@@ -48,6 +48,7 @@ describe('format helpers', () => {
 
   it('builds a title from common record fields', () => {
     expect(recordTitle({ id: 4, title: 'Home' })).toBe('Home')
+    expect(recordTitle({ id: 5, home_name: 'Dream Children’s Home' })).toBe('Dream Children’s Home')
     expect(recordTitle({ id: 9 })).toBe('Record #9')
     expect(recordTitle('Text record')).toBe('Text record')
   })
@@ -55,7 +56,11 @@ describe('format helpers', () => {
   it('assigns chip tones from status values', () => {
     expect(chipTone('published')).toBe('positive')
     expect(chipTone(true)).toBe('positive')
-    expect(chipTone('pending')).toBe('warning')
+    expect(chipTone('draft')).toBe('draft')
+    expect(chipTone('pending review')).toBe('pending')
+    expect(chipTone('in progress')).toBe('progress')
+    expect(chipTone('archived')).toBe('archived')
+    expect(chipTone('inactive')).toBe('muted')
     expect(chipTone('spam')).toBe('danger')
     expect(chipTone('')).toBe('neutral')
   })

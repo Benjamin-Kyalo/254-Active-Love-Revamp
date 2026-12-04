@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useOutletContext, useSearchParams } from 'react-router-dom'
 import { deleteJSON, getJSON, postForm, postJSON } from '../api'
 import Icon from '../components/Icon'
+import StudioConfirm from './StudioConfirm'
 import { StudioEmpty, StudioError, StudioLoading, StudioPageHeader } from './StudioState'
 
 const TARGETS = [
@@ -120,6 +121,7 @@ export default function StudioAppearance() {
   const [busy, setBusy] = useState('')
   const [notice, setNotice] = useState('')
   const [actionError, setActionError] = useState('')
+  const [confirm, setConfirm] = useState(null)
   const importRef = useRef(null)
 
   const load = useCallback(async () => {
@@ -191,9 +193,13 @@ export default function StudioAppearance() {
     }
   }
 
+  const requestResetTheme = () => {
+    if (!canManage) return
+    setConfirm({ type: 'reset' })
+  }
+
   const resetTheme = async () => {
     if (!canManage) return
-    if (!window.confirm('Restore the built-in appearance for the studio and public website?')) return
     setBusy('reset')
     setActionError('')
     setNotice('')
@@ -206,6 +212,7 @@ export default function StudioAppearance() {
       setActionError(requestError.message || 'We could not restore the default appearance.')
     } finally {
       setBusy('')
+      setConfirm(null)
     }
   }
 
@@ -237,9 +244,14 @@ export default function StudioAppearance() {
     }
   }
 
-  const removeTheme = async (theme) => {
+  const requestRemoveTheme = (theme) => {
     if (!canManage || theme.isActive) return
-    if (!window.confirm(`Delete the theme “${theme.name}”? This cannot be undone.`)) return
+    setConfirm({ type: 'delete-theme', theme })
+  }
+
+  const removeTheme = async () => {
+    const theme = confirm?.type === 'delete-theme' ? confirm.theme : null
+    if (!theme || !canManage || theme.isActive) return
     setBusy(`delete-${theme.id}`)
     setActionError('')
     setNotice('')
@@ -252,6 +264,7 @@ export default function StudioAppearance() {
       setActionError(requestError.message || 'We could not delete that theme.')
     } finally {
       setBusy('')
+      setConfirm(null)
     }
   }
 
@@ -273,7 +286,7 @@ export default function StudioAppearance() {
               </button>
             )}
             {canManage && activeTheme && (
-              <button className="studio-btn studio-btn--danger studio-btn--sm" type="button" onClick={resetTheme} disabled={Boolean(busy)}>
+              <button className="studio-btn studio-btn--danger studio-btn--sm" type="button" onClick={requestResetTheme} disabled={Boolean(busy)}>
                 <Icon name="refresh" /> Restore default
               </button>
             )}
@@ -339,7 +352,7 @@ export default function StudioAppearance() {
                             <button
                               type="button"
                               className="is-danger"
-                              onClick={() => removeTheme(theme)}
+                              onClick={() => requestRemoveTheme(theme)}
                               disabled={Boolean(busy)}
                             >
                               {busy === `delete-${theme.id}` ? 'Deleting…' : 'Delete'}
@@ -455,6 +468,21 @@ export default function StudioAppearance() {
           </div>
         </aside>
       </div>
+
+      <StudioConfirm
+        open={Boolean(confirm)}
+        title={confirm?.type === 'delete-theme'
+          ? `Delete the theme “${confirm.theme?.name ?? ''}”?`
+          : 'Restore the built-in appearance?'}
+        description={confirm?.type === 'delete-theme'
+          ? 'This permanently deletes the theme. Published content and uploaded files are not affected.'
+          : 'This replaces the active studio and website theme with the built-in palette. Published content and uploaded files are not affected.'}
+        confirmLabel={confirm?.type === 'delete-theme' ? 'Delete theme' : 'Restore default'}
+        tone="danger"
+        busy={Boolean(busy)}
+        onCancel={() => { if (!busy) setConfirm(null) }}
+        onConfirm={confirm?.type === 'delete-theme' ? removeTheme : resetTheme}
+      />
     </div>
   )
 }

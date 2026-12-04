@@ -84,12 +84,13 @@ Django Admin templates and admin CSS are no longer used.
 - `Activity` — dated activity record.
 - `Contribution` — verified support record; links to activities.
 - `Report` — published document; links to activities and contributions.
-- `FieldNote` — story; links to activities, contributions and reports.
+- `FieldNote` — story; links to activities, contributions, reports and optionally a Home Visit.
+- `HomeVisit` — area-level visit story for the public "Homes we have visited" section, with visit date, memory, support focus, photo, separate consent and safeguarding fields, and a featured flag. It never stores a street address or coordinates.
 - `SupportRequest` — current practical need.
 - `VolunteerOpportunity` — published way to serve.
 - `TeamMember` — structured team card with name, role, description and a `photo` URL that must match a published, safeguarding-approved image in Media Assets.
 
-These links are editable in the studio, so a Field Note can point to the activity it describes, the contributions involved and the report that documents it.
+These links are editable in the studio, so a Field Note can point to the activity it describes, the contributions involved, the report that documents it and the home visit it came from.
 
 ### Forms
 - `Enquiry`, `NewsletterSubscriber`, `VolunteerInterest`, `SupportOffer`.
@@ -116,9 +117,11 @@ Every public content model inherits:
 
 Public API querysets call `.public()`, which requires **both** `status = published` and `safeguarding_approved = true`. A draft or unapproved record is never exposed even if its slug is known. Team Members additionally require `is_active = true`; the eight structured records are seeded from `backend/site_api/fixtures/team_seed.json`, and no hard-coded team HTML remains. The staff-only full-page preview can show drafts and unapproved records to authenticated staff, but it does not change the public gate.
 
-Public image fields on pages, activities, Field Notes, support requests and team members must reference an image in Media Assets that is both published and safeguarding-approved. Images embedded in page-section HTML are checked against the same allow-list. Team portraits use an approved Media Asset URL rather than a direct local file upload.
+Public image fields on pages, activities, Field Notes, support requests, home visits and team members must reference an image in Media Assets that is both published and safeguarding-approved. Images embedded in page-section HTML are checked against the same allow-list. Team portraits use an approved Media Asset URL rather than a direct local file upload. A home visit is public only when it is also `consent_confirmed = true`.
 
 The upload form at `/studio/upload` requires confirmation that the file may be stored and submitted for review. That confirmation is not publication approval. Files identified as containing children's faces are rejected from this public-media workflow. Accepted files are uploaded to a private review bucket and remain draft/unapproved. An authorised reviewer can inspect a short-lived signed preview and approve eligible media. An authorised publisher must separately publish the approved record; only then is the object copied into the public bucket. When approval is revoked, a published media record is edited or unpublished, or the record is deleted, the matching managed public object is removed before the database change is accepted. Bulk demotion is disabled for Media Assets so this cleanup cannot be bypassed. Historical archive files remain in `private_archive/media_archive/` for manual review and are not mounted as public media. Migrations `0009`–`0011` disable unverified seeded media and clear unverified team portraits.
+
+**Administrator override.** A Studio Administrator or Django superuser can explicitly override a blocked publication or media safeguarding approval from the list, record form or Home Visits manager. The override requires a written reason and a separate confirmation, applies only to the selected records, and creates a `StudioLogAction.OVERRIDE` audit entry. It does not change the ordinary role checks for anyone else or hide the underlying flag; for example, `contains_children_faces` remains recorded after an override.
 
 **Review is separate from publication.** New public content must be created as a draft. Approval and publication are separate requests; a single update cannot approve and publish content together. Editing an already-approved public record automatically revokes its approval and returns a live record to draft. Page-section creation, editing or deletion also returns the parent page to draft and clears its approval, requiring a fresh review. Bulk approval of an inconsistent legacy published record similarly returns it to draft. This prevents an edit or review action from silently making changed material public.
 
@@ -128,14 +131,15 @@ The launch experience is public-first: visitors can browse the website, submit v
 
 ## API endpoints
 
-Public website routes are unchanged. New read-only public APIs expose Team Members (`/api/team/`) and editable UI strings (`/api/ui-strings/`); organisation identity, slogan and tagline come from `/api/settings/`.
+Public website routes remain compatible with the existing site. New read-only public APIs expose Team Members (`/api/team/`), home visits (`/api/home-visits/`) and editable UI strings (`/api/ui-strings/`); organisation identity, slogan and tagline come from `/api/settings/`. Visit detail pages are served by React at `/homes-we-visit/<slug>/`.
 
 Studio CMS (`/api/studio/`, Django session-authenticated):
 
 - Session login and logout
 - Manifest and dashboard data, including recent audit activity
 - Read-only audit logs (`GET /api/studio/logs/`) filtered by action, resource and search text
-- CRUD and bulk actions for managed records, including Team Members and UI Strings
+- CRUD and bulk actions for managed records, including Team Members, Home Visits and UI Strings
+- Administrator override (`POST /api/studio/override/`) for blocked publication or media approval, with a required reason and audit logging
 - Global studio search (`GET /api/studio/search/?q=…`) with at least two characters and up to five results per resource
 - Staff-only page preview (`GET /api/studio/preview/<slug>/`) backed by the studio UI at `/studio/preview/<slug>`
 - Asset upload (studio UI at `/studio/upload`)
@@ -146,8 +150,10 @@ Read:
 - `GET /api/settings/`
 - `GET /api/themes/active/`
 - `GET /api/brand/active/`
-- `GET /api/field-notes/` (`search`, `category`, `year`, `activity`)
+- `GET /api/field-notes/` (`search`, `category`, `year`, `activity`, `visit`)
 - `GET /api/field-notes/<slug>/`
+- `GET /api/home-visits/` (`search`, `area`, `year`, `theme`)
+- `GET /api/home-visits/<slug>/`
 - `GET /api/activities/` (`search`, `category`)
 - `GET /api/support-requests/` (`search`, `category`)
 - `GET /api/volunteer-opportunities/` (`search`)

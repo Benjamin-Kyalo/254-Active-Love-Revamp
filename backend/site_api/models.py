@@ -522,6 +522,7 @@ class StudioLogAction(models.TextChoices):
     DRAFT = "draft", "Moved to draft"
     ARCHIVE = "archive", "Archived"
     APPROVE_SAFEGUARDING = "approve_safeguarding", "Safeguarding approved"
+    OVERRIDE = "override", "Administrator override"
     ACTIVATE = "activate", "Activated"
     DEACTIVATE = "deactivate", "Deactivated"
     IN_PROGRESS = "in_progress", "Marked in progress"

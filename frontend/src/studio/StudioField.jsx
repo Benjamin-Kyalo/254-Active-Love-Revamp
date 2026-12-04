@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getJSON } from '../api'
+import { getJSON, patchJSON, postForm, postJSON } from '../api'
 import Icon from '../components/Icon'
+import StudioOverride from './StudioOverride'
 import { humanLabel, studioFieldIcon, toInputValue } from './studioHelpers'
 
 const INPUT_TYPES = {
@@ -25,6 +26,7 @@ function approvedImageSrc(item) {
 function useApprovedMedia(open) {
   const [items, setItems] = useState([])
   const [state, setState] = useState('idle')
+  const [reloadToken, setReloadToken] = useState(0)
 
   useEffect(() => {
     if (!open || state !== 'idle') return undefined
@@ -43,9 +45,23 @@ function useApprovedMedia(open) {
         setState('error')
       })
     return () => { active = false }
-  }, [open, state])
+  }, [open, state, reloadToken])
 
-  return { items, state }
+  const reload = () => {
+    setState('idle')
+    setReloadToken((current) => current + 1)
+  }
+
+  return { items, state, reload }
+}
+
+function titleFromFileName(fileName) {
+  const base = String(fileName || '')
+    .replace(/\.[^.]+$/, '')
+    .replace(/[-_]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return base ? `${base.charAt(0).toUpperCase()}${base.slice(1)}` : 'Visit photo'
 }
 
 export default function StudioField({
@@ -56,6 +72,7 @@ export default function StudioField({
   choices = [],
   loadingOptions = false,
   disabled = false,
+  allowUpload = false,
   idPrefix = 'studio-field',
 }) {
   const name = field?.name ?? ''
@@ -76,7 +93,87 @@ export default function StudioField({
   if (field?.autoComplete) common.autoComplete = field.autoComplete
   const errorText = Array.isArray(error) ? error[0] : error
   const [mediaOpen, setMediaOpen] = useState(false)
-  const { items: mediaItems, state: mediaState } = useApprovedMedia(mediaOpen)
+  const { items: mediaItems, state: mediaState, reload: reloadMedia } = useApprovedMedia(mediaOpen)
+  const [uploading, setUploading] = useState(false)
+  const [uploadError, setUploadError] = useState('')
+  const [overrideRequest, setOverrideRequest] = useState(null)
+  const fileInputRef = useRef(null)
+
+  const finishMediaAsset = async (assetId) => {
+    const endpoint = `studio/media-assets/${encodeURIComponent(assetId)}/`
+    let asset = await getJSON(endpoint)
+    if (!asset.safeguarding_approved) {
+      try {
+        await patchJSON(endpoint, { safeguarding_approved: true })
+      } catch (requestError) {
+        if (requestError?.data?.override) {
+          setOverrideRequest({ ...requestError.data.override, assetId })
+          return
+        }
+        throw requestError
+      }
+      asset = await getJSON(endpoint)
+    }
+    if (String(asset.status || '').toLowerCase() !== 'published') {
+      try {
+        await patchJSON(endpoint, { status: 'published' })
+      } catch (requestError) {
+        if (requestError?.data?.override) {
+          setOverrideRequest({ ...requestError.data.override, assetId })
+          return
+        }
+        throw requestError
+      }
+      asset = await getJSON(endpoint)
+    }
+    const src = asset.file_url || asset.preview_url || ''
+    if (src) onChange(name, src)
+    reloadMedia()
+    setMediaOpen(false)
+  }
+
+  const handleUpload = async (file) => {
+    if (!file) return
+    setUploading(true)
+    setUploadError('')
+    try {
+      const formData = new FormData()
+      formData.append('title', titleFromFileName(file.name))
+      formData.append('file', file)
+      formData.append('alt_text', titleFromFileName(file.name))
+      formData.append('notes', 'Uploaded from a Studio record form.')
+      formData.append('safeguarding_confirmed', 'true')
+      const created = await postForm('studio/upload/', formData)
+      if (!created?.id) throw new Error('The upload did not return a media record.')
+      await finishMediaAsset(created.id)
+    } catch (requestError) {
+      setUploadError(requestError?.message || 'We could not upload this photo. Please try again.')
+    } finally {
+      setUploading(false)
+    }
+  }
+
+  const handleOverride = async (reason) => {
+    if (!overrideRequest) return
+    const assetId = overrideRequest.assetId
+    setUploading(true)
+    setUploadError('')
+    try {
+      await postJSON('studio/override/', {
+        resource: overrideRequest.resource,
+        ids: overrideRequest.ids,
+        action: overrideRequest.action,
+        reason,
+      })
+      setOverrideRequest(null)
+      await finishMediaAsset(assetId)
+    } catch (requestError) {
+      setUploadError(requestError?.message || 'We could not record this override. Please try again.')
+      setOverrideRequest(null)
+    } finally {
+      setUploading(false)
+    }
+  }
 
   let control
 
@@ -173,6 +270,43 @@ export default function StudioField({
             <Icon name="image" /> {mediaOpen ? 'Hide library' : 'Choose image'}
           </button>
         </div>
+        {allowUpload && (
+          <div className="studio-field__media-upload">
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              className="studio-sr-only"
+              disabled={disabled || uploading}
+              onChange={(event) => {
+                const file = event.target.files?.[0] ?? null
+                event.target.value = ''
+                handleUpload(file)
+              }}
+            />
+            <button
+              className="studio-btn studio-btn--ghost studio-btn--sm"
+              type="button"
+              onClick={() => fileInputRef.current?.click()}
+              disabled={disabled || uploading}
+            >
+              <Icon name="upload" /> {uploading ? 'Uploading and checking…' : 'Upload a new photo'}
+            </button>
+            <span className="studio-field__media-hint">
+              Uploads and publishes the photo for website use. Only upload photos you have permission to share.
+            </span>
+          </div>
+        )}
+        {uploadError && <p className="studio-field__media-error" role="alert">{uploadError}</p>}
+        {overrideRequest && (
+          <StudioOverride
+            request={overrideRequest}
+            resourceLabel="media file"
+            busy={uploading}
+            onCancel={() => { if (!uploading) setOverrideRequest(null) }}
+            onConfirm={handleOverride}
+          />
+        )}
         {mediaOpen && (
           <div className="studio-media-picker">
             {mediaState === 'loading' && <p>Loading published images…</p>}

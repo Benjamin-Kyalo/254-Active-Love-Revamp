@@ -20,6 +20,7 @@ import StudioPagePreview from './studio/StudioPagePreview'
 import StudioRecordForm from './studio/StudioRecordForm'
 import StudioResourceList from './studio/StudioResourceList'
 import StudioUpload from './studio/StudioUpload'
+import StudioVisits from './studio/StudioVisits'
 import './studio.css'
 
 export default function App() {
@@ -37,6 +38,7 @@ export default function App() {
           <Route path="resources/:resource/:id" element={<StudioRecordForm />} />
           <Route path="preview/:slug" element={<StudioPagePreview />} />
           <Route path="logs" element={<StudioLogs />} />
+          <Route path="visits" element={<StudioVisits />} />
           <Route path="upload" element={<StudioUpload />} />
           <Route path="appearance" element={<StudioAppearance />} />
           <Route path="account" element={<StudioAccount />} />

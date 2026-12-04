@@ -24,8 +24,21 @@ function navClass({ isActive }) {
   return isActive ? 'studio-nav__link studio-nav__link--active' : 'studio-nav__link'
 }
 
+const NAV_COLLAPSED_KEY = 'studio-nav-collapsed-groups'
+
+function readCollapsedGroups() {
+  if (typeof window === 'undefined') return new Set()
+  try {
+    const parsed = JSON.parse(window.localStorage.getItem(NAV_COLLAPSED_KEY) || '[]')
+    return new Set(Array.isArray(parsed) ? parsed : [])
+  } catch {
+    return new Set()
+  }
+}
+
 function sectionLabel(pathname, manifest) {
   if (pathname === '/studio') return 'Dashboard'
+  if (pathname.startsWith('/studio/visits')) return 'Home visits'
   if (pathname.startsWith('/studio/upload')) return 'Upload media'
   if (pathname.startsWith('/studio/appearance')) return 'Appearance'
   if (pathname.startsWith('/studio/account')) return 'Account'
@@ -44,7 +57,7 @@ export default function StudioLayout() {
   const location = useLocation()
   const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
-  const [collapsedGroups, setCollapsedGroups] = useState(() => new Set())
+  const [collapsedGroups, setCollapsedGroups] = useState(readCollapsedGroups)
   const [branding, setBranding] = useState(() => getBranding())
   const { manifest, loading, error, refresh } = useStudioManifest()
 
@@ -111,6 +124,14 @@ export default function StudioLayout() {
     })
   }
 
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(NAV_COLLAPSED_KEY, JSON.stringify([...collapsedGroups]))
+    } catch {
+      // Navigation still works when storage is unavailable.
+    }
+  }, [collapsedGroups])
+
   const handleLogout = async () => {
     try {
       await logout()
@@ -152,12 +173,20 @@ export default function StudioLayout() {
             <Icon name="dashboard" /> Dashboard
           </NavLink>
 
+          <NavLink
+            to="/studio/visits"
+            className={({ isActive }) => `studio-nav__link studio-nav__link--spotlight${isActive ? ' studio-nav__link--active' : ''}`}
+          >
+            <Icon name="home" /> Home visits
+            <span className="studio-nav__tag">Photos</span>
+          </NavLink>
+
           {loading && <p className="studio-nav__message">Loading resources…</p>}
           {error && <p className="studio-nav__message studio-nav__message--error">Resources unavailable.</p>}
 
           {groups.map((group) => {
             const resources = resourcesForGroup(manifest, group.key)
-              .filter((resource) => resource.key !== 'themes')
+              .filter((resource) => resource.key !== 'themes' && resource.key !== 'home-visits')
             const showAppearance = group.key === 'site' && canManageAppearance
             if (!resources.length && !showAppearance) return null
             const collapsed = collapsedGroups.has(group.key)
